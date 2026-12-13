@@ -1,0 +1,4423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mi informe de predicación</title>
+  <meta name="theme-color" id="meta-theme-color" content="#F4FBF7" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mi Informe" />
+  <link id="favicon-link" rel="icon" type="image/png" />
+  <link id="apple-icon-link" rel="apple-touch-icon" />
+  <link id="manifest-link" rel="manifest" />
+
+  <!-- Tipografía expresiva Material 3 (Plus Jakarta Sans + Roboto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. SISTEMA DE DISEÑO MATERIAL 3 EXPRESSIVE (ANDROID 17+)
+          Paleta tonal armónica (Claro / Oscuro automático)
+    ===================================================================== */
+    :root {
+      /* Superficies tonales M3 Expressive (Tinted Neutral Greens) */
+      --md-sys-color-background: #F4FBF7;
+      --md-sys-color-surface: #F4FBF7;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #EDF6F1;
+      --md-sys-color-surface-container: #E5F1EB;
+      --md-sys-color-surface-container-high: #DCEBE4;
+      --md-sys-color-surface-container-highest: #D3E5DC;
+
+      /* Texto y contornos */
+      --md-sys-color-on-surface: #121F1A;
+      --md-sys-color-on-surface-variant: #3E524A;
+      --md-sys-color-outline: #6E8279;
+      --md-sys-color-outline-variant: #BFCFC7;
+
+      /* Verde Esmeralda Principal (Primary) */
+      --md-sys-color-primary: #006C4C;
+      --md-sys-color-primary-vibrant: #059669;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #89F8C7;
+      --md-sys-color-on-primary-container: #002114;
+
+      /* Verde Lima Fresca Exclusivo (Cursos bíblicos / Tertiary Botanical) */
+      --study-dot: #65A30D;
+      --study-text: #365314;
+      --study-container: #ECFCCB;
+      --study-border: #A3E635;
+
+      /* Ámbar Cálido (Créditos de horas) */
+      --amber: #D97706;
+      --amber-text: #92400E;
+      --amber-container: #FEF3C7;
+      --amber-border: #F59E0B;
+
+      /* Rojo Coral Suave (Horas restantes y eliminar) */
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+
+      /* Contenedores Tonales por Faceta de Servicio */
+      --pub-bg: #DCFCE7;
+      --pub-text: #14532D;
+      --pub-border: #22C55E;
+      --pub-tint: #F0FDF4;
+
+      --aux-bg: #CCFBF1;
+      --aux-text: #115E59;
+      --aux-border: #14B8A6;
+      --aux-tint: #F0FDFA;
+
+      --reg-bg: #DBEAFE;
+      --reg-text: #1E3A8A;
+      --reg-border: #3B82F6;
+      --reg-tint: #EFF6FF;
+
+      /* Snackbar M3 (Inverse Surface) */
+      --md-sys-color-inverse-surface: #27342E;
+      --md-sys-color-inverse-on-surface: #EAF5EF;
+
+      /* Elevación tonal + sombras suaves M3 */
+      --elevation-1: 0 2px 6px rgba(18, 31, 26, 0.04), 0 1px 2px rgba(18, 31, 26, 0.06);
+      --elevation-2: 0 6px 16px rgba(0, 108, 76, 0.08), 0 2px 6px rgba(18, 31, 26, 0.05);
+      --elevation-3: 0 12px 28px rgba(0, 108, 76, 0.14), 0 4px 10px rgba(18, 31, 26, 0.08);
+
+      /* Tokens de forma Material 3 Expressive */
+      --shape-xs: 8px;
+      --shape-sm: 12px;
+      --shape-md: 18px;
+      --shape-lg: 24px;
+      --shape-xl: 28px;
+      --shape-full: 9999px;
+
+      /* Curvas físicas tipo resorte (Expressive Motion) */
+      --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --standard-easing: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Superficies tonales M3 Expressive Dark */
+        --md-sys-color-background: #0C1511;
+        --md-sys-color-surface: #0C1511;
+        --md-sys-color-surface-container-lowest: #070F0C;
+        --md-sys-color-surface-container-low: #141E1A;
+        --md-sys-color-surface-container: #192520;
+        --md-sys-color-surface-container-high: #23302A;
+        --md-sys-color-surface-container-highest: #2E3C35;
+
+        --md-sys-color-on-surface: #DFE8E2;
+        --md-sys-color-on-surface-variant: #BECAC3;
+        --md-sys-color-outline: #88948E;
+        --md-sys-color-outline-variant: #3E4A44;
+
+        /* Verde Esmeralda Principal (Dark Tone 80) */
+        --md-sys-color-primary: #6CDBAC;
+        --md-sys-color-primary-vibrant: #34D399;
+        --md-sys-color-on-primary: #003826;
+        --md-sys-color-primary-container: #005138;
+        --md-sys-color-on-primary-container: #89F8C7;
+
+        /* Verde Lima Fresca Exclusivo (Dark) */
+        --study-dot: #A3E635;
+        --study-text: #D9F99D;
+        --study-container: #273A12;
+        --study-border: #65A30D;
+
+        /* Ámbar Cálido (Dark) */
+        --amber: #FBBF24;
+        --amber-text: #FDE68A;
+        --amber-container: #452708;
+        --amber-border: #D97706;
+
+        /* Rojo Coral Suave (Dark) */
+        --md-sys-color-error: #FFB4AB;
+        --md-sys-color-on-error: #690005;
+        --md-sys-color-error-container: #7F1D1D;
+        --md-sys-color-on-error-container: #FFDAD6;
+
+        /* Contenedores Tonales por Faceta en Modo Oscuro */
+        --pub-bg: #143622;
+        --pub-text: #86EFAC;
+        --pub-border: #4ADE80;
+        --pub-tint: #13281C;
+
+        --aux-bg: #113835;
+        --aux-text: #5EEAD4;
+        --aux-border: #2DD4BF;
+        --aux-tint: #112A28;
+
+        --reg-bg: #172B4D;
+        --reg-text: #93C5FD;
+        --reg-border: #60A5FA;
+        --reg-tint: #14223B;
+
+        /* Snackbar M3 Dark */
+        --md-sys-color-inverse-surface: #DFE8E2;
+        --md-sys-color-inverse-on-surface: #1A2621;
+
+        --elevation-1: 0 2px 6px rgba(0, 0, 0, 0.28);
+        --elevation-2: 0 6px 18px rgba(0, 0, 0, 0.36);
+        --elevation-3: 0 12px 30px rgba(0, 0, 0, 0.48);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-surface);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      overflow-x: hidden;
+      padding-bottom: 112px;
+      transition: background-color 0.25s var(--standard-easing), color 0.25s var(--standard-easing);
+    }
+
+    h1, h2, h3, .app-title, .big-hours-val, .month-nav-center, .modal-title, .mini-box-val {
+      font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+    }
+
+    /* =====================================================================
+       2. CONFIGURACIÓN INICIAL (ONBOARDING) Y TARJETAS DE FACETA M3
+    ===================================================================== */
+    .onboarding-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--md-sys-color-background);
+      z-index: 100;
+      overflow-y: auto;
+      display: none;
+      padding: 28px 16px 48px;
+    }
+
+    .onboarding-overlay.active {
+      display: block;
+    }
+
+    .onboarding-box {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .onboarding-hero {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-top: 8px;
+    }
+
+    /* Contenedor de marca con geometría orgánica M3 Expressive */
+    .onboarding-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 28px;
+      margin: 0 auto 14px;
+      background: linear-gradient(145deg, #10B981, #006C4C);
+      box-shadow: 0 12px 28px rgba(0, 108, 76, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.35s var(--spring-easing), border-radius 0.35s var(--spring-easing);
+    }
+
+    .onboarding-logo:hover {
+      transform: scale(1.04) rotate(-2deg);
+      border-radius: 34px;
+    }
+
+    .role-card {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--shape-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.22s var(--spring-easing), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .role-card:active {
+      transform: scale(0.985);
+    }
+
+    .role-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .role-card-desc {
+      font-size: 13px;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.42;
+    }
+
+    /* Publicador: Verde claro fresco */
+    .badge-role-pub {
+      background: var(--pub-bg);
+      color: var(--pub-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--shape-full);
+      white-space: nowrap;
+    }
+    .role-card.role-pub.selected {
+      border-color: var(--pub-border);
+      background: var(--pub-tint);
+      box-shadow: var(--elevation-1);
+    }
+
+    /* Precursor Auxiliar: Verde jade / turquesa luminoso */
+    .badge-role-aux {
+      background: var(--aux-bg);
+      color: var(--aux-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--shape-full);
+      white-space: nowrap;
+    }
+    .role-card.role-aux.selected {
+      border-color: var(--aux-border);
+      background: var(--aux-tint);
+      box-shadow: var(--elevation-1);
+    }
+
+    /* Precursor Regular: Azul sereno amigable */
+    .badge-role-reg {
+      background: var(--reg-bg);
+      color: var(--reg-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--shape-full);
+      white-space: nowrap;
+    }
+    .role-card.role-reg.selected {
+      border-color: var(--reg-border);
+      background: var(--reg-tint);
+      box-shadow: var(--elevation-1);
+    }
+
+    .aux-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .aux-btn {
+      padding: 11px 14px;
+      border-radius: var(--shape-full);
+      border: 1.5px solid var(--aux-border);
+      background: var(--md-sys-color-surface-container-lowest);
+      color: var(--aux-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s var(--spring-easing);
+    }
+
+    .aux-btn.active {
+      background: var(--aux-border);
+      color: #042F2E;
+      border-color: var(--aux-border);
+      box-shadow: var(--elevation-1);
+    }
+
+    /* =====================================================================
+       3. CABECERA PRINCIPAL (TOP APP BAR M3 EXPRESSIVE)
+    ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--md-sys-color-surface) 86%, transparent);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #10B981, #006C4C);
+      box-shadow: 0 4px 14px rgba(0, 108, 76, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-subtitle {
+      font-size: 12.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .role-text-pub { color: var(--pub-text); font-weight: 700; }
+    .role-text-aux { color: var(--aux-text); font-weight: 700; }
+    .role-text-reg { color: var(--reg-text); font-weight: 700; }
+
+    /* Botón de icono M3 Filled Tonal */
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-surface-container-high);
+      border: none;
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--spring-easing), background-color 0.18s ease, color 0.18s ease;
+      padding: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.91);
+    }
+
+    /* =====================================================================
+       4. CONTENEDOR, TARJETAS TONALES M3 Y VISTAS
+    ===================================================================== */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 6px 16px 28px;
+    }
+
+    .tab-view {
+      display: none;
+      animation: m3ExpressiveEnter 0.28s var(--standard-easing);
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes m3ExpressiveEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Tarjeta Material 3 Expressive (Surface Container Low + 28px corner radius) */
+    .card {
+      background: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      border-radius: var(--shape-xl);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--elevation-1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Selector de Mes Pill Container */
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--shape-full);
+      padding: 6px 8px;
+      margin-bottom: 18px;
+    }
+
+    .month-nav-center {
+      text-align: center;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: -0.01em;
+      text-transform: capitalize;
+    }
+
+    .nav-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: var(--elevation-1);
+      transition: transform 0.2s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-arrow:hover {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .nav-arrow:active {
+      transform: scale(0.9);
+    }
+
+    /* Progreso y Métricas Expresivas */
+    .big-hours {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .big-hours-val {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .big-hours-goal {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-left: 4px;
+    }
+
+    .pct-badge {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 5px 14px;
+      border-radius: var(--shape-full);
+      transition: transform 0.25s var(--spring-easing);
+    }
+
+    .pct-badge.done {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* Indicador de Progreso Lineal M3 Expressive (14px de grosor) */
+    .dual-progress {
+      width: 100%;
+      height: 14px;
+      background: var(--md-sys-color-surface-container-highest);
+      border-radius: var(--shape-full);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin-bottom: 18px;
+    }
+
+    .bar-service {
+      height: 100%;
+      background: var(--md-sys-color-primary);
+      border-radius: var(--shape-full);
+      transition: width 0.45s var(--spring-easing);
+    }
+
+    .bar-credit {
+      height: 100%;
+      background: var(--amber);
+      border-radius: var(--shape-full);
+      transition: width 0.45s var(--spring-easing);
+    }
+
+    .summary-list {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: var(--shape-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .summary-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--shape-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .summary-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+    }
+
+    .toggle-pill {
+      padding: 6px 18px;
+      border-radius: var(--shape-full);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      cursor: pointer;
+      background: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface-variant);
+      transition: all 0.2s var(--spring-easing);
+    }
+
+    .toggle-pill:active {
+      transform: scale(0.93);
+    }
+
+    .toggle-pill.active {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    /* Botones M3 Expressive (Stadium Pill Shape + Spring Morphing) */
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--elevation-2);
+      transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing), filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+      border-radius: var(--shape-md);
+    }
+
+    /* Botón Tonal Secundario M3 */
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+      border-radius: var(--shape-md);
+    }
+
+    /* =====================================================================
+       5. CALENDARIO Y BOTONES DE ACCIÓN UNIFICADOS
+    ===================================================================== */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 8px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      min-height: 56px;
+      border-radius: var(--shape-md);
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.18s var(--spring-easing), background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cal-cell.empty {
+      cursor: default;
+    }
+
+    .cal-cell:not(.empty):hover {
+      background: var(--md-sys-color-surface-container-low);
+    }
+
+    .cal-cell:not(.empty):active {
+      transform: scale(0.93);
+    }
+
+    .cal-cell.selected {
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container-lowest));
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .cal-cell.today .cal-day-num {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      width: 26px;
+      height: 26px;
+      border-radius: var(--shape-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .cal-day-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cal-badge.credit {
+      background: var(--amber-container);
+      color: var(--amber-text);
+    }
+
+    /* Indicador de Cursos Bíblicos en Calendario */
+    .cal-study-pill {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--shape-full);
+      background: var(--study-container);
+      color: var(--study-text);
+      white-space: nowrap;
+    }
+
+    .cal-dot-active {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-primary);
+    }
+
+    .day-detail-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .day-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .activity-item {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .activity-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .activity-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tag-type {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--shape-full);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-service {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .tag-credit {
+      background: var(--amber-container);
+      color: var(--amber-text);
+    }
+
+    .tag-study {
+      background: var(--study-container);
+      color: var(--study-text);
+    }
+
+    .activity-sub {
+      font-size: 12.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .activity-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Botón circular tonal unificado para TODAS las acciones (+, editar, eliminar) */
+    .action-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
+      padding: 0;
+    }
+
+    .action-icon-btn:hover {
+      color: var(--md-sys-color-on-primary-container);
+      background: var(--md-sys-color-primary-container);
+    }
+
+    .action-icon-btn.study-add:hover {
+      color: var(--study-text);
+      background: var(--study-container);
+    }
+
+    .action-icon-btn.delete:hover {
+      color: var(--md-sys-color-on-error-container);
+      background: var(--md-sys-color-error-container);
+    }
+
+    .action-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* =====================================================================
+       6. SELECTOR DIGITAL MODERNO DE HORA INICIO Y FIN (M3 TIME INPUT)
+    ===================================================================== */
+    .digital-time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .digital-time-trigger {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--shape-md);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .digital-time-trigger.active {
+      border-color: var(--md-sys-color-primary);
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 45%, var(--md-sys-color-surface-container-lowest));
+    }
+
+    .digital-time-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    .digital-time-val.placeholder {
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 600;
+    }
+
+    .digital-picker-drawer {
+      margin-top: 12px;
+      background: var(--md-sys-color-surface-container);
+      border: 1.5px solid var(--md-sys-color-primary);
+      border-radius: var(--shape-lg);
+      padding: 14px;
+      animation: m3ExpressiveEnter 0.2s var(--standard-easing);
+    }
+
+    .digital-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+    }
+
+    .digital-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .digital-col-box {
+      background: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--shape-md);
+      padding: 8px;
+    }
+
+    .digital-col-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--md-sys-color-on-surface-variant);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .digital-scroll-list {
+      max-height: 152px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding-right: 2px;
+    }
+
+    .digital-chip {
+      padding: 7px 2px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.12s ease;
+    }
+
+    .digital-chip:hover {
+      background: var(--md-sys-color-surface-container-high);
+    }
+
+    .digital-chip.selected {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .digital-exact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .digital-exact-input {
+      width: 64px;
+      padding: 6px 8px;
+      border-radius: var(--shape-sm);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       7. FAB Y NAVEGACIÓN INFERIOR FLOATING PILL (ANDROID 17 EXPRESSIVE)
+    ===================================================================== */
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 98px;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: none;
+      box-shadow: var(--elevation-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 25;
+      transition: transform 0.25s var(--spring-easing), border-radius 0.25s var(--spring-easing), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .fab:hover {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      transform: translateY(-2px);
+    }
+
+    .fab:active {
+      transform: scale(0.91);
+      border-radius: var(--shape-full);
+    }
+
+    /* Floating Navigation Bar M3 Expressive */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 92%, transparent);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+      border-radius: var(--shape-full);
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--elevation-3);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      border-radius: var(--shape-full);
+      padding: 6px 4px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .nav-icon-pill {
+      width: 56px;
+      height: 30px;
+      border-radius: var(--shape-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.22s ease, transform 0.25s var(--spring-easing), color 0.18s ease;
+    }
+
+    .nav-item.active {
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-item.active .nav-icon-pill {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      transform: scale(1.03);
+    }
+
+    /* =====================================================================
+       8. PLAN ANUAL (GRÁFICA SVG RESPONSIVA Y LISTA MENSUAL)
+    ===================================================================== */
+    .annual-hero {
+      background: linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container-lowest)),
+        var(--md-sys-color-surface-container-lowest) 70%
+      );
+    }
+
+    .chart-wrap {
+      width: 100%;
+      height: 175px;
+      margin: 4px 0 6px;
+      position: relative;
+    }
+
+    .chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-box {
+      background: var(--md-sys-color-surface-container);
+      border-radius: 20px;
+      padding: 12px 14px;
+    }
+
+    .mini-box-label {
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 3px;
+    }
+
+    .mini-box-val {
+      font-size: 17.5px;
+      font-weight: 800;
+    }
+
+    .month-list-item {
+      background: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: var(--elevation-1);
+      transition: transform 0.2s var(--spring-easing), border-color 0.15s ease;
+    }
+
+    .month-list-item:hover {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .month-list-item:active {
+      transform: scale(0.985);
+    }
+
+    .month-list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .month-list-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       9. FORMULARIOS, BOTTOM SHEETS M3, RESPALDO Y RECUPERACIÓN
+    ===================================================================== */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--shape-md);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-surface-container-lowest);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 12, 0.54);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-backdrop.priority-modal {
+      z-index: 110;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    /* Bottom Sheet Material 3 Expressive */
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--md-sys-color-surface-container-lowest);
+      border-radius: 32px 32px 0 0;
+      padding: 10px 20px 28px;
+      box-shadow: var(--elevation-3);
+      animation: m3SheetSlideUp 0.28s var(--spring-easing);
+    }
+
+    .sheet-drag-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-outline-variant);
+      margin: 4px auto 14px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: 32px;
+        padding-top: 18px;
+      }
+      .sheet-drag-handle {
+        display: none;
+      }
+    }
+
+    @keyframes m3SheetSlideUp {
+      from { transform: translateY(36px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Tarjeta de Respaldo y Recuperación en Ajustes */
+    .backup-hub-card {
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--shape-lg);
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .backup-hub-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .backup-hub-desc {
+      font-size: 12.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .backup-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--md-sys-color-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 10px 4px 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .guide-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Elementos visuales de Tutoriales y Modales de Respaldo/Recuperación */
+    .tutorial-banner {
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 50%, var(--md-sys-color-surface-container-low));
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .tutorial-banner.amber {
+      background: var(--amber-container);
+      color: var(--amber-text);
+    }
+
+    .tutorial-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tutorial-icon-circle.amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .filename-pill-box {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1.5px dashed var(--md-sys-color-primary);
+      border-radius: var(--shape-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filename-pill-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .filename-pill-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      word-break: break-all;
+    }
+
+    .format-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .format-option-btn {
+      padding: 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .format-option-btn.selected {
+      border-color: var(--md-sys-color-primary);
+      background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container-lowest));
+    }
+
+    .format-option-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .format-option-btn.selected .format-option-title {
+      color: var(--md-sys-color-primary);
+    }
+
+    .format-option-sub {
+      font-size: 11px;
+      color: var(--md-sys-color-on-surface-variant);
+      display: block;
+    }
+
+    .tutorial-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tutorial-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 12px 14px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--shape-full);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 13.5px;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.42;
+    }
+
+    .step-text strong {
+      color: var(--md-sys-color-primary);
+    }
+
+    .restore-summary-box {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .paste-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .q-chip {
+      padding: 7px 14px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .q-chip:hover {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .q-chip:active {
+      transform: scale(0.93);
+    }
+
+    .stepper.study-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--study-container);
+      padding: 4px 8px;
+      border-radius: var(--shape-full);
+    }
+
+    .stepper.study-stepper button {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-lowest);
+      color: var(--study-text);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--elevation-1);
+      transition: transform 0.15s var(--spring-easing);
+    }
+
+    .stepper.study-stepper button:active {
+      transform: scale(0.9);
+    }
+
+    .student-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+
+    .student-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--study-container);
+      color: var(--study-text);
+      padding: 10px 14px;
+      border-radius: var(--shape-md);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .student-check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--study-dot);
+    }
+
+    .modal-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-stack-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .share-btn {
+      min-height: 46px;
+      padding: 12px 14px;
+      border-radius: var(--shape-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s var(--spring-easing);
+    }
+
+    .share-btn:active {
+      transform: scale(0.96);
+    }
+
+    .share-btn.wa {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .share-btn.sms {
+      background: var(--reg-bg);
+      color: var(--reg-text);
+    }
+
+    .share-btn.mail {
+      background: var(--amber-container);
+      color: var(--amber-text);
+    }
+
+    .report-preview-box {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.52;
+    }
+
+    /* Snackbar Material 3 (Inverse Surface) */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px) scale(0.95);
+      background: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      padding: 12px 20px;
+      border-radius: var(--shape-full);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--elevation-3);
+      z-index: 160;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.28s var(--spring-easing);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       PANTALLA DE CONFIGURACIÓN INICIAL (ONBOARDING)
+  ====================================================================== -->
+  <div class="onboarding-overlay" id="onboarding-screen">
+    <div class="onboarding-box">
+      <div class="onboarding-hero">
+        <div class="onboarding-logo">
+          <svg width="58" height="58" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="55,41 55,24 76,24 76,76"/>
+            <circle cx="37" cy="34" r="5.6"/>
+            <path d="M32,76 L31,61 L27,57 L27,46 L34,42 L34,39"/>
+            <path d="M42,76 L43,61"/>
+            <path d="M40,39 L40,42 L47,46 L47,54 L52,45"/>
+            <circle cx="67" cy="34" r="5.6"/>
+            <path d="M62,76 L60,61 L57,57 L57,46 L64,42 L64,39"/>
+            <path d="M70,39 L70,42 L76,45"/>
+          </svg>
+        </div>
+        <h1 style="margin:0 0 6px; font-size:24px; font-weight:800; letter-spacing:-0.02em;">Mi informe de predicación</h1>
+        <p style="margin:0; color:var(--md-sys-color-on-surface-variant); font-size:14px;">
+          Configura tus datos iniciales para personalizar tu registro mensual.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="ob-name">Nombre de usuario *</label>
+          <input type="text" class="form-control" id="ob-name" placeholder="Escribe tu nombre completo" />
+        </div>
+
+        <label class="form-label">Elige tu tipo de servicio</label>
+
+        <!-- Opción 1: Publicador -->
+        <div class="role-card role-pub" id="ob-role-publisher" onclick="selectSetupRole('publisher', 'ob')">
+          <div class="role-card-header">
+            <span>Publicador</span>
+            <span class="badge-role-pub">Sin meta de horas</span>
+          </div>
+          <div class="role-card-desc">
+            No contabiliza horas. Registra si participaste en el ministerio (Sí/No), cursos bíblicos y observaciones.
+          </div>
+        </div>
+
+        <!-- Opción 2: Precursor Auxiliar -->
+        <div class="role-card role-aux" id="ob-role-auxiliary" onclick="selectSetupRole('auxiliary', 'ob')">
+          <div class="role-card-header">
+            <span>Precursor Auxiliar</span>
+            <span class="badge-role-aux">15h o 30h</span>
+          </div>
+          <div class="role-card-desc">
+            Sí contabiliza horas. Selecciona tu meta mensual de 15 o 30 horas.
+          </div>
+          <div class="aux-options" id="ob-aux-options" style="display:none;" onclick="event.stopPropagation()">
+            <button type="button" class="aux-btn active" id="ob-aux-15" onclick="selectAuxGoal(15, 'ob')">15 horas</button>
+            <button type="button" class="aux-btn" id="ob-aux-30" onclick="selectAuxGoal(30, 'ob')">30 horas</button>
+          </div>
+        </div>
+
+        <!-- Opción 3: Precursor Regular -->
+        <div class="role-card role-reg selected" id="ob-role-regular" onclick="selectSetupRole('regular', 'ob')">
+          <div class="role-card-header">
+            <span>Precursor Regular</span>
+            <span class="badge-role-reg">50h / mes · 600h / año</span>
+          </div>
+          <div class="role-card-desc">
+            Contabiliza horas de predicación y créditos de horas con meta mensual de 50h y anual de 600h.
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" style="margin-top:16px;" onclick="completeOnboarding()">
+          Guardar y continuar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CABECERA PRINCIPAL
+  ====================================================================== -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="app-logo-box">
+        <svg width="31" height="31" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="55,41 55,24 76,24 76,76"/>
+          <circle cx="37" cy="34" r="5.6"/>
+          <path d="M32,76 L31,61 L27,57 L27,46 L34,42 L34,39"/>
+          <path d="M42,76 L43,61"/>
+          <path d="M40,39 L40,42 L47,46 L47,54 L52,45"/>
+          <circle cx="67" cy="34" r="5.6"/>
+          <path d="M62,76 L60,61 L57,57 L57,46 L64,42 L64,39"/>
+          <path d="M70,39 L70,42 L76,45"/>
+        </svg>
+      </div>
+      <div class="header-titles">
+        <h1 class="app-title">Mi informe de predicación</h1>
+        <div class="app-subtitle" id="header-user-subtitle">Cargando...</div>
+      </div>
+    </div>
+    <button class="icon-btn" title="Perfil y Configuración" aria-label="Perfil y Configuración" onclick="openSettingsModal()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- =====================================================================
+         PESTAÑA 1: INFORME (RESUMEN, OBSERVACIONES Y CALENDARIO)
+    ====================================================================== -->
+    <section id="view-home" class="tab-view active">
+      <div class="card">
+        <!-- Selector de Mes -->
+        <div class="month-nav">
+          <button class="nav-arrow" aria-label="Mes anterior" onclick="changeMonth(-1)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="month-nav-center">
+            <div id="current-month-label">Diciembre 2026</div>
+            <div style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant); font-weight:600;" id="current-goal-subtitle">Meta mensual: 50h</div>
+          </div>
+          <button class="nav-arrow" aria-label="Mes siguiente" onclick="changeMonth(1)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Bloque de Horas -->
+        <div id="hours-progress-block">
+          <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:600; margin-bottom:2px;">Total del Mes</div>
+          <div class="big-hours">
+            <div>
+              <span class="big-hours-val" id="home-total-hours">0h</span>
+              <span class="big-hours-goal" id="home-goal-hours">/ 50h</span>
+            </div>
+            <span class="pct-badge" id="home-pct-badge">0%</span>
+          </div>
+
+          <div class="dual-progress">
+            <div class="bar-service" id="home-bar-service" style="width:0%"></div>
+            <div class="bar-credit" id="home-bar-credit" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Resumen de Campos -->
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-label">¿Participaste en el ministerio?</span>
+            <button id="participated-toggle" class="toggle-pill" onclick="toggleManualParticipated()">No</button>
+          </div>
+
+          <div class="summary-row" id="row-service-hours">
+            <span class="summary-label"><span class="dot" style="background:var(--md-sys-color-primary)"></span> Horas de predicación</span>
+            <span class="summary-value" style="color:var(--md-sys-color-primary)" id="home-service-hours">0h</span>
+          </div>
+
+          <div class="summary-row" id="row-credit-hours">
+            <span class="summary-label"><span class="dot" style="background:var(--amber)"></span> Créditos de horas</span>
+            <span class="summary-value" style="color:var(--amber-text)" id="home-credit-hours">0h</span>
+          </div>
+
+          <div class="summary-row" id="row-remaining-hours">
+            <span class="summary-label"><span class="dot" style="background:var(--md-sys-color-error)"></span> Horas restantes</span>
+            <span class="summary-value" style="color:var(--md-sys-color-error)" id="home-remaining-hours">50h</span>
+          </div>
+
+          <div class="summary-row" id="row-active-days" style="display:none;">
+            <span class="summary-label"><span class="dot" style="background:var(--md-sys-color-primary)"></span> Días en el ministerio</span>
+            <span class="summary-value" style="color:var(--md-sys-color-primary)" id="home-active-days">0 días</span>
+          </div>
+
+          <div class="summary-row" style="align-items:flex-start;">
+            <span class="summary-label"><span class="dot" style="background:var(--study-dot)"></span> Cursos bíblicos</span>
+            <div style="text-align:right;">
+              <div class="summary-value" style="color:var(--study-text)" id="home-studies-count">0</div>
+              <div style="font-size:11.5px; color:var(--study-text); opacity:0.9; font-weight:600; max-width:195px;" id="home-studies-names">Sin cursos registrados</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campo de Observaciones del Mes -->
+        <div class="form-group" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+            <label class="form-label" for="month-observations" style="margin:0;">Observaciones</label>
+            <span id="obs-saved-indicator" style="font-size:11px; color:var(--md-sys-color-primary); font-weight:700; opacity:0; transition:opacity 0.2s;">Guardado</span>
+          </div>
+          <textarea
+            id="month-observations"
+            class="form-control"
+            rows="2"
+            placeholder="Anota aquí alguna situación especial o detalle de tu predicación este mes..."
+            oninput="saveMonthlyObservations()"
+          ></textarea>
+        </div>
+
+        <button class="btn-primary" onclick="openReportModal()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Compartir Informe
+        </button>
+      </div>
+
+      <!-- Calendario Mensual -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="cal-month-short">Diciembre</span>
+          <button class="btn-secondary" style="min-height:36px; padding:6px 14px; font-size:12.5px;" onclick="goToToday()">Hoy</button>
+        </div>
+
+        <div class="cal-weekdays">
+          <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+        </div>
+        <div class="cal-grid" id="calendar-grid"></div>
+
+        <!-- Detalle del Día Seleccionado -->
+        <div class="day-detail-box">
+          <div class="day-detail-header">
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px;" id="selected-day-title">Hoy</div>
+              <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);" id="selected-day-summary">Sin actividad</div>
+            </div>
+            <button class="btn-secondary" style="min-height:38px; padding:7px 14px; font-size:13px;" onclick="openActivityModal()">
+              + Registrar
+            </button>
+          </div>
+          <div id="day-activities-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 2: CURSOS BÍBLICOS
+    ====================================================================== -->
+    <section id="view-courses" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="dot" style="background:var(--study-dot)"></span>
+            Mis Cursos Bíblicos
+          </h2>
+          <button class="btn-primary" style="width:auto; min-height:40px; padding:8px 16px; font-size:13px;" onclick="openStudentModal()">
+            + Nuevo Estudiante
+          </button>
+        </div>
+        <p style="font-size:13px; color:var(--md-sys-color-on-surface-variant); margin-top:0;">
+          Registra a tus estudiantes bíblicos para seleccionarlos rápidamente cuando dirijas su curso.
+        </p>
+        <div id="students-list-container"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 3: PLAN ANUAL (SEPTIEMBRE - AGOSTO)
+    ====================================================================== -->
+    <section id="view-annual" class="tab-view">
+      <div class="month-nav">
+        <button class="nav-arrow" aria-label="Año anterior" onclick="changeServiceYear(-1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="month-nav-center">
+          <div style="font-size:11px; color:var(--md-sys-color-on-surface-variant); font-weight:600;">Año de Servicio</div>
+          <span id="service-year-label">2026-2027</span>
+        </div>
+        <button class="nav-arrow" aria-label="Año siguiente" onclick="changeServiceYear(1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="card annual-hero">
+        <div class="card-header">
+          <span class="card-title" id="annual-role-title">Precursor Regular (600h)</span>
+          <span class="pct-badge" id="annual-pct-badge">0%</span>
+        </div>
+
+        <div id="annual-chart-wrapper">
+          <div class="chart-wrap">
+            <svg id="annual-chart-svg" viewBox="0 0 340 175" preserveAspectRatio="none"></svg>
+          </div>
+          <div style="display:flex; gap:14px; justify-content:center; font-size:11.5px; color:var(--md-sys-color-on-surface-variant); margin:4px 0 12px;">
+            <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:3px;background:var(--md-sys-color-primary);border-radius:99px;display:inline-block;"></span> Actual acumulado</span>
+            <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:2px;border-top:2px dashed var(--md-sys-color-outline);display:inline-block;"></span> Ideal anual</span>
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:600;">Completado en el Año de Servicio</div>
+        <div class="big-hours">
+          <div>
+            <span class="big-hours-val" id="annual-total-hours">0h</span>
+            <span class="big-hours-goal" id="annual-goal-hours">/ 600h</span>
+          </div>
+        </div>
+
+        <div class="dual-progress" id="annual-progress-bar">
+          <div class="bar-service" id="annual-bar-service" style="width:0%"></div>
+          <div class="bar-credit" id="annual-bar-credit" style="width:0%"></div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:12px;">
+          <span style="background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); padding:5px 12px; border-radius:var(--shape-full); font-weight:700;" id="annual-service-pill">Predicación: 0h</span>
+          <span style="background:var(--amber-container); color:var(--amber-text); padding:5px 12px; border-radius:var(--shape-full); font-weight:700;" id="annual-credit-pill">Créditos sumados: 0h</span>
+        </div>
+
+        <div class="stat-grid-2" id="annual-stats-boxes">
+          <div class="mini-box">
+            <div class="mini-box-label">Restante para meta anual</div>
+            <div class="mini-box-val" id="annual-remaining">600h</div>
+          </div>
+          <div class="mini-box">
+            <div class="mini-box-label">Meses activos</div>
+            <div class="mini-box-val" id="annual-active-months">0 / 12</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="annual-months-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Botón Flotante "+" (Material 3 Expressive FAB) -->
+  <button class="fab" title="Registrar actividad" aria-label="Registrar actividad" onclick="openActivityModal()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+  <!-- Navegación Inferior Floating Pill (Material 3 Expressive) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-icon-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span>Informe</span>
+    </button>
+    <button class="nav-item" id="nav-courses" onclick="switchTab('courses')">
+      <span class="nav-icon-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      <span>Cursos</span>
+    </button>
+    <button class="nav-item" id="nav-annual" onclick="switchTab('annual')">
+      <span class="nav-icon-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </span>
+      <span>Plan Anual</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL 1: AGREGAR / EDITAR ACTIVIDAD
+  ====================================================================== -->
+  <div class="modal-backdrop" id="modal-activity">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="activity-modal-title">Registrar Actividad</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-activity')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="act-id" />
+
+      <div class="form-group">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" id="act-date" />
+      </div>
+
+      <!-- Sección de Tiempo -->
+      <div id="activity-time-section">
+        <div class="form-group">
+          <label class="form-label">Horario digital (calcula duración automática)</label>
+          <div class="digital-time-row">
+            <div>
+              <button type="button" class="digital-time-trigger" id="btn-trigger-start" onclick="toggleDigitalPicker('start')">
+                <span class="digital-time-val placeholder" id="display-start-time">--:--</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--md-sys-color-on-surface-variant);">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+              </button>
+              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Hora de inicio</span>
+            </div>
+            <div>
+              <button type="button" class="digital-time-trigger" id="btn-trigger-end" onclick="toggleDigitalPicker('end')">
+                <span class="digital-time-val placeholder" id="display-end-time">--:--</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--md-sys-color-on-surface-variant);">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+              </button>
+              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Hora de fin</span>
+            </div>
+          </div>
+
+          <!-- Panel Selector Digital Desplegable -->
+          <div class="digital-picker-drawer" id="digital-picker-drawer" style="display:none;">
+            <div class="digital-picker-head">
+              <span id="digital-picker-target-label">Seleccionar Hora de inicio</span>
+              <span id="digital-picker-preview" style="font-variant-numeric:tabular-nums; font-size:14px;">09:00</span>
+            </div>
+            <div class="digital-cols">
+              <div class="digital-col-box">
+                <div class="digital-col-title">Hora (00-23)</div>
+                <div class="digital-scroll-list" id="digital-hours-grid"></div>
+              </div>
+              <div class="digital-col-box">
+                <div class="digital-col-title">Minutos</div>
+                <div class="digital-scroll-list" id="digital-mins-grid"></div>
+              </div>
+            </div>
+            <div class="digital-exact-row">
+              <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--md-sys-color-on-surface-variant);">
+                <span>Minuto exacto:</span>
+                <input type="number" min="0" max="59" class="digital-exact-input" id="digital-exact-min" placeholder="00" oninput="onExactMinuteInput()" />
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="q-chip" onclick="clearDigitalTime()">Limpiar</button>
+                <button type="button" class="q-chip" style="background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary);" onclick="closeDigitalPicker()">Listo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tiempo directo</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <input type="number" min="0" max="24" class="form-control" id="act-hours" value="1" />
+              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Horas</span>
+            </div>
+            <div>
+              <input type="number" min="0" max="59" step="5" class="form-control" id="act-minutes" value="0" />
+              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Minutos</span>
+            </div>
+          </div>
+          <div class="quick-chips">
+            <button type="button" class="q-chip" onclick="setQuickTime(0,15)">+15'</button>
+            <button type="button" class="q-chip" onclick="setQuickTime(0,30)">+30'</button>
+            <button type="button" class="q-chip" onclick="setQuickTime(0,45)">+45'</button>
+            <button type="button" class="q-chip" onclick="setQuickTime(1,0)">+1h</button>
+            <button type="button" class="q-chip" onclick="setQuickTime(1,30)">+1h 30'</button>
+            <button type="button" class="q-chip" onclick="setQuickTime(2,0)">+2h</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tipo de Tiempo</label>
+          <select class="form-control" id="act-type" onchange="toggleCreditSubcategory()">
+            <option value="service">Predicación</option>
+            <option value="credit">Crédito de horas (se suma al anual)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="credit-sub-group" style="display:none;">
+          <label class="form-label">Categoría del Crédito de Horas</label>
+          <select class="form-control" id="act-credit-cat">
+            <option value="LDC Construcción">LDC Construcción</option>
+            <option value="Capacitación / Cursos">Capacitación / Cursos</option>
+            <option value="Asambleas">Asambleas</option>
+            <option value="CEH">CEH</option>
+            <option value="GVP">GVP</option>
+            <option value="Servicio Betel">Servicio Betel</option>
+            <option value="Ministerio en prisiones">Ministerio en prisiones</option>
+            <option value="Vacaciones">Vacaciones</option>
+            <option value="Otras horas">Otras horas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cursos bíblicos dirigidos -->
+      <div class="form-group">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <label class="form-label" style="margin:0; display:flex; align-items:center; gap:6px;">
+            <span class="dot" style="background:var(--study-dot)"></span>
+            Cursos bíblicos dirigidos
+          </label>
+          <div class="stepper study-stepper">
+            <button type="button" onclick="adjustSessionStudies(-1)">−</button>
+            <span id="act-studies-val" style="font-weight:800; min-width:18px; text-align:center; color:var(--study-text);">0</span>
+            <button type="button" onclick="adjustSessionStudies(1)">+</button>
+          </div>
+        </div>
+        <div id="act-students-checkboxes" class="student-check-list"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nota del día (opcional)</label>
+        <input type="text" class="form-control" id="act-notes" placeholder="Ej. De casa en casa, exhibidor, cartas..." />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-activity')">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="saveActivity()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: AGREGAR / EDITAR ESTUDIANTE
+  ====================================================================== -->
+  <div class="modal-backdrop" id="modal-student">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="student-modal-title">Nuevo Estudiante</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-student')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="stu-id" />
+
+      <div class="form-group">
+        <label class="form-label">Nombre del estudiante *</label>
+        <input type="text" class="form-control" id="stu-name" placeholder="Ej. Carlos Mendoza" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Publicación / Lección actual</label>
+        <input type="text" class="form-control" id="stu-pub" placeholder="Ej. Disfrute de la vida - Lección 05" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Horario o Notas</label>
+        <input type="text" class="form-control" id="stu-notes" placeholder="Ej. Sábados 10:00 AM" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Estado</label>
+        <select class="form-control" id="stu-status">
+          <option value="active">Activo</option>
+          <option value="paused">En pausa</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-student')">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="saveStudent()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: COMPARTIR INFORME
+  ====================================================================== -->
+  <div class="modal-backdrop" id="modal-report">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Compartir Informe</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-report')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="report-preview-box" id="report-preview-text"></div>
+
+      <div class="share-grid">
+        <button type="button" class="share-btn wa" onclick="shareWhatsApp()">
+          WhatsApp
+        </button>
+        <button type="button" class="share-btn sms" onclick="shareSMS()">
+          Mensaje SMS
+        </button>
+        <button type="button" class="share-btn mail" onclick="shareEmail()">
+          Correo Electrónico
+        </button>
+        <button type="button" class="share-btn" onclick="copyReportText()">
+          Copiar Texto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: PERFIL, CONFIGURACIÓN Y RESPALDO / RECUPERACIÓN
+  ====================================================================== -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Perfil y Configuración</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-settings')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="set-name">Nombre de usuario *</label>
+        <input type="text" class="form-control" id="set-name" />
+      </div>
+
+      <label class="form-label">Tipo de servicio</label>
+
+      <!-- Publicador -->
+      <div class="role-card role-pub" id="set-role-publisher" onclick="selectSetupRole('publisher', 'set')">
+        <div class="role-card-header">
+          <span>Publicador</span>
+          <span class="badge-role-pub">Sin meta de horas</span>
+        </div>
+        <div class="role-card-desc">Solo registra participación (Sí/No), cursos bíblicos y observaciones.</div>
+      </div>
+
+      <!-- Precursor Auxiliar -->
+      <div class="role-card role-aux" id="set-role-auxiliary" onclick="selectSetupRole('auxiliary', 'set')">
+        <div class="role-card-header">
+          <span>Precursor Auxiliar</span>
+          <span class="badge-role-aux">15h o 30h</span>
+        </div>
+        <div class="aux-options" id="set-aux-options" style="display:none;" onclick="event.stopPropagation()">
+          <button type="button" class="aux-btn" id="set-aux-15" onclick="selectAuxGoal(15, 'set')">15 horas</button>
+          <button type="button" class="aux-btn" id="set-aux-30" onclick="selectAuxGoal(30, 'set')">30 horas</button>
+        </div>
+      </div>
+
+      <!-- Precursor Regular -->
+      <div class="role-card role-reg" id="set-role-regular" onclick="selectSetupRole('regular', 'set')">
+        <div class="role-card-header">
+          <span>Precursor Regular</span>
+          <span class="badge-role-reg">50h / mes · 600h / año</span>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="margin-bottom:18px;">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-settings')">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="saveSettings()">Guardar Cambios</button>
+      </div>
+
+      <!-- SECCIÓN DESTACADA: RESPALDO Y RECUPERACIÓN DE DATOS -->
+      <div class="backup-hub-card">
+        <div class="backup-hub-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Respaldo y Recuperación de Datos</span>
+        </div>
+        <p class="backup-hub-desc">
+          Tus registros se guardan únicamente en este navegador. Crea una copia periódica para protegerlos si borras el caché o cambias de teléfono.
+        </p>
+
+        <div class="backup-actions-col">
+          <button type="button" class="btn-primary" onclick="openBackupExportModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Guardar copia de seguridad (Backup)
+          </button>
+
+          <button type="button" class="btn-secondary" style="width:100%;" onclick="openRestoreModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Recuperar copia de seguridad
+          </button>
+        </div>
+
+        <button type="button" class="guide-link-btn" onclick="openTutorialModal('both')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Ver guía de respaldo y recuperación
+        </button>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-secondary" style="width:100%; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container);" onclick="resetAppConfiguration()">
+          Reiniciar configuración inicial
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: EXPORTAR COPIA DE SEGURIDAD (ELECCIÓN DE FORMATO Y GUARDADO)
+  ====================================================================== -->
+  <div class="modal-backdrop priority-modal" id="modal-backup-export">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Guardar Copia de Seguridad</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-backup-export')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Aviso honesto cuando se prueba dentro de una vista previa embebida (iframe) -->
+      <div class="tutorial-banner amber" id="preview-download-warning" style="display:none;">
+        <div class="tutorial-icon-circle amber">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div>
+          <strong>Nota:</strong> Estás en la vista previa de Gemini, donde el visor bloquea las descargas a tu carpeta Descargas. Cuando subas este archivo a GitHub y lo abras en Edge o Chrome, el botón <strong>«Descargar archivo»</strong> guardará tu <code>.json</code> normalmente. Mientras tanto, usa <strong>«Copiar código de respaldo»</strong>.
+        </div>
+      </div>
+
+      <label class="form-label">Elige el formato del archivo de respaldo</label>
+      <div class="format-selector-grid">
+        <button type="button" class="format-option-btn selected" id="fmt-btn-json" onclick="selectBackupFormat('json')">
+          <span class="format-option-title">.json (Recomendado)</span>
+          <span class="format-option-sub">Formato estándar de respaldo</span>
+        </button>
+        <button type="button" class="format-option-btn" id="fmt-btn-txt" onclick="selectBackupFormat('txt')">
+          <span class="format-option-title">.txt (Compatible)</span>
+          <span class="format-option-sub">Texto plano fácil de abrir en Android</span>
+        </button>
+      </div>
+
+      <div class="filename-pill-box">
+        <span class="filename-pill-label">Nombre exacto del archivo que se creará:</span>
+        <span class="filename-pill-val" id="backup-target-filename">Respaldo_Mi_Informe_2026-12-13.json</span>
+      </div>
+
+      <div class="modal-stack-footer" style="margin-top:0; margin-bottom:16px;">
+        <button type="button" class="btn-primary" onclick="executeBackupDownload()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Descargar archivo
+        </button>
+
+        <button type="button" class="btn-secondary" style="width:100%;" onclick="executeBackupNativeShare()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          Guardar / Enviar con Android (Drive, WhatsApp, Archivos)
+        </button>
+
+        <button type="button" class="btn-secondary" style="width:100%;" onclick="copyBackupCode()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copiar código de respaldo
+        </button>
+      </div>
+
+      <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-on-surface-variant); margin-bottom:8px;">
+        ¿Cómo recuperar tus datos más adelante?
+      </div>
+      <div class="tutorial-steps" style="margin-bottom:0;">
+        <div class="tutorial-step-item">
+          <div class="step-badge">1</div>
+          <div class="step-text">Abre <strong>Ajustes (engrane)</strong> y pulsa <strong>Recuperar copia de seguridad</strong>.</div>
+        </div>
+        <div class="tutorial-step-item">
+          <div class="step-badge">2</div>
+          <div class="step-text">Busca en tu carpeta Descargas o en la nube el archivo llamado <strong id="tutorial-exact-filename">Respaldo_Mi_Informe_2026-12-13.json</strong> y selecciónalo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: RECUPERAR COPIA DE SEGURIDAD (ARCHIVO O TEXTO PEGADO)
+  ====================================================================== -->
+  <div class="modal-backdrop priority-modal" id="modal-restore-hub">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Recuperar Copia de Seguridad</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-restore-hub')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="tutorial-banner">
+        <div class="tutorial-icon-circle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div>
+          Busca en tu teléfono (carpeta <strong>Descargas</strong> o <strong>Google Drive</strong>) el archivo llamado <strong id="restore-hint-filename">Respaldo_Mi_Informe_2026-12-13.json</strong> (o <strong>.txt</strong>).
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="triggerRestoreFilePicker()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        Seleccionar archivo de respaldo
+      </button>
+      <input type="file" id="restore-file-input" accept=".json,.txt,application/json,text/plain,*/*" style="display:none;" onchange="handleRestoreFileSelect(event)" />
+
+      <div class="paste-drawer">
+        <button type="button" class="guide-link-btn" style="padding:4px 0;" onclick="togglePasteRestoreBox()">
+          O pega aquí el código de respaldo copiado
+        </button>
+        <div id="paste-restore-box" style="display:none; margin-top:10px;">
+          <textarea
+            id="paste-backup-textarea"
+            class="form-control"
+            rows="4"
+            placeholder='Pega aquí el contenido que empieza con {"app": "Mi informe de predicación"...'
+            onpaste="setTimeout(processPastedBackupText, 60)"
+          ></textarea>
+          <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" onclick="processPastedBackupText()">
+            Validar y restaurar código pegado
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 7: AVISO Y TUTORIALES EDUCATIVOS DE RESPALDO / RECUPERACIÓN
+  ====================================================================== -->
+  <div class="modal-backdrop priority-modal" id="modal-tutorial">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="tutorial-modal-title">Protege tu información</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-tutorial')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="tutorial-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 8: CONFIRMACIÓN DE RECUPERACIÓN DE COPIA DE SEGURIDAD
+  ====================================================================== -->
+  <div class="modal-backdrop priority-modal" id="modal-restore-confirm">
+    <div class="modal-sheet">
+      <div class="sheet-drag-handle"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Confirmar Recuperación</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="cancelRestoreBackup()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="tutorial-banner amber">
+        <div class="tutorial-icon-circle amber">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div>
+          Se encontró una copia de seguridad válida. Al confirmar, se restaurarán todos tus datos y se reemplazarán los registros actuales de este navegador.
+        </div>
+      </div>
+
+      <div class="restore-summary-box" id="restore-summary-content"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="cancelRestoreBackup()">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="confirmRestoreBackup()">Restaurar ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. ICONOS SVG MINIMALISTAS UNIFICADOS (CERO EMOJIS EN ACCIONES)
+    ===================================================================== */
+    const ACTION_SVGS = {
+      plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+      edit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
+      trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`,
+      book: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>`,
+      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`,
+      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`
+    };
+
+    /* =====================================================================
+       2. GENERADOR NATIVO DE ICONOS PNG EN CANVAS PARA ACCESO DIRECTO PWA
+    ===================================================================== */
+    function renderIconToPNGDataURL(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size / 100;
+
+      const r = 24 * s;
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#10B981');
+      grad.addColorStop(1, '#006C4C');
+
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 4.6 * s;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Marco de la puerta
+      ctx.beginPath();
+      ctx.moveTo(55 * s, 41 * s);
+      ctx.lineTo(55 * s, 24 * s);
+      ctx.lineTo(76 * s, 24 * s);
+      ctx.lineTo(76 * s, 76 * s);
+      ctx.stroke();
+
+      // Cabeza predicador
+      ctx.beginPath();
+      ctx.arc(37 * s, 34 * s, 5.6 * s, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Cuerpo predicador
+      ctx.beginPath();
+      ctx.moveTo(32 * s, 76 * s);
+      ctx.lineTo(31 * s, 61 * s);
+      ctx.lineTo(27 * s, 57 * s);
+      ctx.lineTo(27 * s, 46 * s);
+      ctx.lineTo(34 * s, 42 * s);
+      ctx.lineTo(34 * s, 39 * s);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(42 * s, 76 * s);
+      ctx.lineTo(43 * s, 61 * s);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(40 * s, 39 * s);
+      ctx.lineTo(40 * s, 42 * s);
+      ctx.lineTo(47 * s, 46 * s);
+      ctx.lineTo(47 * s, 54 * s);
+      ctx.lineTo(52 * s, 45 * s);
+      ctx.stroke();
+
+      // Cabeza amo de casa
+      ctx.beginPath();
+      ctx.arc(67 * s, 34 * s, 5.6 * s, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Cuerpo amo de casa
+      ctx.beginPath();
+      ctx.moveTo(62 * s, 76 * s);
+      ctx.lineTo(60 * s, 61 * s);
+      ctx.lineTo(57 * s, 57 * s);
+      ctx.lineTo(57 * s, 46 * s);
+      ctx.lineTo(64 * s, 42 * s);
+      ctx.lineTo(64 * s, 39 * s);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(70 * s, 39 * s);
+      ctx.lineTo(70 * s, 42 * s);
+      ctx.lineTo(76 * s, 45 * s);
+      ctx.stroke();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function setupDynamicPWAIcon() {
+      try {
+        const png192 = renderIconToPNGDataURL(192);
+        const png512 = renderIconToPNGDataURL(512);
+
+        document.getElementById('favicon-link').href = png192;
+        document.getElementById('apple-icon-link').href = png512;
+
+        const manifestObj = {
+          name: 'Mi informe de predicación',
+          short_name: 'Mi Informe',
+          description: 'Registro mensual y anual del ministerio',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#F4FBF7',
+          theme_color: '#006C4C',
+          icons: [
+            { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+      } catch (e) {
+        console.error('No se pudo generar el manifiesto:', e);
+      }
+    }
+
+    /* =====================================================================
+       3. SINCRONIZACIÓN DE TEMA CLARO / OSCURO DEL SISTEMA
+    ===================================================================== */
+    const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function syncSystemTheme(e) {
+      const isDark = e ? e.matches : darkMediaQuery.matches;
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0C1511' : '#F4FBF7');
+      }
+      if (document.getElementById('view-annual')?.classList.contains('active')) {
+        renderAnnualView();
+      }
+    }
+
+    if (darkMediaQuery.addEventListener) {
+      darkMediaQuery.addEventListener('change', syncSystemTheme);
+    } else if (darkMediaQuery.addListener) {
+      darkMediaQuery.addListener(syncSystemTheme);
+    }
+
+    /* =====================================================================
+       4. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+    ===================================================================== */
+    const STORAGE_KEY = 'mi_informe_predicacion_v3';
+
+    const MONTH_NAMES = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+    const DAY_NAMES_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+    const todayObj = new Date();
+    const todayStr = toISODate(todayObj);
+
+    let state = {
+      isConfigured: false,
+      profile: {
+        userName: '',
+        role: 'regular', // 'publisher' | 'auxiliary' | 'regular'
+        auxGoal: 15      // 15 | 30
+      },
+      activities: [],
+      students: [],
+      manualParticipated: {}, // { 'YYYY-MM': boolean }
+      observations: {}        // { 'YYYY-MM': string }
+    };
+
+    let currentYear = todayObj.getFullYear();
+    let currentMonth = todayObj.getMonth();
+    let selectedDateStr = todayStr;
+    let serviceYearStart = todayObj.getMonth() >= 8 ? todayObj.getFullYear() : todayObj.getFullYear() - 1;
+
+    let tempObRole = 'regular';
+    let tempObAuxGoal = 15;
+    let tempSetRole = 'regular';
+    let tempSetAuxGoal = 15;
+    let selectedBackupFormat = 'json';
+    let pendingRestorePayload = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('mi_informe_predicacion_v2')
+          || localStorage.getItem('mi_informe_predicacion_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            isConfigured: Boolean(parsed.isConfigured),
+            profile: {
+              userName: parsed.profile?.userName || '',
+              role: parsed.profile?.role || 'regular',
+              auxGoal: Number(parsed.profile?.auxGoal) === 30 ? 30 : 15
+            },
+            activities: Array.isArray(parsed.activities) ? parsed.activities : [],
+            students: Array.isArray(parsed.students) ? parsed.students : [],
+            manualParticipated: parsed.manualParticipated || {},
+            observations: parsed.observations || {}
+          };
+        }
+      } catch (e) {
+        console.error('Error al cargar datos:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Error al guardar datos:', e);
+      }
+    }
+
+    /* =====================================================================
+       5. CONFIGURACIÓN INICIAL (ONBOARDING) Y TUTORIAL DE RESPALDO
+    ===================================================================== */
+    function selectSetupRole(role, prefix) {
+      if (prefix === 'ob') tempObRole = role;
+      else tempSetRole = role;
+
+      ['publisher', 'auxiliary', 'regular'].forEach(r => {
+        const card = document.getElementById(`${prefix}-role-${r}`);
+        if (card) card.classList.toggle('selected', r === role);
+      });
+
+      const auxBox = document.getElementById(`${prefix}-aux-options`);
+      if (auxBox) {
+        auxBox.style.display = role === 'auxiliary' ? 'grid' : 'none';
+      }
+    }
+
+    function selectAuxGoal(goal, prefix) {
+      if (prefix === 'ob') tempObAuxGoal = goal;
+      else tempSetAuxGoal = goal;
+
+      const b15 = document.getElementById(`${prefix}-aux-15`);
+      const b30 = document.getElementById(`${prefix}-aux-30`);
+      if (b15) b15.classList.toggle('active', goal === 15);
+      if (b30) b30.classList.toggle('active', goal === 30);
+    }
+
+    function completeOnboarding() {
+      const nameVal = document.getElementById('ob-name').value.trim();
+      if (!nameVal) {
+        showToast('Por favor escribe tu nombre de usuario');
+        document.getElementById('ob-name').focus();
+        return;
+      }
+
+      state.profile.userName = nameVal;
+      state.profile.role = tempObRole;
+      state.profile.auxGoal = tempObAuxGoal;
+      state.isConfigured = true;
+      saveState();
+
+      document.getElementById('onboarding-screen').classList.remove('active');
+      renderHomeView();
+
+      openTutorialModal('onboarding');
+    }
+
+    function getExactBackupFilename(ext = selectedBackupFormat) {
+      const dateStamp = toISODate(new Date());
+      return `Respaldo_Mi_Informe_${dateStamp}.${ext}`;
+    }
+
+    function openTutorialModal(mode) {
+      const titleEl = document.getElementById('tutorial-modal-title');
+      const bodyEl = document.getElementById('tutorial-modal-body');
+      const exactJsonName = getExactBackupFilename('json');
+
+      if (mode === 'onboarding') {
+        titleEl.innerHTML = `${ACTION_SVGS.shield}<span>Protege tu información</span>`;
+        bodyEl.innerHTML = `
+          <div class="tutorial-banner">
+            <div class="tutorial-icon-circle">${ACTION_SVGS.shield}</div>
+            <div>
+              <strong>Importante sobre tus registros:</strong> Toda tu información se guarda localmente en este teléfono y navegador. Si limpias el caché o los datos del navegador, o si cambias de dispositivo, los registros se pueden perder.
+            </div>
+          </div>
+
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-on-surface-variant); margin-bottom:8px;">
+            Cómo guardar un respaldo en 3 pasos:
+          </div>
+
+          <div class="tutorial-steps">
+            <div class="tutorial-step-item">
+              <div class="step-badge">1</div>
+              <div class="step-text">
+                Toca el icono de <strong>Ajustes (engrane)</strong> ubicado en la esquina superior derecha.
+              </div>
+            </div>
+            <div class="tutorial-step-item">
+              <div class="step-badge">2</div>
+              <div class="step-text">
+                Ve a la sección <strong>Respaldo y Recuperación de Datos</strong> y pulsa <strong>Guardar copia de seguridad (Backup)</strong>.
+              </div>
+            </div>
+            <div class="tutorial-step-item">
+              <div class="step-badge">3</div>
+              <div class="step-text">
+                Descarga o envía a tu nube/WhatsApp el archivo llamado <strong>${exactJsonName}</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-stack-footer">
+            <button type="button" class="btn-primary" onclick="closeModal('modal-tutorial'); showToast('Bienvenido, ' + state.profile.userName);">
+              Entendido, comenzar
+            </button>
+            <button type="button" class="btn-secondary" style="width:100%;" onclick="closeModal('modal-tutorial'); openBackupExportModal();">
+              Hacer mi primer respaldo ahora
+            </button>
+          </div>
+        `;
+      } else {
+        titleEl.innerHTML = `${ACTION_SVGS.shield}<span>Guía de Respaldo y Recuperación</span>`;
+        bodyEl.innerHTML = `
+          <div class="tutorial-banner">
+            <div class="tutorial-icon-circle">${ACTION_SVGS.shield}</div>
+            <div>
+              Tus datos viven en este navegador. Si borras el caché o cambias de teléfono, necesitarás tu copia de seguridad para no perder tu historial.
+            </div>
+          </div>
+
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-primary); margin-bottom:6px;">
+            A. Cómo crear una copia de seguridad
+          </div>
+          <div class="tutorial-steps">
+            <div class="tutorial-step-item">
+              <div class="step-badge">1</div>
+              <div class="step-text">En <strong>Ajustes</strong>, pulsa <strong>Guardar copia de seguridad (Backup)</strong> y elige formato <strong>.json</strong> o <strong>.txt</strong>.</div>
+            </div>
+            <div class="tutorial-step-item">
+              <div class="step-badge">2</div>
+              <div class="step-text">Pulsa <strong>Descargar archivo</strong> o <strong>Guardar / Enviar con Android</strong> para guardar el archivo <strong>${exactJsonName}</strong> en Descargas, Drive o WhatsApp.</div>
+            </div>
+          </div>
+
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-primary); margin-bottom:6px;">
+            B. Cómo recuperar tus datos
+          </div>
+          <div class="tutorial-steps">
+            <div class="tutorial-step-item">
+              <div class="step-badge">1</div>
+              <div class="step-text">Abre <strong>Ajustes</strong> y pulsa <strong>Recuperar copia de seguridad</strong>.</div>
+            </div>
+            <div class="tutorial-step-item">
+              <div class="step-badge">2</div>
+              <div class="step-text">Selecciona el archivo llamado <strong>${exactJsonName}</strong> (o pega el código copiado) y confirma para restaurar toda tu información.</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="closeModal('modal-tutorial')">
+            Cerrar guía
+          </button>
+        `;
+      }
+
+      document.getElementById('modal-tutorial').classList.add('open');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('set-name').value = state.profile.userName;
+      tempSetRole = state.profile.role;
+      tempSetAuxGoal = state.profile.auxGoal;
+      selectSetupRole(tempSetRole, 'set');
+      selectAuxGoal(tempSetAuxGoal, 'set');
+      document.getElementById('modal-settings').classList.add('open');
+    }
+
+    function saveSettings() {
+      const nameVal = document.getElementById('set-name').value.trim();
+      if (!nameVal) {
+        showToast('El nombre de usuario es obligatorio');
+        return;
+      }
+      state.profile.userName = nameVal;
+      state.profile.role = tempSetRole;
+      state.profile.auxGoal = tempSetAuxGoal;
+      state.isConfigured = true;
+      saveState();
+
+      closeModal('modal-settings');
+      renderHomeView();
+      renderAnnualView();
+      showToast('Configuración actualizada');
+    }
+
+    function resetAppConfiguration() {
+      state.isConfigured = false;
+      saveState();
+      closeModal('modal-settings');
+      document.getElementById('ob-name').value = state.profile.userName;
+      selectSetupRole(state.profile.role, 'ob');
+      selectAuxGoal(state.profile.auxGoal, 'ob');
+      document.getElementById('onboarding-screen').classList.add('active');
+    }
+
+    /* =====================================================================
+       6. SISTEMA DE RESPALDO (BACKUP) Y RECUPERACIÓN (COMPATIBLE CON ANDROID)
+    ===================================================================== */
+    function isEmbeddedPreview() {
+      try {
+        return window.self !== window.top;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function buildBackupJSONString() {
+      const backupPayload = {
+        app: 'Mi informe de predicación',
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      return JSON.stringify(backupPayload, null, 2);
+    }
+
+    function selectBackupFormat(fmt) {
+      selectedBackupFormat = fmt === 'txt' ? 'txt' : 'json';
+      document.getElementById('fmt-btn-json').classList.toggle('selected', selectedBackupFormat === 'json');
+      document.getElementById('fmt-btn-txt').classList.toggle('selected', selectedBackupFormat === 'txt');
+
+      const fname = getExactBackupFilename(selectedBackupFormat);
+      document.getElementById('backup-target-filename').textContent = fname;
+      document.getElementById('tutorial-exact-filename').textContent = fname;
+    }
+
+    function openBackupExportModal() {
+      selectBackupFormat('json');
+      const warnBanner = document.getElementById('preview-download-warning');
+      if (warnBanner) {
+        warnBanner.style.display = isEmbeddedPreview() ? 'flex' : 'none';
+      }
+      closeModal('modal-settings');
+      document.getElementById('modal-backup-export').classList.add('open');
+    }
+
+    function executeBackupDownload() {
+      const jsonStr = buildBackupJSONString();
+      const fileName = getExactBackupFilename(selectedBackupFormat);
+      const mimeType = selectedBackupFormat === 'json'
+        ? 'application/json;charset=utf-8'
+        : 'text/plain;charset=utf-8';
+
+      if (isEmbeddedPreview()) {
+        showToast('La vista previa bloquea descargas. Usa "Copiar código de respaldo" o ábrelo desde GitHub en Edge/Chrome.');
+        return;
+      }
+
+      try {
+        const blob = new Blob([jsonStr], { type: mimeType });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        setTimeout(() => {
+          try {
+            URL.revokeObjectURL(blobUrl);
+          } catch (e) {}
+        }, 10000);
+
+        showToast(`Descarga iniciada: ${fileName} — revisa tu carpeta Descargas`);
+      } catch (e) {
+        showToast('No se pudo iniciar la descarga. Usa "Guardar / Enviar con Android" o "Copiar código de respaldo".');
+      }
+    }
+
+    async function executeBackupNativeShare() {
+      if (isEmbeddedPreview()) {
+        showToast('Esta función se activa al abrir la app desde Edge/Chrome (GitHub). En la vista previa usa "Copiar código de respaldo".');
+        return;
+      }
+
+      const jsonStr = buildBackupJSONString();
+      const fileName = getExactBackupFilename(selectedBackupFormat);
+      const mimeType = selectedBackupFormat === 'json' ? 'application/json' : 'text/plain';
+
+      try {
+        const fileObj = new File([jsonStr], fileName, { type: mimeType });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+          await navigator.share({
+            files: [fileObj],
+            title: 'Respaldo Mi informe de predicación',
+            text: `Copia de seguridad: ${fileName}`
+          });
+          showToast(`Respaldo compartido: ${fileName}`);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      showToast('Tu navegador no permite compartir archivos directamente. Usa "Descargar archivo" o "Copiar código de respaldo".');
+    }
+
+    function copyBackupCode() {
+      const jsonStr = buildBackupJSONString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(() => {
+          showToast('Código de respaldo copiado al portapapeles');
+        }).catch(() => fallbackCopy(jsonStr));
+      } else {
+        fallbackCopy(jsonStr);
+      }
+    }
+
+    function openRestoreModal() {
+      document.getElementById('restore-hint-filename').textContent = getExactBackupFilename('json');
+      document.getElementById('paste-restore-box').style.display = 'none';
+      document.getElementById('paste-backup-textarea').value = '';
+      closeModal('modal-settings');
+      document.getElementById('modal-restore-hub').classList.add('open');
+    }
+
+    function togglePasteRestoreBox() {
+      const box = document.getElementById('paste-restore-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function triggerRestoreFilePicker() {
+      const input = document.getElementById('restore-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleRestoreFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        validateAndPreviewBackupRaw(e.target.result);
+      };
+      reader.onerror = function () {
+        showToast('No se pudo leer el archivo seleccionado');
+      };
+      reader.readAsText(file);
+    }
+
+    function processPastedBackupText() {
+      const rawText = document.getElementById('paste-backup-textarea').value.trim();
+      if (!rawText) {
+        showToast('Pega primero el código de respaldo');
+        return;
+      }
+      validateAndPreviewBackupRaw(rawText);
+    }
+
+    function validateAndPreviewBackupRaw(rawText) {
+      try {
+        const cleanText = String(rawText || '').trim();
+        if (cleanText.startsWith('<!DOCTYPE') || cleanText.startsWith('<html')) {
+          showToast('Seleccionaste el archivo HTML de la app, elige el respaldo .json o .txt');
+          return;
+        }
+
+        const parsed = JSON.parse(cleanText);
+        const candidate = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+
+        const hasValidStructure =
+          candidate &&
+          typeof candidate === 'object' &&
+          candidate.profile &&
+          typeof candidate.profile.userName === 'string' &&
+          Array.isArray(candidate.activities);
+
+        if (!hasValidStructure) {
+          showToast('El archivo no contiene un respaldo válido');
+          return;
+        }
+
+        pendingRestorePayload = {
+          isConfigured: true,
+          profile: {
+            userName: candidate.profile.userName || 'Usuario',
+            role: ['publisher', 'auxiliary', 'regular'].includes(candidate.profile.role)
+              ? candidate.profile.role
+              : 'regular',
+            auxGoal: Number(candidate.profile.auxGoal) === 30 ? 30 : 15
+          },
+          activities: Array.isArray(candidate.activities) ? candidate.activities : [],
+          students: Array.isArray(candidate.students) ? candidate.students : [],
+          manualParticipated: candidate.manualParticipated || {},
+          observations: candidate.observations || {}
+        };
+
+        const roleName = pendingRestorePayload.profile.role === 'regular'
+          ? 'Precursor Regular (50h)'
+          : (pendingRestorePayload.profile.role === 'auxiliary'
+            ? `Precursor Auxiliar (${pendingRestorePayload.profile.auxGoal}h)`
+            : 'Publicador');
+
+        const exportDateLabel = parsed.exportedAt
+          ? new Date(parsed.exportedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
+          : 'Copia válida';
+
+        document.getElementById('restore-summary-content').innerHTML = `
+          <div class="summary-row">
+            <span class="summary-label">Usuario:</span>
+            <span class="summary-value">${pendingRestorePayload.profile.userName}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Tipo de servicio:</span>
+            <span class="summary-value">${roleName}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Registros diarios:</span>
+            <span class="summary-value" style="color:var(--md-sys-color-primary);">${pendingRestorePayload.activities.length}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Estudiantes bíblicos:</span>
+            <span class="summary-value" style="color:var(--study-text);">${pendingRestorePayload.students.length}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Fecha de respaldo:</span>
+            <span class="summary-value">${exportDateLabel}</span>
+          </div>
+        `;
+
+        closeModal('modal-restore-hub');
+        document.getElementById('modal-restore-confirm').classList.add('open');
+      } catch (err) {
+        showToast('Formato inválido: elige el archivo Respaldo_Mi_Informe_...json o .txt');
+      }
+    }
+
+    function cancelRestoreBackup() {
+      pendingRestorePayload = null;
+      closeModal('modal-restore-confirm');
+    }
+
+    function confirmRestoreBackup() {
+      if (!pendingRestorePayload) return;
+
+      state = pendingRestorePayload;
+      pendingRestorePayload = null;
+      saveState();
+
+      document.getElementById('onboarding-screen').classList.remove('active');
+      closeModal('modal-restore-confirm');
+      renderHomeView();
+      renderCoursesView();
+      renderAnnualView();
+      showToast('Copia de seguridad restaurada correctamente');
+    }
+
+    /* =====================================================================
+       7. HELPERS DE FACETA, FECHAS Y FORMATO
+    ===================================================================== */
+    function tracksHours() {
+      return state.profile.role !== 'publisher';
+    }
+
+    function getMonthlyGoalHours() {
+      if (state.profile.role === 'regular') return 50;
+      if (state.profile.role === 'auxiliary') return state.profile.auxGoal || 15;
+      return 0;
+    }
+
+    function getRoleDisplayLabel() {
+      if (state.profile.role === 'regular') return 'Precursor Regular (50h)';
+      if (state.profile.role === 'auxiliary') return `Precursor Auxiliar (${state.profile.auxGoal}h)`;
+      return 'Publicador';
+    }
+
+    function getRoleTextClass() {
+      if (state.profile.role === 'regular') return 'role-text-reg';
+      if (state.profile.role === 'auxiliary') return 'role-text-aux';
+      return 'role-text-pub';
+    }
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISODate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDuration(totalMinutes) {
+      const mins = Math.max(0, Math.round(totalMinutes));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (m === 0) return `${h}h`;
+      return `${h}h ${m}'`;
+    }
+
+    function getMonthKey(year, month) {
+      return `${year}-${String(month + 1).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* =====================================================================
+       8. NAVEGACIÓN ENTRE PESTAÑAS
+    ===================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      document.getElementById(`view-${tabName}`).classList.add('active');
+      document.getElementById(`nav-${tabName}`).classList.add('active');
+
+      if (tabName === 'home') renderHomeView();
+      if (tabName === 'courses') renderCoursesView();
+      if (tabName === 'annual') renderAnnualView();
+    }
+
+    /* =====================================================================
+       9. VISTA 1: INFORME MENSUAL, OBSERVACIONES Y CALENDARIO
+    ===================================================================== */
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      } else if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      selectedDateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
+      renderHomeView();
+    }
+
+    function goToToday() {
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      selectedDateStr = toISODate(now);
+      renderHomeView();
+    }
+
+    function getMonthMetrics(year, month) {
+      const prefix = getMonthKey(year, month);
+      const acts = state.activities.filter(a => a.date.startsWith(prefix));
+
+      let serviceMins = 0;
+      let creditMins = 0;
+      let studiesCount = 0;
+      const studentIdsSet = new Set();
+      const activeDaysSet = new Set();
+
+      acts.forEach(a => {
+        activeDaysSet.add(a.date);
+        const mins = (Number(a.hours) || 0) * 60 + (Number(a.minutes) || 0);
+        if (a.type === 'credit') {
+          creditMins += mins;
+        } else {
+          serviceMins += mins;
+        }
+        studiesCount += Number(a.studiesCount) || 0;
+        if (Array.isArray(a.studentIds)) {
+          a.studentIds.forEach(id => studentIdsSet.add(id));
+        }
+      });
+
+      const totalMins = serviceMins + creditMins;
+      const hasActivity = acts.length > 0;
+      const participated = hasActivity ? true : Boolean(state.manualParticipated[prefix]);
+
+      const studiedNames = Array.from(studentIdsSet)
+        .map(id => state.students.find(s => s.id === id)?.name)
+        .filter(Boolean);
+
+      return {
+        acts,
+        serviceMins,
+        creditMins,
+        totalMins,
+        studiesCount,
+        studiedNames,
+        participated,
+        hasActivity,
+        activeDaysCount: activeDaysSet.size
+      };
+    }
+
+    function toggleManualParticipated() {
+      const prefix = getMonthKey(currentYear, currentMonth);
+      const m = getMonthMetrics(currentYear, currentMonth);
+      if (m.hasActivity) {
+        showToast('Ya tienes actividad registrada este mes');
+        return;
+      }
+      state.manualParticipated[prefix] = !m.participated;
+      saveState();
+      renderHomeView();
+    }
+
+    let obsTimeout = null;
+    function saveMonthlyObservations() {
+      const prefix = getMonthKey(currentYear, currentMonth);
+      const val = document.getElementById('month-observations').value;
+      state.observations[prefix] = val;
+      saveState();
+
+      const indicator = document.getElementById('obs-saved-indicator');
+      indicator.style.opacity = '1';
+      clearTimeout(obsTimeout);
+      obsTimeout = setTimeout(() => {
+        indicator.style.opacity = '0';
+      }, 1500);
+    }
+
+    function renderHomeView() {
+      const isCountingHours = tracksHours();
+      const isRegular = state.profile.role === 'regular';
+      const goalH = getMonthlyGoalHours();
+      const goalMins = goalH * 60;
+      const prefix = getMonthKey(currentYear, currentMonth);
+      const m = getMonthMetrics(currentYear, currentMonth);
+
+      const subtitleEl = document.getElementById('header-user-subtitle');
+      subtitleEl.innerHTML = `${state.profile.userName} · <span class="${getRoleTextClass()}">${getRoleDisplayLabel()}</span>`;
+
+      document.getElementById('current-month-label').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+      document.getElementById('current-goal-subtitle').textContent = isCountingHours
+        ? `Meta mensual: ${goalH}h`
+        : 'Participación mensual';
+      document.getElementById('cal-month-short').textContent = MONTH_NAMES[currentMonth];
+
+      document.getElementById('hours-progress-block').style.display = isCountingHours ? 'block' : 'none';
+      document.getElementById('row-service-hours').style.display = isCountingHours ? 'flex' : 'none';
+      document.getElementById('row-credit-hours').style.display = (isCountingHours && (isRegular || m.creditMins > 0)) ? 'flex' : 'none';
+      document.getElementById('row-remaining-hours').style.display = isCountingHours ? 'flex' : 'none';
+      document.getElementById('row-active-days').style.display = isCountingHours ? 'none' : 'flex';
+
+      if (isCountingHours) {
+        document.getElementById('home-total-hours').textContent = formatDuration(m.totalMins);
+        document.getElementById('home-goal-hours').textContent = `/ ${goalH}h`;
+
+        const pct = goalMins > 0 ? Math.round((m.totalMins / goalMins) * 100) : 0;
+        const pctBadge = document.getElementById('home-pct-badge');
+        pctBadge.textContent = `${pct}%`;
+        pctBadge.classList.toggle('done', pct >= 100);
+
+        const servicePct = goalMins > 0 ? Math.min(100, (m.serviceMins / goalMins) * 100) : 0;
+        const creditPct = goalMins > 0 ? Math.min(100 - servicePct, (m.creditMins / goalMins) * 100) : 0;
+        document.getElementById('home-bar-service').style.width = `${servicePct}%`;
+        document.getElementById('home-bar-credit').style.width = `${creditPct}%`;
+
+        document.getElementById('home-service-hours').textContent = formatDuration(m.serviceMins);
+        document.getElementById('home-credit-hours').textContent = formatDuration(m.creditMins);
+        document.getElementById('home-remaining-hours').textContent = formatDuration(Math.max(0, goalMins - m.totalMins));
+      } else {
+        document.getElementById('home-active-days').textContent =
+          `${m.activeDaysCount} ${m.activeDaysCount === 1 ? 'día' : 'días'}`;
+      }
+
+      const partBtn = document.getElementById('participated-toggle');
+      partBtn.textContent = m.participated ? 'Sí' : 'No';
+      partBtn.classList.toggle('active', m.participated);
+
+      const activeStudents = state.students.filter(s => s.status === 'active');
+      const displayStudiesCount = m.studiesCount > 0 ? m.studiesCount : activeStudents.length;
+      document.getElementById('home-studies-count').textContent = displayStudiesCount;
+
+      const namesToShow = m.studiedNames.length > 0
+        ? m.studiedNames.join(', ')
+        : (activeStudents.length > 0 ? activeStudents.map(s => s.name).join(', ') : 'Sin cursos registrados');
+      document.getElementById('home-studies-names').textContent = namesToShow;
+
+      document.getElementById('month-observations').value = state.observations[prefix] || '';
+
+      renderCalendarGrid(m.acts, isCountingHours);
+      renderSelectedDayDetails(isCountingHours);
+    }
+
+    function renderCalendarGrid(monthActs, isCountingHours) {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      let startOffset = firstDay.getDay() - 1;
+      if (startOffset < 0) startOffset = 6;
+
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-cell empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayActs = monthActs.filter(a => a.date === dateStr);
+
+        let dayMins = 0;
+        let hasCredit = false;
+        let dayStudies = 0;
+        dayActs.forEach(a => {
+          dayMins += (Number(a.hours) || 0) * 60 + (Number(a.minutes) || 0);
+          if (a.type === 'credit') hasCredit = true;
+          dayStudies += Number(a.studiesCount) || 0;
+        });
+
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell';
+        if (dateStr === todayStr) cell.classList.add('today');
+        if (dateStr === selectedDateStr) cell.classList.add('selected');
+
+        const numEl = document.createElement('div');
+        numEl.className = 'cal-day-num';
+        numEl.textContent = d;
+        cell.appendChild(numEl);
+
+        if (dayActs.length > 0) {
+          if (isCountingHours && dayMins > 0) {
+            const badge = document.createElement('div');
+            badge.className = 'cal-badge' + (hasCredit ? ' credit' : '');
+            badge.textContent = '+' + formatDuration(dayMins);
+            cell.appendChild(badge);
+          } else {
+            const dot = document.createElement('div');
+            dot.className = 'cal-dot-active';
+            cell.appendChild(dot);
+          }
+
+          if (dayStudies > 0) {
+            const studyBadge = document.createElement('div');
+            studyBadge.className = 'cal-study-pill';
+            studyBadge.textContent = `${dayStudies} est.`;
+            cell.appendChild(studyBadge);
+          }
+        }
+
+        cell.onclick = () => {
+          selectedDateStr = dateStr;
+          renderCalendarGrid(monthActs, isCountingHours);
+          renderSelectedDayDetails(isCountingHours);
+        };
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderSelectedDayDetails(isCountingHours) {
+      const dObj = parseISODate(selectedDateStr);
+      const dayName = DAY_NAMES_SHORT[dObj.getDay()];
+      document.getElementById('selected-day-title').textContent =
+        `${dayName}, ${dObj.getDate()} ${MONTH_NAMES[dObj.getMonth()].toLowerCase()} ${dObj.getFullYear()}`;
+
+      const dayActs = state.activities.filter(a => a.date === selectedDateStr);
+      let totalDayMins = 0;
+      dayActs.forEach(a => {
+        totalDayMins += (Number(a.hours) || 0) * 60 + (Number(a.minutes) || 0);
+      });
+
+      if (dayActs.length === 0) {
+        document.getElementById('selected-day-summary').textContent = 'Sin actividad registrada';
+      } else if (isCountingHours) {
+        document.getElementById('selected-day-summary').textContent = `Tiempo del día: ${formatDuration(totalDayMins)}`;
+      } else {
+        document.getElementById('selected-day-summary').textContent = 'Participación registrada';
+      }
+
+      const listEl = document.getElementById('day-activities-list');
+      listEl.innerHTML = '';
+
+      if (dayActs.length === 0) {
+        listEl.innerHTML = `<div style="font-size:13px; color:var(--md-sys-color-on-surface-variant); padding:6px 0;">Toca "+ Registrar" o el botón "+" para anotar tu predicación de este día.</div>`;
+        return;
+      }
+
+      dayActs.forEach(act => {
+        const mins = (Number(act.hours) || 0) * 60 + (Number(act.minutes) || 0);
+        const isCredit = act.type === 'credit';
+        const stuNames = (act.studentIds || [])
+          .map(id => state.students.find(s => s.id === id)?.name)
+          .filter(Boolean);
+
+        const studyTag = act.studiesCount > 0
+          ? `<span class="tag-type tag-study">${act.studiesCount} curso${act.studiesCount > 1 ? 's' : ''}</span>`
+          : '';
+
+        let subParts = [];
+        if (stuNames.length > 0) subParts.push(`Estudiantes: ${stuNames.join(', ')}`);
+        if (act.notes) subParts.push(act.notes);
+
+        const mainTitle = isCountingHours
+          ? `<span>${formatDuration(mins)}</span><span class="tag-type ${isCredit ? 'tag-credit' : 'tag-service'}">${isCredit ? (act.creditCategory || 'Crédito') : 'Predicación'}</span>${studyTag}`
+          : `<span class="tag-type tag-service">Participación en el ministerio</span>${studyTag}`;
+
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+        item.innerHTML = `
+          <div class="activity-info">
+            <div class="activity-main">${mainTitle}</div>
+            ${subParts.length ? `<div class="activity-sub">${subParts.join(' · ')}</div>` : ''}
+          </div>
+          <div class="activity-actions">
+            <button type="button" class="action-icon-btn" title="Editar actividad" aria-label="Editar actividad" onclick="editActivity('${act.id}')">
+              ${ACTION_SVGS.edit}
+            </button>
+            <button type="button" class="action-icon-btn delete" title="Eliminar actividad" aria-label="Eliminar actividad" onclick="deleteActivity('${act.id}')">
+              ${ACTION_SVGS.trash}
+            </button>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    /* =====================================================================
+       10. MODAL REGISTRAR / EDITAR ACTIVIDAD Y SELECTOR DIGITAL MODERNO
+    ===================================================================== */
+    let digitalStartStr = '';
+    let digitalEndStr = '';
+    let activeDigitalTarget = null;
+
+    function updateDigitalDisplayButtons() {
+      const startEl = document.getElementById('display-start-time');
+      const endEl = document.getElementById('display-end-time');
+      const btnStart = document.getElementById('btn-trigger-start');
+      const btnEnd = document.getElementById('btn-trigger-end');
+
+      if (digitalStartStr) {
+        startEl.textContent = digitalStartStr;
+        startEl.classList.remove('placeholder');
+      } else {
+        startEl.textContent = '--:--';
+        startEl.classList.add('placeholder');
+      }
+
+      if (digitalEndStr) {
+        endEl.textContent = digitalEndStr;
+        endEl.classList.remove('placeholder');
+      } else {
+        endEl.textContent = '--:--';
+        endEl.classList.add('placeholder');
+      }
+
+      btnStart.classList.toggle('active', activeDigitalTarget === 'start');
+      btnEnd.classList.toggle('active', activeDigitalTarget === 'end');
+    }
+
+    function toggleDigitalPicker(target) {
+      const drawer = document.getElementById('digital-picker-drawer');
+      if (activeDigitalTarget === target && drawer.style.display === 'block') {
+        closeDigitalPicker();
+        return;
+      }
+
+      activeDigitalTarget = target;
+      if (target === 'start' && !digitalStartStr) {
+        digitalStartStr = '09:00';
+      } else if (target === 'end' && !digitalEndStr) {
+        if (digitalStartStr) {
+          const [sh, sm] = digitalStartStr.split(':').map(Number);
+          const nextH = (sh + 1) % 24;
+          digitalEndStr = `${String(nextH).padStart(2, '0')}:${String(sm).padStart(2, '0')}`;
+        } else {
+          digitalEndStr = '10:30';
+        }
+      }
+
+      document.getElementById('digital-picker-target-label').textContent =
+        target === 'start' ? 'Seleccionar Hora de inicio' : 'Seleccionar Hora de fin';
+
+      drawer.style.display = 'block';
+      renderDigitalPickerGrids();
+      updateDigitalDisplayButtons();
+      calculateDurationFromClock();
+    }
+
+    function closeDigitalPicker() {
+      activeDigitalTarget = null;
+      document.getElementById('digital-picker-drawer').style.display = 'none';
+      updateDigitalDisplayButtons();
+    }
+
+    function clearDigitalTime() {
+      if (activeDigitalTarget === 'start') digitalStartStr = '';
+      if (activeDigitalTarget === 'end') digitalEndStr = '';
+      closeDigitalPicker();
+    }
+
+    function renderDigitalPickerGrids() {
+      if (!activeDigitalTarget) return;
+      const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
+      const [selH, selM] = (currentVal || '09:00').split(':').map(Number);
+
+      document.getElementById('digital-picker-preview').textContent =
+        `${String(selH).padStart(2, '0')}:${String(selM).padStart(2, '0')}`;
+      document.getElementById('digital-exact-min').value = String(selM).padStart(2, '0');
+
+      const hoursGrid = document.getElementById('digital-hours-grid');
+      hoursGrid.innerHTML = '';
+      for (let h = 0; h < 24; h++) {
+        const hStr = String(h).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'digital-chip' + (h === selH ? ' selected' : '');
+        btn.textContent = hStr;
+        btn.onclick = () => selectDigitalHour(h);
+        hoursGrid.appendChild(btn);
+      }
+
+      const minsGrid = document.getElementById('digital-mins-grid');
+      minsGrid.innerHTML = '';
+      for (let m = 0; m < 60; m += 5) {
+        const mStr = String(m).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'digital-chip' + (m === selM ? ' selected' : '');
+        btn.textContent = mStr;
+        btn.onclick = () => selectDigitalMinute(m);
+        minsGrid.appendChild(btn);
+      }
+    }
+
+    function selectDigitalHour(h) {
+      if (!activeDigitalTarget) return;
+      const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
+      const [, curM] = (currentVal || '09:00').split(':').map(Number);
+      const updated = `${String(h).padStart(2, '0')}:${String(curM).padStart(2, '0')}`;
+
+      if (activeDigitalTarget === 'start') digitalStartStr = updated;
+      else digitalEndStr = updated;
+
+      renderDigitalPickerGrids();
+      updateDigitalDisplayButtons();
+      calculateDurationFromClock();
+    }
+
+    function selectDigitalMinute(m) {
+      if (!activeDigitalTarget) return;
+      const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
+      const [curH] = (currentVal || '09:00').split(':').map(Number);
+      const updated = `${String(curH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+
+      if (activeDigitalTarget === 'start') digitalStartStr = updated;
+      else digitalEndStr = updated;
+
+      renderDigitalPickerGrids();
+      updateDigitalDisplayButtons();
+      calculateDurationFromClock();
+    }
+
+    function onExactMinuteInput() {
+      if (!activeDigitalTarget) return;
+      let val = parseInt(document.getElementById('digital-exact-min').value, 10);
+      if (isNaN(val)) return;
+      val = Math.max(0, Math.min(59, val));
+
+      const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
+      const [curH] = (currentVal || '09:00').split(':').map(Number);
+      const updated = `${String(curH).padStart(2, '0')}:${String(val).padStart(2, '0')}`;
+
+      if (activeDigitalTarget === 'start') digitalStartStr = updated;
+      else digitalEndStr = updated;
+
+      document.getElementById('digital-picker-preview').textContent = updated;
+      updateDigitalDisplayButtons();
+      calculateDurationFromClock();
+    }
+
+    function openActivityModal(existingAct = null) {
+      const isCountingHours = tracksHours();
+      document.getElementById('activity-time-section').style.display = isCountingHours ? 'block' : 'none';
+
+      document.getElementById('activity-modal-title').textContent = existingAct ? 'Editar Actividad' : 'Registrar Actividad';
+      document.getElementById('act-id').value = existingAct ? existingAct.id : '';
+      document.getElementById('act-date').value = existingAct ? existingAct.date : selectedDateStr;
+
+      digitalStartStr = existingAct?.startTime || '';
+      digitalEndStr = existingAct?.endTime || '';
+      closeDigitalPicker();
+
+      document.getElementById('act-hours').value = existingAct ? existingAct.hours : (isCountingHours ? 1 : 0);
+      document.getElementById('act-minutes').value = existingAct ? existingAct.minutes : 0;
+      document.getElementById('act-type').value = existingAct ? existingAct.type : 'service';
+      document.getElementById('act-credit-cat').value = existingAct ? (existingAct.creditCategory || 'LDC Construcción') : 'LDC Construcción';
+      document.getElementById('act-notes').value = existingAct ? (existingAct.notes || '') : '';
+
+      const studiesVal = existingAct ? (existingAct.studiesCount || 0) : 0;
+      document.getElementById('act-studies-val').textContent = studiesVal;
+
+      toggleCreditSubcategory();
+      renderStudentCheckboxes(existingAct ? (existingAct.studentIds || []) : []);
+
+      document.getElementById('modal-activity').classList.add('open');
+    }
+
+    function calculateDurationFromClock() {
+      if (!digitalStartStr || !digitalEndStr) return;
+
+      const [sh, sm] = digitalStartStr.split(':').map(Number);
+      const [eh, em] = digitalEndStr.split(':').map(Number);
+      let diffMins = (eh * 60 + em) - (sh * 60 + sm);
+      if (diffMins < 0) diffMins += 24 * 60;
+
+      document.getElementById('act-hours').value = Math.floor(diffMins / 60);
+      document.getElementById('act-minutes').value = diffMins % 60;
+    }
+
+    function editActivity(id) {
+      const act = state.activities.find(a => a.id === id);
+      if (act) openActivityModal(act);
+    }
+
+    function deleteActivity(id) {
+      state.activities = state.activities.filter(a => a.id !== id);
+      saveState();
+      renderHomeView();
+      showToast('Actividad eliminada');
+    }
+
+    function toggleCreditSubcategory() {
+      const type = document.getElementById('act-type').value;
+      document.getElementById('credit-sub-group').style.display = type === 'credit' ? 'block' : 'none';
+    }
+
+    function setQuickTime(h, m) {
+      document.getElementById('act-hours').value = h;
+      document.getElementById('act-minutes').value = m;
+    }
+
+    function adjustSessionStudies(delta) {
+      const el = document.getElementById('act-studies-val');
+      let val = parseInt(el.textContent, 10) || 0;
+      val = Math.max(0, val + delta);
+      el.textContent = val;
+    }
+
+    function renderStudentCheckboxes(selectedIds) {
+      const container = document.getElementById('act-students-checkboxes');
+      container.innerHTML = '';
+      if (state.students.length === 0) {
+        container.innerHTML = `<div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-top:6px;">Puedes agregar los nombres de tus estudiantes en la pestaña "Cursos".</div>`;
+        return;
+      }
+      state.students.forEach(stu => {
+        const label = document.createElement('label');
+        label.className = 'student-check-item';
+        const checked = selectedIds.includes(stu.id) ? 'checked' : '';
+        label.innerHTML = `
+          <input type="checkbox" value="${stu.id}" ${checked} onchange="syncStudiesCountFromChecks()" />
+          <span>${stu.name}</span>
+        `;
+        container.appendChild(label);
+      });
+    }
+
+    function syncStudiesCountFromChecks() {
+      const checkedCount = document.querySelectorAll('#act-students-checkboxes input:checked').length;
+      const countEl = document.getElementById('act-studies-val');
+      const currentVal = parseInt(countEl.textContent, 10) || 0;
+      if (checkedCount > currentVal) {
+        countEl.textContent = checkedCount;
+      }
+    }
+
+    function saveActivity() {
+      const id = document.getElementById('act-id').value;
+      const date = document.getElementById('act-date').value;
+      const isCountingHours = tracksHours();
+      const hours = isCountingHours ? (parseInt(document.getElementById('act-hours').value, 10) || 0) : 0;
+      const minutes = isCountingHours ? (parseInt(document.getElementById('act-minutes').value, 10) || 0) : 0;
+
+      if (!date) {
+        showToast('Selecciona una fecha');
+        return;
+      }
+      if (isCountingHours && hours === 0 && minutes === 0) {
+        showToast('Ingresa al menos algunos minutos');
+        return;
+      }
+
+      const checkedInputs = document.querySelectorAll('#act-students-checkboxes input:checked');
+      const studentIds = Array.from(checkedInputs).map(inp => inp.value);
+      let studiesCount = parseInt(document.getElementById('act-studies-val').textContent, 10) || 0;
+      if (studentIds.length > studiesCount) studiesCount = studentIds.length;
+
+      const record = {
+        id: id || 'act_' + Date.now(),
+        date,
+        startTime: isCountingHours ? digitalStartStr : '',
+        endTime: isCountingHours ? digitalEndStr : '',
+        hours,
+        minutes,
+        type: isCountingHours ? document.getElementById('act-type').value : 'service',
+        creditCategory: document.getElementById('act-credit-cat').value,
+        studiesCount,
+        studentIds,
+        notes: document.getElementById('act-notes').value.trim()
+      };
+
+      if (id) {
+        const idx = state.activities.findIndex(a => a.id === id);
+        if (idx !== -1) state.activities[idx] = record;
+      } else {
+        state.activities.push(record);
+      }
+
+      const dObj = parseISODate(date);
+      currentYear = dObj.getFullYear();
+      currentMonth = dObj.getMonth();
+      selectedDateStr = date;
+
+      saveState();
+      closeModal('modal-activity');
+      renderHomeView();
+      showToast('Actividad guardada');
+    }
+
+    /* =====================================================================
+       11. VISTA 2: CURSOS BÍBLICOS
+    ===================================================================== */
+    function renderCoursesView() {
+      const container = document.getElementById('students-list-container');
+      container.innerHTML = '';
+
+      if (state.students.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aún no has agregado estudiantes de la Biblia.<br>Toca <strong>"+ Nuevo Estudiante"</strong> para comenzar.</div>`;
+        return;
+      }
+
+      const monthPrefix = getMonthKey(currentYear, currentMonth);
+
+      state.students.forEach(stu => {
+        const monthSessions = state.activities.filter(a => a.date.startsWith(monthPrefix) && (a.studentIds || []).includes(stu.id)).length;
+        const totalSessions = state.activities.filter(a => (a.studentIds || []).includes(stu.id)).length;
+
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+        item.style.alignItems = 'flex-start';
+        item.innerHTML = `
+          <div class="activity-info">
+            <div class="activity-main">
+              <span>${stu.name}</span>
+              <span class="tag-type ${stu.status === 'active' ? 'tag-study' : 'tag-credit'}">
+                ${stu.status === 'active' ? 'Activo' : 'En pausa'}
+              </span>
+            </div>
+            ${stu.publication ? `<div class="activity-sub">${ACTION_SVGS.book}<span>${stu.publication}</span></div>` : ''}
+            ${stu.notes ? `<div class="activity-sub">${ACTION_SVGS.clock}<span>${stu.notes}</span></div>` : ''}
+            <div class="activity-sub" style="margin-top:4px; color:var(--study-text); font-weight:700;">
+              Sesiones este mes: ${monthSessions} · Total: ${totalSessions}
+            </div>
+          </div>
+          <div class="activity-actions">
+            <button type="button" class="action-icon-btn study-add" title="Registrar sesión hoy" aria-label="Registrar sesión hoy" onclick="quickLogStudy('${stu.id}')">
+              ${ACTION_SVGS.plus}
+            </button>
+            <button type="button" class="action-icon-btn" title="Editar estudiante" aria-label="Editar estudiante" onclick="editStudent('${stu.id}')">
+              ${ACTION_SVGS.edit}
+            </button>
+            <button type="button" class="action-icon-btn delete" title="Eliminar estudiante" aria-label="Eliminar estudiante" onclick="deleteStudent('${stu.id}')">
+              ${ACTION_SVGS.trash}
+            </button>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function quickLogStudy(studentId) {
+      openActivityModal();
+      const cb = document.querySelector(`#act-students-checkboxes input[value="${studentId}"]`);
+      if (cb) {
+        cb.checked = true;
+        syncStudiesCountFromChecks();
+      }
+    }
+
+    function openStudentModal(stu = null) {
+      document.getElementById('student-modal-title').textContent = stu ? 'Editar Estudiante' : 'Nuevo Estudiante';
+      document.getElementById('stu-id').value = stu ? stu.id : '';
+      document.getElementById('stu-name').value = stu ? stu.name : '';
+      document.getElementById('stu-pub').value = stu ? (stu.publication || '') : '';
+      document.getElementById('stu-notes').value = stu ? (stu.notes || '') : '';
+      document.getElementById('stu-status').value = stu ? (stu.status || 'active') : 'active';
+      document.getElementById('modal-student').classList.add('open');
+    }
+
+    function editStudent(id) {
+      const stu = state.students.find(s => s.id === id);
+      if (stu) openStudentModal(stu);
+    }
+
+    function deleteStudent(id) {
+      state.students = state.students.filter(s => s.id !== id);
+      saveState();
+      renderCoursesView();
+      renderHomeView();
+      showToast('Estudiante eliminado');
+    }
+
+    function saveStudent() {
+      const id = document.getElementById('stu-id').value;
+      const name = document.getElementById('stu-name').value.trim();
+      if (!name) {
+        showToast('Escribe el nombre del estudiante');
+        return;
+      }
+
+      const stuObj = {
+        id: id || 'stu_' + Date.now(),
+        name,
+        publication: document.getElementById('stu-pub').value.trim(),
+        notes: document.getElementById('stu-notes').value.trim(),
+        status: document.getElementById('stu-status').value
+      };
+
+      if (id) {
+        const idx = state.students.findIndex(s => s.id === id);
+        if (idx !== -1) state.students[idx] = stuObj;
+      } else {
+        state.students.push(stuObj);
+      }
+
+      saveState();
+      closeModal('modal-student');
+      renderCoursesView();
+      renderHomeView();
+      showToast('Estudiante guardado');
+    }
+
+    /* =====================================================================
+       12. VISTA 3: PLAN ANUAL (SEPTIEMBRE - AGOSTO CON GRÁFICA SVG RESPONSIVA)
+    ===================================================================== */
+    function changeServiceYear(delta) {
+      serviceYearStart += delta;
+      renderAnnualView();
+    }
+
+    function getServiceYearMonths(startYear) {
+      const list = [];
+      for (let i = 0; i < 12; i++) {
+        const m = (8 + i) % 12;
+        const y = m >= 8 ? startYear : startYear + 1;
+        list.push({ year: y, month: m, index: i });
+      }
+      return list;
+    }
+
+    function renderAnnualView() {
+      const isCountingHours = tracksHours();
+      const monthlyGoal = getMonthlyGoalHours();
+      const annualGoal = state.profile.role === 'regular' ? 600 : monthlyGoal * 12;
+      const annualGoalMins = annualGoal * 60;
+      const monthlyGoalMins = monthlyGoal * 60;
+
+      document.getElementById('service-year-label').textContent = `${serviceYearStart}-${serviceYearStart + 1}`;
+      document.getElementById('annual-role-title').textContent = isCountingHours
+        ? `${getRoleDisplayLabel()} · Meta Anual`
+        : 'Publicador · Resumen del Año de Servicio';
+
+      document.getElementById('annual-chart-wrapper').style.display = isCountingHours ? 'block' : 'none';
+      document.getElementById('annual-progress-bar').style.display = isCountingHours ? 'flex' : 'none';
+      document.getElementById('annual-pct-badge').style.display = isCountingHours ? 'inline-block' : 'none';
+
+      const months = getServiceYearMonths(serviceYearStart);
+      let cumServiceMins = 0;
+      let cumCreditMins = 0;
+      let activeMonthsCount = 0;
+      const cumulativePoints = [];
+
+      const listContainer = document.getElementById('annual-months-list');
+      listContainer.innerHTML = '';
+
+      let elapsedMonthsCount = 0;
+      const nowYM = todayObj.getFullYear() * 12 + todayObj.getMonth();
+
+      months.forEach((item, idx) => {
+        const m = getMonthMetrics(item.year, item.month);
+        if (m.participated) activeMonthsCount++;
+        cumServiceMins += m.serviceMins;
+        cumCreditMins += m.creditMins;
+        const cumTotal = cumServiceMins + cumCreditMins;
+        cumulativePoints.push(cumTotal / 60);
+
+        const itemYM = item.year * 12 + item.month;
+        if (itemYM <= nowYM) elapsedMonthsCount = idx + 1;
+
+        const row = document.createElement('div');
+        row.className = 'month-list-item';
+
+        if (isCountingHours) {
+          const sPct = monthlyGoalMins > 0 ? Math.min(100, (m.serviceMins / monthlyGoalMins) * 100) : 0;
+          const cPct = monthlyGoalMins > 0 ? Math.min(100 - sPct, (m.creditMins / monthlyGoalMins) * 100) : 0;
+
+          row.innerHTML = `
+            <div class="month-list-top">
+              <span>${MONTH_NAMES[item.month]} <span style="font-weight:500; color:var(--md-sys-color-on-surface-variant); font-size:12px;">${item.year}</span></span>
+              <span>${formatDuration(m.totalMins)} <span style="color:var(--md-sys-color-on-surface-variant); font-weight:500;">/ ${monthlyGoal}h</span></span>
+            </div>
+            <div class="dual-progress" style="height:9px; margin-bottom:0;">
+              <div class="bar-service" style="width:${sPct}%"></div>
+              <div class="bar-credit" style="width:${cPct}%"></div>
+            </div>
+            ${m.creditMins > 0 ? `<div class="month-list-sub"><span>Predicación: ${formatDuration(m.serviceMins)}</span><span style="color:var(--amber-text)">Créditos: +${formatDuration(m.creditMins)}</span></div>` : ''}
+          `;
+        } else {
+          const activeStudents = state.students.filter(s => s.status === 'active');
+          const monthStudies = m.studiesCount > 0 ? m.studiesCount : activeStudents.length;
+          row.innerHTML = `
+            <div class="month-list-top" style="margin-bottom:0;">
+              <span>${MONTH_NAMES[item.month]} <span style="font-weight:500; color:var(--md-sys-color-on-surface-variant); font-size:12px;">${item.year}</span></span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${monthStudies > 0 ? `<span class="tag-type tag-study">${monthStudies} curso${monthStudies > 1 ? 's' : ''}</span>` : ''}
+                <span class="tag-type ${m.participated ? 'tag-service' : 'tag-credit'}">${m.participated ? 'Participó' : 'Sin registro'}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        row.onclick = () => {
+          currentYear = item.year;
+          currentMonth = item.month;
+          selectedDateStr = `${item.year}-${String(item.month + 1).padStart(2, '0')}-01`;
+          switchTab('home');
+        };
+
+        listContainer.appendChild(row);
+      });
+
+      const totalAnnualMins = cumServiceMins + cumCreditMins;
+
+      if (isCountingHours) {
+        const annualPct = annualGoalMins > 0 ? Math.round((totalAnnualMins / annualGoalMins) * 100) : 0;
+        document.getElementById('annual-total-hours').textContent = formatDuration(totalAnnualMins);
+        document.getElementById('annual-goal-hours').textContent = `/ ${annualGoal}h`;
+
+        const pctBadge = document.getElementById('annual-pct-badge');
+        pctBadge.textContent = `${annualPct}%`;
+        pctBadge.classList.toggle('done', annualPct >= 100);
+
+        const sAnnualPct = annualGoalMins > 0 ? Math.min(100, (cumServiceMins / annualGoalMins) * 100) : 0;
+        const cAnnualPct = annualGoalMins > 0 ? Math.min(100 - sAnnualPct, (cumCreditMins / annualGoalMins) * 100) : 0;
+        document.getElementById('annual-bar-service').style.width = `${sAnnualPct}%`;
+        document.getElementById('annual-bar-credit').style.width = `${cAnnualPct}%`;
+
+        document.getElementById('annual-service-pill').style.display = 'inline-block';
+        document.getElementById('annual-credit-pill').style.display = 'inline-block';
+        document.getElementById('annual-service-pill').textContent = `Predicación: ${formatDuration(cumServiceMins)}`;
+        document.getElementById('annual-credit-pill').textContent = `Créditos sumados: ${formatDuration(cumCreditMins)}`;
+
+        document.getElementById('annual-remaining').textContent = formatDuration(Math.max(0, annualGoalMins - totalAnnualMins));
+        document.getElementById('annual-active-months').textContent = `${activeMonthsCount} / 12`;
+
+        renderAnnualSVGChart(cumulativePoints, annualGoal, elapsedMonthsCount);
+      } else {
+        document.getElementById('annual-total-hours').textContent = `${activeMonthsCount} meses`;
+        document.getElementById('annual-goal-hours').textContent = '/ 12 meses';
+        document.getElementById('annual-service-pill').style.display = 'none';
+        document.getElementById('annual-credit-pill').style.display = 'none';
+        document.getElementById('annual-remaining').textContent = `${12 - activeMonthsCount} restantes`;
+        document.getElementById('annual-active-months').textContent = `${activeMonthsCount} / 12`;
+      }
+    }
+
+    function renderAnnualSVGChart(cumulativePoints, annualGoal, elapsedMonthsCount) {
+      const svg = document.getElementById('annual-chart-svg');
+      if (!svg) return;
+
+      const W = 340;
+      const H = 175;
+      const padL = 40;
+      const padR = 14;
+      const padT = 14;
+      const padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(annualGoal, ...cumulativePoints, 60);
+      const getX = (idx) => padL + (idx / 11) * plotW;
+      const getY = (val) => padT + plotH - (val / maxVal) * plotH;
+
+      let markup = '';
+
+      // Líneas guía horizontales y etiquetas del eje Y
+      [0, 0.25, 0.5, 0.75, 1].forEach(ratio => {
+        const val = Math.round(maxVal * ratio);
+        const y = getY(val).toFixed(1);
+        markup += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--md-sys-color-outline-variant)" stroke-opacity="0.55" stroke-width="1" />`;
+        markup += `<text x="${padL - 6}" y="${y}" fill="var(--md-sys-color-on-surface-variant)" font-size="10" font-weight="600" text-anchor="end" dominant-baseline="middle">${val}h</text>`;
+      });
+
+      // Etiquetas de meses en el eje X
+      const monthLabels = ['sep', '', 'nov', '', 'ene', '', 'mar', '', 'may', '', 'jul', 'ago'];
+      monthLabels.forEach((lbl, i) => {
+        if (!lbl) return;
+        const x = getX(i).toFixed(1);
+        markup += `<text x="${x}" y="${H - 6}" fill="var(--md-sys-color-on-surface-variant)" font-size="10" font-weight="600" text-anchor="middle">${lbl}</text>`;
+      });
+
+      // Línea ideal anual punteada
+      let idealPoints = [];
+      for (let i = 0; i < 12; i++) {
+        const idealVal = (annualGoal / 12) * (i + 1);
+        idealPoints.push(`${getX(i).toFixed(1)},${getY(idealVal).toFixed(1)}`);
+      }
+      markup += `<polyline fill="none" stroke="var(--md-sys-color-outline)" stroke-width="1.8" stroke-dasharray="4 4" points="${idealPoints.join(' ')}" />`;
+
+      // Línea real acumulada en verde esmeralda M3
+      const limitIdx = elapsedMonthsCount > 0 ? Math.min(12, elapsedMonthsCount) : 12;
+      let realPoints = [];
+      let circles = '';
+      for (let i = 0; i < limitIdx; i++) {
+        const x = getX(i).toFixed(1);
+        const y = getY(cumulativePoints[i]).toFixed(1);
+        realPoints.push(`${x},${y}`);
+        circles += `<circle cx="${x}" cy="${y}" r="4" fill="var(--md-sys-color-primary)" />`;
+      }
+      if (realPoints.length > 0) {
+        markup += `<polyline fill="none" stroke="var(--md-sys-color-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${realPoints.join(' ')}" />`;
+        markup += circles;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    /* =====================================================================
+       13. COMPARTIR INFORME
+    ===================================================================== */
+    function formatReportHours(totalMinutes) {
+      const mins = Math.max(0, Math.round(totalMinutes));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (m === 0) return `${h}`;
+      return `${h}h ${m}'`;
+    }
+
+    function buildReportString() {
+      const prefix = getMonthKey(currentYear, currentMonth);
+      const m = getMonthMetrics(currentYear, currentMonth);
+      const isCountingHours = tracksHours();
+      const activeNames = state.students.filter(s => s.status === 'active').map(s => s.name);
+      const studiesCount = m.studiesCount > 0 ? m.studiesCount : activeNames.length;
+      const obsText = (state.observations[prefix] || '').trim();
+
+      const lines = [
+        'Informe de predicación',
+        state.profile.userName,
+        `${MONTH_NAMES[currentMonth]} ${currentYear}`,
+        m.participated ? 'Sí prediqué' : 'No prediqué'
+      ];
+
+      if (isCountingHours) {
+        lines.push(`Horas: ${formatReportHours(m.serviceMins)}`);
+        if (m.creditMins > 0) {
+          lines.push(`Créditos de horas: ${formatReportHours(m.creditMins)}`);
+        }
+      }
+
+      lines.push(`Cursos: ${studiesCount}`);
+
+      if (obsText) {
+        lines.push(`Observaciones: ${obsText}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function openReportModal() {
+      document.getElementById('report-preview-text').textContent = buildReportString();
+      document.getElementById('modal-report').classList.add('open');
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(buildReportString());
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function shareSMS() {
+      const text = encodeURIComponent(buildReportString());
+      window.location.href = `sms:?body=${text}`;
+    }
+
+    function shareEmail() {
+      const subject = encodeURIComponent(`Informe de predicación - ${state.profile.userName} (${MONTH_NAMES[currentMonth]} ${currentYear})`);
+      const body = encodeURIComponent(buildReportString());
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    }
+
+    function copyReportText() {
+      const text = buildReportString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Informe copiado al portapapeles');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copiado al portapapeles');
+    }
+
+    /* =====================================================================
+       14. CIERRE DE MODALES E INICIALIZACIÓN
+    ===================================================================== */
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          if (backdrop.id === 'modal-restore-confirm') {
+            cancelRestoreBackup();
+          } else {
+            backdrop.classList.remove('open');
+          }
+        }
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSystemTheme();
+      setupDynamicPWAIcon();
+      loadState();
+
+      if (!state.isConfigured) {
+        document.getElementById('onboarding-screen').classList.add('active');
+      } else {
+        renderHomeView();
+      }
+    });
+  </script>
+</body>
+</html>
