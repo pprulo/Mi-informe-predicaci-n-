@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mi informe de predicación</title>
-  <meta name="theme-color" id="meta-theme-color" content="#F4FBF7" />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f8f7" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -14,159 +14,117 @@
   <link id="apple-icon-link" rel="apple-touch-icon" />
   <link id="manifest-link" rel="manifest" />
 
-  <!-- Tipografía expresiva Material 3 (Plus Jakarta Sans + Roboto) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-
   <style>
     /* =====================================================================
-       1. SISTEMA DE DISEÑO MATERIAL 3 EXPRESSIVE (ANDROID 17+)
-          Paleta tonal armónica (Claro / Oscuro automático)
+       1. SISTEMA DE DISEÑO Y PALETA ARMÓNICA (CLARO / OSCURO AUTOMÁTICO)
     ===================================================================== */
     :root {
-      /* Superficies tonales M3 Expressive (Tinted Neutral Greens) */
-      --md-sys-color-background: #F4FBF7;
-      --md-sys-color-surface: #F4FBF7;
-      --md-sys-color-surface-container-lowest: #FFFFFF;
-      --md-sys-color-surface-container-low: #EDF6F1;
-      --md-sys-color-surface-container: #E5F1EB;
-      --md-sys-color-surface-container-high: #DCEBE4;
-      --md-sys-color-surface-container-highest: #D3E5DC;
+      --bg: #f5f8f7;
+      --surface: #ffffff;
+      --surface-2: #eff4f2;
+      --surface-3: #e1eae6;
+      --border: #d9e4df;
+      --text: #13221c;
+      --text-muted: #566b62;
 
-      /* Texto y contornos */
-      --md-sys-color-on-surface: #121F1A;
-      --md-sys-color-on-surface-variant: #3E524A;
-      --md-sys-color-outline: #6E8279;
-      --md-sys-color-outline-variant: #BFCFC7;
+      /* Verde Esmeralda Principal (Marca, Interfaz y Horas de predicación) */
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-text: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --primary-contrast: #ffffff;
 
-      /* Verde Esmeralda Principal (Primary) */
-      --md-sys-color-primary: #006C4C;
-      --md-sys-color-primary-vibrant: #059669;
-      --md-sys-color-on-primary: #FFFFFF;
-      --md-sys-color-primary-container: #89F8C7;
-      --md-sys-color-on-primary-container: #002114;
-
-      /* Verde Lima Fresca Exclusivo (Cursos bíblicos / Tertiary Botanical) */
-      --study-dot: #65A30D;
-      --study-text: #365314;
-      --study-container: #ECFCCB;
-      --study-border: #A3E635;
+      /* Verde Hoja / Lima Fresca Exclusivo (Cursos bíblicos) */
+      --study-dot: #84CC16;
+      --study-text: #4D7C0F;
+      --study-soft: rgba(132, 204, 22, 0.15);
+      --study-border: rgba(132, 204, 22, 0.42);
 
       /* Ámbar Cálido (Créditos de horas) */
-      --amber: #D97706;
-      --amber-text: #92400E;
-      --amber-container: #FEF3C7;
-      --amber-border: #F59E0B;
+      --amber: #F59E0B;
+      --amber-text: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
 
       /* Rojo Coral Suave (Horas restantes y eliminar) */
-      --md-sys-color-error: #BA1A1A;
-      --md-sys-color-on-error: #FFFFFF;
-      --md-sys-color-error-container: #FFDAD6;
-      --md-sys-color-on-error-container: #410002;
+      --danger: #EF4444;
+      --danger-text: #DC2626;
+      --danger-soft: rgba(239, 68, 68, 0.11);
 
-      /* Contenedores Tonales por Faceta de Servicio */
+      /* Colores por Faceta de Servicio */
       --pub-bg: #DCFCE7;
-      --pub-text: #14532D;
-      --pub-border: #22C55E;
-      --pub-tint: #F0FDF4;
+      --pub-text: #15803D;
+      --pub-border: #4ADE80;
+      --pub-tint: rgba(74, 222, 128, 0.10);
 
       --aux-bg: #CCFBF1;
-      --aux-text: #115E59;
-      --aux-border: #14B8A6;
-      --aux-tint: #F0FDFA;
+      --aux-text: #0F766E;
+      --aux-border: #2DD4BF;
+      --aux-tint: rgba(45, 212, 191, 0.10);
 
       --reg-bg: #DBEAFE;
-      --reg-text: #1E3A8A;
-      --reg-border: #3B82F6;
-      --reg-tint: #EFF6FF;
+      --reg-text: #1D4ED8;
+      --reg-border: #60A5FA;
+      --reg-tint: rgba(96, 165, 250, 0.10);
 
-      /* Snackbar M3 (Inverse Surface) */
-      --md-sys-color-inverse-surface: #27342E;
-      --md-sys-color-inverse-on-surface: #EAF5EF;
-
-      /* Elevación tonal + sombras suaves M3 */
-      --elevation-1: 0 2px 6px rgba(18, 31, 26, 0.04), 0 1px 2px rgba(18, 31, 26, 0.06);
-      --elevation-2: 0 6px 16px rgba(0, 108, 76, 0.08), 0 2px 6px rgba(18, 31, 26, 0.05);
-      --elevation-3: 0 12px 28px rgba(0, 108, 76, 0.14), 0 4px 10px rgba(18, 31, 26, 0.08);
-
-      /* Tokens de forma Material 3 Expressive */
-      --shape-xs: 8px;
-      --shape-sm: 12px;
-      --shape-md: 18px;
-      --shape-lg: 24px;
-      --shape-xl: 28px;
-      --shape-full: 9999px;
-
-      /* Curvas físicas tipo resorte (Expressive Motion) */
-      --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --standard-easing: cubic-bezier(0.2, 0, 0, 1);
+      --header-bg: rgba(245, 248, 247, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --shadow: 0 6px 20px rgba(16, 185, 129, 0.06), 0 2px 6px rgba(19, 34, 28, 0.04);
+      --hero-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.09), #ffffff);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        /* Superficies tonales M3 Expressive Dark */
-        --md-sys-color-background: #0C1511;
-        --md-sys-color-surface: #0C1511;
-        --md-sys-color-surface-container-lowest: #070F0C;
-        --md-sys-color-surface-container-low: #141E1A;
-        --md-sys-color-surface-container: #192520;
-        --md-sys-color-surface-container-high: #23302A;
-        --md-sys-color-surface-container-highest: #2E3C35;
+        --bg: #0e1613;
+        --surface: #16221d;
+        --surface-2: #1e2d27;
+        --surface-3: #283b33;
+        --border: #2c4138;
+        --text: #eef6f2;
+        --text-muted: #93aba1;
 
-        --md-sys-color-on-surface: #DFE8E2;
-        --md-sys-color-on-surface-variant: #BECAC3;
-        --md-sys-color-outline: #88948E;
-        --md-sys-color-outline-variant: #3E4A44;
+        /* Verde Esmeralda Principal */
+        --primary: #10B981;
+        --primary-hover: #059669;
+        --primary-text: #34D399;
+        --primary-soft: rgba(16, 185, 129, 0.18);
+        --primary-contrast: #ffffff;
 
-        /* Verde Esmeralda Principal (Dark Tone 80) */
-        --md-sys-color-primary: #6CDBAC;
-        --md-sys-color-primary-vibrant: #34D399;
-        --md-sys-color-on-primary: #003826;
-        --md-sys-color-primary-container: #005138;
-        --md-sys-color-on-primary-container: #89F8C7;
+        /* Verde Hoja / Lima Fresca Exclusivo (Cursos bíblicos) */
+        --study-dot: #84CC16;
+        --study-text: #A3E635;
+        --study-soft: rgba(132, 204, 22, 0.18);
+        --study-border: rgba(163, 230, 53, 0.36);
 
-        /* Verde Lima Fresca Exclusivo (Dark) */
-        --study-dot: #A3E635;
-        --study-text: #D9F99D;
-        --study-container: #273A12;
-        --study-border: #65A30D;
+        /* Ámbar Cálido */
+        --amber: #F59E0B;
+        --amber-text: #FBBF24;
+        --amber-soft: rgba(245, 158, 11, 0.16);
 
-        /* Ámbar Cálido (Dark) */
-        --amber: #FBBF24;
-        --amber-text: #FDE68A;
-        --amber-container: #452708;
-        --amber-border: #D97706;
+        /* Rojo Coral Suave */
+        --danger: #F87171;
+        --danger-text: #F87171;
+        --danger-soft: rgba(248, 113, 113, 0.15);
 
-        /* Rojo Coral Suave (Dark) */
-        --md-sys-color-error: #FFB4AB;
-        --md-sys-color-on-error: #690005;
-        --md-sys-color-error-container: #7F1D1D;
-        --md-sys-color-on-error-container: #FFDAD6;
-
-        /* Contenedores Tonales por Faceta en Modo Oscuro */
-        --pub-bg: #143622;
+        /* Colores por Faceta en Modo Oscuro */
+        --pub-bg: rgba(34, 197, 94, 0.18);
         --pub-text: #86EFAC;
         --pub-border: #4ADE80;
-        --pub-tint: #13281C;
+        --pub-tint: rgba(34, 197, 94, 0.12);
 
-        --aux-bg: #113835;
+        --aux-bg: rgba(20, 184, 166, 0.18);
         --aux-text: #5EEAD4;
         --aux-border: #2DD4BF;
-        --aux-tint: #112A28;
+        --aux-tint: rgba(20, 184, 166, 0.12);
 
-        --reg-bg: #172B4D;
+        --reg-bg: rgba(59, 130, 246, 0.18);
         --reg-text: #93C5FD;
         --reg-border: #60A5FA;
-        --reg-tint: #14223B;
+        --reg-tint: rgba(59, 130, 246, 0.12);
 
-        /* Snackbar M3 Dark */
-        --md-sys-color-inverse-surface: #DFE8E2;
-        --md-sys-color-inverse-on-surface: #1A2621;
-
-        --elevation-1: 0 2px 6px rgba(0, 0, 0, 0.28);
-        --elevation-2: 0 6px 18px rgba(0, 0, 0, 0.36);
-        --elevation-3: 0 12px 30px rgba(0, 0, 0, 0.48);
+        --header-bg: rgba(14, 22, 19, 0.92);
+        --nav-bg: rgba(22, 34, 29, 0.95);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+        --hero-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.18), #16221d);
       }
     }
 
@@ -178,31 +136,27 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--md-sys-color-background);
-      color: var(--md-sys-color-on-surface);
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
-      line-height: 1.48;
+      line-height: 1.45;
       overflow-x: hidden;
-      padding-bottom: 112px;
-      transition: background-color 0.25s var(--standard-easing), color 0.25s var(--standard-easing);
-    }
-
-    h1, h2, h3, .app-title, .big-hours-val, .month-nav-center, .modal-title, .mini-box-val {
-      font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+      padding-bottom: 98px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* =====================================================================
-       2. CONFIGURACIÓN INICIAL (ONBOARDING) Y TARJETAS DE FACETA M3
+       2. CONFIGURACIÓN INICIAL (ONBOARDING) Y TARJETAS DE FACETA
     ===================================================================== */
     .onboarding-overlay {
       position: fixed;
       inset: 0;
-      background: var(--md-sys-color-background);
+      background: var(--bg);
       z-index: 100;
       overflow-y: auto;
       display: none;
-      padding: 28px 16px 48px;
+      padding: 22px 16px 40px;
     }
 
     .onboarding-overlay.active {
@@ -216,166 +170,148 @@
 
     .onboarding-hero {
       text-align: center;
-      margin-bottom: 22px;
-      padding-top: 8px;
+      margin-bottom: 20px;
+      padding-top: 6px;
     }
 
-    /* Contenedor de marca con geometría orgánica M3 Expressive */
     .onboarding-logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 28px;
-      margin: 0 auto 14px;
-      background: linear-gradient(145deg, #10B981, #006C4C);
-      box-shadow: 0 12px 28px rgba(0, 108, 76, 0.28);
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: transform 0.35s var(--spring-easing), border-radius 0.35s var(--spring-easing);
-    }
-
-    .onboarding-logo:hover {
-      transform: scale(1.04) rotate(-2deg);
-      border-radius: 34px;
     }
 
     .role-card {
-      background: var(--md-sys-color-surface-container-low);
-      border: 1.5px solid var(--md-sys-color-outline-variant);
-      border-radius: var(--shape-lg);
-      padding: 16px;
-      margin-bottom: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
       cursor: pointer;
-      transition: transform 0.22s var(--spring-easing), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .role-card:active {
-      transform: scale(0.985);
+      transition: all 0.16s ease;
     }
 
     .role-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 6px;
+      font-size: 15.5px;
+      margin-bottom: 5px;
       gap: 8px;
     }
 
     .role-card-desc {
       font-size: 13px;
-      color: var(--md-sys-color-on-surface-variant);
-      line-height: 1.42;
+      color: var(--text-muted);
     }
 
     /* Publicador: Verde claro fresco */
     .badge-role-pub {
       background: var(--pub-bg);
       color: var(--pub-text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: var(--shape-full);
+      padding: 3px 10px;
+      border-radius: 999px;
       white-space: nowrap;
     }
     .role-card.role-pub.selected {
       border-color: var(--pub-border);
       background: var(--pub-tint);
-      box-shadow: var(--elevation-1);
     }
 
     /* Precursor Auxiliar: Verde jade / turquesa luminoso */
     .badge-role-aux {
       background: var(--aux-bg);
       color: var(--aux-text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: var(--shape-full);
+      padding: 3px 10px;
+      border-radius: 999px;
       white-space: nowrap;
     }
     .role-card.role-aux.selected {
       border-color: var(--aux-border);
       background: var(--aux-tint);
-      box-shadow: var(--elevation-1);
     }
 
     /* Precursor Regular: Azul sereno amigable */
     .badge-role-reg {
       background: var(--reg-bg);
       color: var(--reg-text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: var(--shape-full);
+      padding: 3px 10px;
+      border-radius: 999px;
       white-space: nowrap;
     }
     .role-card.role-reg.selected {
       border-color: var(--reg-border);
       background: var(--reg-tint);
-      box-shadow: var(--elevation-1);
     }
 
     .aux-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .aux-btn {
-      padding: 11px 14px;
-      border-radius: var(--shape-full);
+      padding: 10px;
+      border-radius: 12px;
       border: 1.5px solid var(--aux-border);
-      background: var(--md-sys-color-surface-container-lowest);
+      background: var(--surface);
       color: var(--aux-text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: all 0.2s var(--spring-easing);
+      transition: all 0.15s ease;
     }
 
     .aux-btn.active {
-      background: var(--aux-border);
-      color: #042F2E;
-      border-color: var(--aux-border);
-      box-shadow: var(--elevation-1);
+      background: #14B8A6;
+      color: #ffffff;
+      border-color: #14B8A6;
     }
 
     /* =====================================================================
-       3. CABECERA PRINCIPAL (TOP APP BAR M3 EXPRESSIVE)
+       3. CABECERA PRINCIPAL
     ===================================================================== */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--md-sys-color-surface) 86%, transparent);
-      padding: 14px 18px;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      gap: 10px;
+      backdrop-filter: blur(12px);
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .app-logo-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #10B981, #006C4C);
-      box-shadow: 0 4px 14px rgba(0, 108, 76, 0.24);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -388,9 +324,8 @@
     }
 
     .app-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.015em;
       margin: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -399,8 +334,8 @@
 
     .app-subtitle {
       font-size: 12.5px;
-      color: var(--md-sys-color-on-surface-variant);
-      font-weight: 500;
+      color: var(--text-muted);
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -410,199 +345,183 @@
     .role-text-aux { color: var(--aux-text); font-weight: 700; }
     .role-text-reg { color: var(--reg-text); font-weight: 700; }
 
-    /* Botón de icono M3 Filled Tonal */
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-surface-container-high);
-      border: none;
-      color: var(--md-sys-color-on-surface-variant);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.2s var(--spring-easing), background-color 0.18s ease, color 0.18s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
       padding: 0;
     }
 
     .icon-btn:hover {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      background: var(--primary-soft);
     }
 
     .icon-btn:active {
-      transform: scale(0.91);
+      transform: scale(0.95);
     }
 
     /* =====================================================================
-       4. CONTENEDOR, TARJETAS TONALES M3 Y VISTAS
+       4. CONTENEDOR, TARJETAS Y VISTAS
     ===================================================================== */
     .container {
       max-width: 560px;
       margin: 0 auto;
-      padding: 6px 16px 28px;
+      padding: 14px 14px 24px;
     }
 
     .tab-view {
       display: none;
-      animation: m3ExpressiveEnter 0.28s var(--standard-easing);
+      animation: fadeIn 0.18s ease;
     }
 
     .tab-view.active {
       display: block;
     }
 
-    @keyframes m3ExpressiveEnter {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Tarjeta Material 3 Expressive (Surface Container Low + 28px corner radius) */
     .card {
-      background: var(--md-sys-color-surface-container-lowest);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
-      border-radius: var(--shape-xl);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--elevation-1);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 10px;
+      margin-bottom: 12px;
+      gap: 8px;
     }
 
     .card-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 15.5px;
+      font-weight: 700;
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
-    /* Selector de Mes Pill Container */
+    /* Selector de Mes */
     .month-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--md-sys-color-surface-container);
-      border-radius: var(--shape-full);
+      background: var(--surface-2);
+      border-radius: 14px;
       padding: 6px 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .month-nav-center {
       text-align: center;
-      font-weight: 800;
-      font-size: 16.5px;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      font-size: 16px;
       text-transform: capitalize;
     }
 
     .nav-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--shape-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-lowest);
-      color: var(--md-sys-color-on-surface);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       padding: 0;
-      box-shadow: var(--elevation-1);
-      transition: transform 0.2s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
     }
 
     .nav-arrow:hover {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--primary);
+      color: var(--primary-text);
     }
 
-    .nav-arrow:active {
-      transform: scale(0.9);
-    }
-
-    /* Progreso y Métricas Expresivas */
+    /* Progreso y Métricas */
     .big-hours {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .big-hours-val {
-      font-size: 34px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
 
     .big-hours-goal {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--md-sys-color-on-surface-variant);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
       margin-left: 4px;
     }
 
     .pct-badge {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 5px 14px;
-      border-radius: var(--shape-full);
-      transition: transform 0.25s var(--spring-easing);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 11px;
+      border-radius: 999px;
     }
 
     .pct-badge.done {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
+      background: var(--primary);
+      color: var(--primary-contrast);
     }
 
-    /* Indicador de Progreso Lineal M3 Expressive (14px de grosor) */
     .dual-progress {
       width: 100%;
-      height: 14px;
-      background: var(--md-sys-color-surface-container-highest);
-      border-radius: var(--shape-full);
+      height: 10px;
+      background: var(--surface-3);
+      border-radius: 999px;
       overflow: hidden;
       display: flex;
-      gap: 2px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .bar-service {
       height: 100%;
-      background: var(--md-sys-color-primary);
-      border-radius: var(--shape-full);
-      transition: width 0.45s var(--spring-easing);
+      background: var(--primary);
+      transition: width 0.3s ease;
     }
 
     .bar-credit {
       height: 100%;
       background: var(--amber);
-      border-radius: var(--shape-full);
-      transition: width 0.45s var(--spring-easing);
+      transition: width 0.3s ease;
     }
 
     .summary-list {
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: var(--shape-lg);
-      padding: 14px 16px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .summary-row {
@@ -610,136 +529,173 @@
       align-items: center;
       justify-content: space-between;
       font-size: 14px;
-      gap: 10px;
+      gap: 8px;
     }
 
     .summary-label {
       display: flex;
       align-items: center;
-      gap: 9px;
-      color: var(--md-sys-color-on-surface-variant);
+      gap: 8px;
+      color: var(--text-muted);
       font-weight: 500;
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: var(--shape-full);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
       display: inline-block;
       flex-shrink: 0;
     }
 
     .summary-value {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
     }
 
     .toggle-pill {
-      padding: 6px 18px;
-      border-radius: var(--shape-full);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 5px 16px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      border: 1.5px solid var(--md-sys-color-outline-variant);
+      border: 1px solid var(--border);
       cursor: pointer;
-      background: var(--md-sys-color-surface-container-lowest);
-      color: var(--md-sys-color-on-surface-variant);
-      transition: all 0.2s var(--spring-easing);
-    }
-
-    .toggle-pill:active {
-      transform: scale(0.93);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
     }
 
     .toggle-pill.active {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      border-color: var(--md-sys-color-primary);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: var(--primary);
     }
 
-    /* Botones M3 Expressive (Stadium Pill Shape + Spring Morphing) */
+    /* Control mensual PA (Precursor Auxiliar) para Publicadores */
+    .pa-monthly-box {
+      background: var(--aux-tint);
+      border: 1.5px solid var(--aux-border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .pa-monthly-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pa-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--aux-border);
+      background: var(--surface);
+      color: var(--aux-text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pa-check-pill.checked {
+      background: #14B8A6;
+      border-color: #14B8A6;
+      color: #ffffff;
+    }
+
+    .pa-eval-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: var(--aux-bg);
+      color: var(--aux-text);
+    }
+
+    .pa-eval-badge.completed {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    /* Botones Principales en Verde Esmeralda (#10B981) */
     .btn-primary {
       width: 100%;
-      min-height: 48px;
-      padding: 12px 22px;
-      border-radius: var(--shape-full);
+      padding: 13px 16px;
+      border-radius: 14px;
       border: none;
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--primary);
+      color: var(--primary-contrast);
       font-size: 14.5px;
       font-weight: 700;
-      letter-spacing: 0.01em;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: var(--elevation-2);
-      transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing), filter 0.15s ease;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
     .btn-primary:hover {
-      filter: brightness(1.06);
+      background: var(--primary-hover);
     }
 
     .btn-primary:active {
-      transform: scale(0.97);
-      border-radius: var(--shape-md);
+      transform: scale(0.98);
     }
 
-    /* Botón Tonal Secundario M3 */
     .btn-secondary {
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: var(--shape-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.2s var(--spring-easing), border-radius 0.2s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
     .btn-secondary:hover {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.96);
-      border-radius: var(--shape-md);
+      border-color: var(--primary);
+      color: var(--primary-text);
     }
 
     /* =====================================================================
-       5. CALENDARIO Y BOTONES DE ACCIÓN UNIFICADOS
+       5. CALENDARIO Y BOTONES DE ACCIÓN UNIFICADOS (.action-icon-btn)
     ===================================================================== */
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--text-muted);
       margin-bottom: 8px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .cal-cell {
-      min-height: 56px;
-      border-radius: var(--shape-md);
+      min-height: 54px;
+      border-radius: 12px;
       padding: 5px 2px;
       display: flex;
       flex-direction: column;
@@ -748,7 +704,7 @@
       gap: 3px;
       cursor: pointer;
       border: 1.5px solid transparent;
-      transition: transform 0.18s var(--spring-easing), background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
 
     .cal-cell.empty {
@@ -756,35 +712,29 @@
     }
 
     .cal-cell:not(.empty):hover {
-      background: var(--md-sys-color-surface-container-low);
-    }
-
-    .cal-cell:not(.empty):active {
-      transform: scale(0.93);
+      background: var(--surface-2);
     }
 
     .cal-cell.selected {
-      background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container-lowest));
-      border-color: var(--md-sys-color-primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
     }
 
     .cal-cell.today .cal-day-num {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      width: 26px;
-      height: 26px;
-      border-radius: var(--shape-full);
+      background: var(--primary);
+      color: var(--primary-contrast);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
     }
 
     .cal-day-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      height: 26px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -793,10 +743,10 @@
     .cal-badge {
       font-size: 9.5px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
       white-space: nowrap;
       max-width: 100%;
       overflow: hidden;
@@ -804,17 +754,17 @@
     }
 
     .cal-badge.credit {
-      background: var(--amber-container);
+      background: var(--amber-soft);
       color: var(--amber-text);
     }
 
-    /* Indicador de Cursos Bíblicos en Calendario */
+    /* Indicador de Cursos Bíblicos en Calendario (Verde Hoja / Lima Fresca) */
     .cal-study-pill {
       font-size: 9px;
       font-weight: 700;
-      padding: 1px 6px;
-      border-radius: var(--shape-full);
-      background: var(--study-container);
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--study-soft);
       color: var(--study-text);
       white-space: nowrap;
     }
@@ -822,79 +772,78 @@
     .cal-dot-active {
       width: 8px;
       height: 8px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-primary);
+      border-radius: 50%;
+      background: var(--primary);
     }
 
     .day-detail-box {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--md-sys-color-outline-variant);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     .day-detail-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 10px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .activity-item {
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: 20px;
-      padding: 13px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 10px;
-      transition: background-color 0.15s ease;
     }
 
     .activity-info {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
     }
 
     .activity-main {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 14.5px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .tag-type {
       font-size: 11px;
-      padding: 3px 10px;
-      border-radius: var(--shape-full);
+      padding: 2px 9px;
+      border-radius: 999px;
       font-weight: 700;
       white-space: nowrap;
     }
 
     .tag-service {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+      background: var(--primary-soft);
+      color: var(--primary-text);
     }
 
     .tag-credit {
-      background: var(--amber-container);
+      background: var(--amber-soft);
       color: var(--amber-text);
     }
 
     .tag-study {
-      background: var(--study-container);
+      background: var(--study-soft);
       color: var(--study-text);
     }
 
     .activity-sub {
       font-size: 12.5px;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 5px;
@@ -904,47 +853,50 @@
     .activity-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    /* Botón circular tonal unificado para TODAS las acciones (+, editar, eliminar) */
+    /* Botón circular unificado para TODAS las acciones (+, editar, eliminar) */
     .action-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--shape-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface-variant);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.2s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
       padding: 0;
     }
 
     .action-icon-btn:hover {
-      color: var(--md-sys-color-on-primary-container);
-      background: var(--md-sys-color-primary-container);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      background: var(--primary-soft);
     }
 
     .action-icon-btn.study-add:hover {
+      border-color: var(--study-dot);
       color: var(--study-text);
-      background: var(--study-container);
+      background: var(--study-soft);
     }
 
     .action-icon-btn.delete:hover {
-      color: var(--md-sys-color-on-error-container);
-      background: var(--md-sys-color-error-container);
+      border-color: var(--danger);
+      color: var(--danger-text);
+      background: var(--danger-soft);
     }
 
     .action-icon-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.93);
     }
 
     /* =====================================================================
-       6. SELECTOR DIGITAL MODERNO DE HORA INICIO Y FIN (M3 TIME INPUT)
+       6. SELECTOR DIGITAL MODERNO DE HORA INICIO Y FIN
     ===================================================================== */
     .digital-time-row {
       display: grid;
@@ -954,44 +906,43 @@
 
     .digital-time-trigger {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--shape-md);
-      border: 1.5px solid var(--md-sys-color-outline-variant);
-      background: var(--md-sys-color-surface-container-low);
-      color: var(--md-sys-color-on-surface);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
       text-align: left;
     }
 
     .digital-time-trigger.active {
-      border-color: var(--md-sys-color-primary);
-      background: color-mix(in srgb, var(--md-sys-color-primary-container) 45%, var(--md-sys-color-surface-container-lowest));
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .digital-time-val {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.03em;
     }
 
     .digital-time-val.placeholder {
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--text-muted);
       font-weight: 600;
     }
 
     .digital-picker-drawer {
-      margin-top: 12px;
-      background: var(--md-sys-color-surface-container);
-      border: 1.5px solid var(--md-sys-color-primary);
-      border-radius: var(--shape-lg);
-      padding: 14px;
-      animation: m3ExpressiveEnter 0.2s var(--standard-easing);
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--primary);
+      border-radius: 16px;
+      padding: 12px;
+      animation: fadeIn 0.16s ease;
     }
 
     .digital-picker-head {
@@ -1001,7 +952,7 @@
       margin-bottom: 10px;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--md-sys-color-primary);
+      color: var(--primary-text);
     }
 
     .digital-cols {
@@ -1011,9 +962,10 @@
     }
 
     .digital-col-box {
-      background: var(--md-sys-color-surface-container-lowest);
-      border-radius: var(--shape-md);
-      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
     }
 
     .digital-col-title {
@@ -1021,7 +973,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--text-muted);
       text-align: center;
       margin-bottom: 6px;
     }
@@ -1037,25 +989,24 @@
 
     .digital-chip {
       padding: 7px 2px;
-      border-radius: var(--shape-full);
-      border: none;
+      border-radius: 8px;
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--md-sys-color-on-surface);
+      color: var(--text);
       font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.12s ease;
     }
 
     .digital-chip:hover {
-      background: var(--md-sys-color-surface-container-high);
+      background: var(--surface-2);
     }
 
     .digital-chip.selected {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
+      background: var(--primary);
+      color: var(--primary-contrast);
     }
 
     .digital-exact-row {
@@ -1065,16 +1016,16 @@
       gap: 8px;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid var(--md-sys-color-outline-variant);
+      border-top: 1px solid var(--border);
     }
 
     .digital-exact-input {
       width: 64px;
       padding: 6px 8px;
-      border-radius: var(--shape-sm);
-      border: 1.5px solid var(--md-sys-color-outline-variant);
-      background: var(--md-sys-color-surface-container-lowest);
-      color: var(--md-sys-color-on-surface);
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       font-size: 14px;
       font-weight: 700;
       text-align: center;
@@ -1082,106 +1033,82 @@
     }
 
     /* =====================================================================
-       7. FAB Y NAVEGACIÓN INFERIOR FLOATING PILL (ANDROID 17 EXPRESSIVE)
+       7. FAB Y NAVEGACIÓN INFERIOR
     ===================================================================== */
     .fab {
       position: fixed;
-      right: 20px;
-      bottom: 98px;
-      width: 58px;
-      height: 58px;
-      border-radius: 20px;
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+      right: 18px;
+      bottom: 88px;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: var(--primary);
+      color: var(--primary-contrast);
       border: none;
-      box-shadow: var(--elevation-3);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 25;
-      transition: transform 0.25s var(--spring-easing), border-radius 0.25s var(--spring-easing), background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .fab:hover {
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
-      transform: translateY(-2px);
+      background: var(--primary-hover);
     }
 
     .fab:active {
-      transform: scale(0.91);
-      border-radius: var(--shape-full);
+      transform: scale(0.93);
     }
 
-    /* Floating Navigation Bar M3 Expressive */
     .bottom-nav {
       position: fixed;
-      bottom: 14px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 520px;
-      background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 92%, transparent);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
-      border-radius: var(--shape-full);
-      padding: 6px 8px;
+      width: calc(100% - 24px);
+      max-width: 536px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 6px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       z-index: 30;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--elevation-3);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
     }
 
     .nav-item {
       border: none;
       background: transparent;
-      color: var(--md-sys-color-on-surface-variant);
-      border-radius: var(--shape-full);
-      padding: 6px 4px 7px;
+      color: var(--text-muted);
+      border-radius: 16px;
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: color 0.18s ease;
-    }
-
-    .nav-icon-pill {
-      width: 56px;
-      height: 30px;
-      border-radius: var(--shape-full);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.22s ease, transform 0.25s var(--spring-easing), color 0.18s ease;
+      transition: all 0.15s ease;
     }
 
     .nav-item.active {
-      color: var(--md-sys-color-on-surface);
-    }
-
-    .nav-item.active .nav-icon-pill {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      transform: scale(1.03);
+      background: var(--primary-soft);
+      color: var(--primary-text);
     }
 
     /* =====================================================================
        8. PLAN ANUAL (GRÁFICA SVG RESPONSIVA Y LISTA MENSUAL)
     ===================================================================== */
     .annual-hero {
-      background: linear-gradient(
-        155deg,
-        color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container-lowest)),
-        var(--md-sys-color-surface-container-lowest) 70%
-      );
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
     }
 
     .chart-wrap {
@@ -1202,86 +1129,80 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .mini-box {
-      background: var(--md-sys-color-surface-container);
-      border-radius: 20px;
-      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
     }
 
     .mini-box-label {
       font-size: 12px;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-bottom: 3px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
     }
 
     .mini-box-val {
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 800;
     }
 
     .month-list-item {
-      background: var(--md-sys-color-surface-container-lowest);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
-      border-radius: 22px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
       cursor: pointer;
-      box-shadow: var(--elevation-1);
-      transition: transform 0.2s var(--spring-easing), border-color 0.15s ease;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
     }
 
     .month-list-item:hover {
-      border-color: var(--md-sys-color-primary);
-    }
-
-    .month-list-item:active {
-      transform: scale(0.985);
+      border-color: var(--primary);
     }
 
     .month-list-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin-bottom: 6px;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .month-list-sub {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-top: 6px;
+      color: var(--text-muted);
+      margin-top: 5px;
     }
 
     /* =====================================================================
-       9. FORMULARIOS, BOTTOM SHEETS M3, RESPALDO Y RECUPERACIÓN
+       9. FORMULARIOS, MODALES, RESPALDO Y RECUPERACIÓN
     ===================================================================== */
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
 
     .form-label {
       display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-bottom: 7px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
     .form-control {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--shape-md);
-      border: 1.5px solid var(--md-sys-color-outline-variant);
-      background: var(--md-sys-color-surface-container-low);
-      color: var(--md-sys-color-on-surface);
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 15px;
       font-family: inherit;
       transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -1289,25 +1210,24 @@
 
     .form-control:focus {
       outline: none;
-      border-color: var(--md-sys-color-primary);
-      background: var(--md-sys-color-surface-container-lowest);
+      border-color: var(--primary);
+      background: var(--surface);
     }
 
     textarea.form-control {
       resize: vertical;
-      min-height: 76px;
+      min-height: 72px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 15, 12, 0.54);
+      background: rgba(14, 22, 19, 0.58);
       z-index: 60;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(4px);
     }
 
     .modal-backdrop.open {
@@ -1325,39 +1245,27 @@
       }
     }
 
-    /* Bottom Sheet Material 3 Expressive */
     .modal-sheet {
       width: 100%;
       max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--md-sys-color-surface-container-lowest);
-      border-radius: 32px 32px 0 0;
-      padding: 10px 20px 28px;
-      box-shadow: var(--elevation-3);
-      animation: m3SheetSlideUp 0.28s var(--spring-easing);
-    }
-
-    .sheet-drag-handle {
-      width: 36px;
-      height: 4px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-outline-variant);
-      margin: 4px auto 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+      animation: slideUp 0.2s ease;
     }
 
     @media (min-width: 600px) {
       .modal-sheet {
-        border-radius: 32px;
-        padding-top: 18px;
-      }
-      .sheet-drag-handle {
-        display: none;
+        border-radius: 22px;
       }
     }
 
-    @keyframes m3SheetSlideUp {
-      from { transform: translateY(36px); opacity: 0; }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
 
@@ -1365,25 +1273,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 10px;
     }
 
     .modal-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.015em;
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
     /* Tarjeta de Respaldo y Recuperación en Ajustes */
     .backup-hub-card {
-      background: var(--md-sys-color-surface-container);
-      border-radius: var(--shape-lg);
-      padding: 16px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
       margin-top: 8px;
     }
 
@@ -1391,35 +1299,33 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14.5px;
       margin-bottom: 6px;
-      color: var(--md-sys-color-on-surface);
+      color: var(--text);
     }
 
     .backup-hub-desc {
       font-size: 12.5px;
-      color: var(--md-sys-color-on-surface-variant);
-      margin: 0 0 14px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
       line-height: 1.45;
     }
 
     .backup-actions-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .guide-link-btn {
       background: transparent;
       border: none;
-      color: var(--md-sys-color-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--primary-text);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      padding: 10px 4px 2px;
+      padding: 8px 4px 2px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1433,28 +1339,29 @@
 
     /* Elementos visuales de Tutoriales y Modales de Respaldo/Recuperación */
     .tutorial-banner {
-      background: color-mix(in srgb, var(--md-sys-color-primary-container) 50%, var(--md-sys-color-surface-container-low));
-      border-radius: 20px;
-      padding: 14px 16px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 14px;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       font-size: 13.5px;
       line-height: 1.45;
     }
 
     .tutorial-banner.amber {
-      background: var(--amber-container);
-      color: var(--amber-text);
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.32);
     }
 
     .tutorial-icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-primary);
-      color: var(--md-sys-color-on-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1464,14 +1371,13 @@
 
     .tutorial-icon-circle.amber {
       background: var(--amber);
-      color: #FFFFFF;
     }
 
     .filename-pill-box {
-      background: var(--md-sys-color-surface-container-low);
-      border: 1.5px dashed var(--md-sys-color-primary);
-      border-radius: var(--shape-md);
-      padding: 11px 14px;
+      background: var(--surface-2);
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
@@ -1483,42 +1389,41 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--text-muted);
     }
 
     .filename-pill-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
       font-weight: 700;
-      color: var(--md-sys-color-primary);
+      color: var(--primary-text);
       word-break: break-all;
     }
 
     .format-selector-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     .format-option-btn {
-      padding: 12px;
-      border-radius: 20px;
-      border: 1.5px solid var(--md-sys-color-outline-variant);
-      background: var(--md-sys-color-surface-container-low);
-      color: var(--md-sys-color-on-surface);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       text-align: left;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
     }
 
     .format-option-btn.selected {
-      border-color: var(--md-sys-color-primary);
-      background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container-lowest));
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .format-option-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 13.5px;
       display: block;
@@ -1526,12 +1431,12 @@
     }
 
     .format-option-btn.selected .format-option-title {
-      color: var(--md-sys-color-primary);
+      color: var(--primary-text);
     }
 
     .format-option-sub {
       font-size: 11px;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--text-muted);
       display: block;
     }
 
@@ -1545,19 +1450,19 @@
     .tutorial-step-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: 20px;
-      padding: 12px 14px;
+      gap: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
     }
 
     .step-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: var(--shape-full);
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 800;
       display: flex;
@@ -1569,92 +1474,82 @@
 
     .step-text {
       font-size: 13.5px;
-      color: var(--md-sys-color-on-surface);
-      line-height: 1.42;
+      color: var(--text);
+      line-height: 1.4;
     }
 
     .step-text strong {
-      color: var(--md-sys-color-primary);
+      color: var(--primary-text);
     }
 
     .restore-summary-box {
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: 20px;
-      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .paste-drawer {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--md-sys-color-outline-variant);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     .quick-chips {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .q-chip {
-      padding: 7px 14px;
-      border-radius: var(--shape-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.16s var(--spring-easing), background-color 0.15s ease, color 0.15s ease;
     }
 
     .q-chip:hover {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
-
-    .q-chip:active {
-      transform: scale(0.93);
+      border-color: var(--primary);
+      color: var(--primary-text);
     }
 
     .stepper.study-stepper {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: var(--study-container);
+      background: var(--study-soft);
       padding: 4px 8px;
-      border-radius: var(--shape-full);
+      border-radius: 12px;
+      border: 1px solid var(--study-border);
     }
 
     .stepper.study-stepper button {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--shape-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-lowest);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--study-border);
+      background: var(--surface);
       color: var(--study-text);
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: var(--elevation-1);
-      transition: transform 0.15s var(--spring-easing);
-    }
-
-    .stepper.study-stepper button:active {
-      transform: scale(0.9);
     }
 
     .student-check-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 10px;
-      max-height: 155px;
+      gap: 6px;
+      margin-top: 8px;
+      max-height: 150px;
       overflow-y: auto;
     }
 
@@ -1662,50 +1557,49 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--study-container);
-      color: var(--study-text);
-      padding: 10px 14px;
-      border-radius: var(--shape-md);
+      background: var(--study-soft);
+      border: 1px solid var(--study-border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .student-check-item input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--study-dot);
+      width: 17px;
+      height: 17px;
+      accent-color: #84CC16;
     }
 
     .modal-footer {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .modal-stack-footer {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 14px;
     }
 
     .share-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .share-btn {
-      min-height: 46px;
-      padding: 12px 14px;
-      border-radius: var(--shape-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 12px 10px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
@@ -1713,69 +1607,67 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.18s var(--spring-easing);
-    }
-
-    .share-btn:active {
-      transform: scale(0.96);
     }
 
     .share-btn.wa {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
     }
 
     .share-btn.sms {
       background: var(--reg-bg);
+      border-color: var(--reg-border);
       color: var(--reg-text);
     }
 
     .share-btn.mail {
-      background: var(--amber-container);
+      background: var(--amber-soft);
+      border-color: var(--amber);
       color: var(--amber-text);
     }
 
     .report-preview-box {
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: 20px;
-      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       white-space: pre-wrap;
       font-family: inherit;
       font-size: 14px;
-      line-height: 1.52;
+      line-height: 1.5;
     }
 
-    /* Snackbar Material 3 (Inverse Surface) */
     .toast {
       position: fixed;
-      top: 76px;
+      top: 72px;
       left: 50%;
-      transform: translateX(-50%) translateY(-12px) scale(0.95);
-      background: var(--md-sys-color-inverse-surface);
-      color: var(--md-sys-color-inverse-on-surface);
-      padding: 12px 20px;
-      border-radius: var(--shape-full);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: var(--elevation-3);
+      font-weight: 700;
+      box-shadow: var(--shadow);
       z-index: 160;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.28s var(--spring-easing);
+      transition: all 0.2s ease;
       max-width: 90vw;
       text-align: center;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
+      transform: translateX(-50%) translateY(0);
     }
 
     .empty-state {
       text-align: center;
-      padding: 28px 14px;
-      color: var(--md-sys-color-on-surface-variant);
+      padding: 24px 12px;
+      color: var(--text-muted);
       font-size: 14px;
     }
   </style>
@@ -1789,7 +1681,7 @@
     <div class="onboarding-box">
       <div class="onboarding-hero">
         <div class="onboarding-logo">
-          <svg width="58" height="58" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="55,41 55,24 76,24 76,76"/>
             <circle cx="37" cy="34" r="5.6"/>
             <path d="M32,76 L31,61 L27,57 L27,46 L34,42 L34,39"/>
@@ -1800,8 +1692,8 @@
             <path d="M70,39 L70,42 L76,45"/>
           </svg>
         </div>
-        <h1 style="margin:0 0 6px; font-size:24px; font-weight:800; letter-spacing:-0.02em;">Mi informe de predicación</h1>
-        <p style="margin:0; color:var(--md-sys-color-on-surface-variant); font-size:14px;">
+        <h1 style="margin:0 0 6px; font-size:22px;">Mi informe de predicación</h1>
+        <p style="margin:0; color:var(--text-muted); font-size:14px;">
           Configura tus datos iniciales para personalizar tu registro mensual.
         </p>
       </div>
@@ -1863,25 +1755,13 @@
   ====================================================================== -->
   <header class="app-header">
     <div class="header-left">
-      <div class="app-logo-box">
-        <svg width="31" height="31" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="55,41 55,24 76,24 76,76"/>
-          <circle cx="37" cy="34" r="5.6"/>
-          <path d="M32,76 L31,61 L27,57 L27,46 L34,42 L34,39"/>
-          <path d="M42,76 L43,61"/>
-          <path d="M40,39 L40,42 L47,46 L47,54 L52,45"/>
-          <circle cx="67" cy="34" r="5.6"/>
-          <path d="M62,76 L60,61 L57,57 L57,46 L64,42 L64,39"/>
-          <path d="M70,39 L70,42 L76,45"/>
-        </svg>
-      </div>
       <div class="header-titles">
         <h1 class="app-title">Mi informe de predicación</h1>
         <div class="app-subtitle" id="header-user-subtitle">Cargando...</div>
       </div>
     </div>
     <button class="icon-btn" title="Perfil y Configuración" aria-label="Perfil y Configuración" onclick="openSettingsModal()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
       </svg>
@@ -1898,20 +1778,38 @@
         <!-- Selector de Mes -->
         <div class="month-nav">
           <button class="nav-arrow" aria-label="Mes anterior" onclick="changeMonth(-1)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="month-nav-center">
             <div id="current-month-label">Diciembre 2026</div>
-            <div style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant); font-weight:600;" id="current-goal-subtitle">Meta mensual: 50h</div>
+            <div style="font-size:11.5px; color:var(--text-muted); font-weight:600;" id="current-goal-subtitle">Meta mensual: 50h</div>
           </div>
           <button class="nav-arrow" aria-label="Mes siguiente" onclick="changeMonth(1)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
+        </div>
+
+        <!-- Opción Mensual PA (Precursor Auxiliar) exclusiva para Publicadores -->
+        <div id="publisher-pa-box" class="pa-monthly-box" style="display:none;">
+          <div class="pa-monthly-top">
+            <div>
+              <div style="font-weight:700; font-size:13.5px; color:var(--text);">Precursor Auxiliar este mes</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Activa PA para llevar control de 15h o 30h</div>
+            </div>
+            <button type="button" id="pa-toggle-btn" class="pa-check-pill" onclick="toggleMonthlyPA()">
+              <span id="pa-check-icon" style="display:inline-flex;"></span>
+              <span>PA</span>
+            </button>
+          </div>
+          <div id="pa-goal-selector" class="aux-options" style="display:none; margin-top:10px;">
+            <button type="button" class="aux-btn active" id="pa-month-15" onclick="setMonthlyPAGoal(15)">15 horas</button>
+            <button type="button" class="aux-btn" id="pa-month-30" onclick="setMonthlyPAGoal(30)">30 horas</button>
+          </div>
         </div>
 
         <!-- Bloque de Horas -->
         <div id="hours-progress-block">
-          <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:600; margin-bottom:2px;">Total del Mes</div>
+          <div style="font-size:12px; color:var(--text-muted); font-weight:600; margin-bottom:2px;">Total del Mes</div>
           <div class="big-hours">
             <div>
               <span class="big-hours-val" id="home-total-hours">0h</span>
@@ -1924,6 +1822,9 @@
             <div class="bar-service" id="home-bar-service" style="width:0%"></div>
             <div class="bar-credit" id="home-bar-credit" style="width:0%"></div>
           </div>
+
+          <!-- Evaluación mensual para PA -->
+          <div id="pa-eval-status" class="pa-eval-badge" style="display:none;"></div>
         </div>
 
         <!-- Resumen de Campos -->
@@ -1934,8 +1835,8 @@
           </div>
 
           <div class="summary-row" id="row-service-hours">
-            <span class="summary-label"><span class="dot" style="background:var(--md-sys-color-primary)"></span> Horas de predicación</span>
-            <span class="summary-value" style="color:var(--md-sys-color-primary)" id="home-service-hours">0h</span>
+            <span class="summary-label"><span class="dot" style="background:var(--primary)"></span> Horas de predicación</span>
+            <span class="summary-value" style="color:var(--primary-text)" id="home-service-hours">0h</span>
           </div>
 
           <div class="summary-row" id="row-credit-hours">
@@ -1944,29 +1845,29 @@
           </div>
 
           <div class="summary-row" id="row-remaining-hours">
-            <span class="summary-label"><span class="dot" style="background:var(--md-sys-color-error)"></span> Horas restantes</span>
-            <span class="summary-value" style="color:var(--md-sys-color-error)" id="home-remaining-hours">50h</span>
+            <span class="summary-label"><span class="dot" style="background:var(--danger)"></span> Horas restantes</span>
+            <span class="summary-value" style="color:var(--danger-text)" id="home-remaining-hours">50h</span>
           </div>
 
           <div class="summary-row" id="row-active-days" style="display:none;">
-            <span class="summary-label"><span class="dot" style="background:var(--md-sys-color-primary)"></span> Días en el ministerio</span>
-            <span class="summary-value" style="color:var(--md-sys-color-primary)" id="home-active-days">0 días</span>
+            <span class="summary-label"><span class="dot" style="background:var(--primary)"></span> Días en el ministerio</span>
+            <span class="summary-value" style="color:var(--primary-text)" id="home-active-days">0 días</span>
           </div>
 
           <div class="summary-row" style="align-items:flex-start;">
             <span class="summary-label"><span class="dot" style="background:var(--study-dot)"></span> Cursos bíblicos</span>
             <div style="text-align:right;">
               <div class="summary-value" style="color:var(--study-text)" id="home-studies-count">0</div>
-              <div style="font-size:11.5px; color:var(--study-text); opacity:0.9; font-weight:600; max-width:195px;" id="home-studies-names">Sin cursos registrados</div>
+              <div style="font-size:11.5px; color:var(--study-text); opacity:0.88; font-weight:600; max-width:195px;" id="home-studies-names">Sin cursos registrados</div>
             </div>
           </div>
         </div>
 
         <!-- Campo de Observaciones del Mes -->
-        <div class="form-group" style="margin-bottom:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+        <div class="form-group" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <label class="form-label" for="month-observations" style="margin:0;">Observaciones</label>
-            <span id="obs-saved-indicator" style="font-size:11px; color:var(--md-sys-color-primary); font-weight:700; opacity:0; transition:opacity 0.2s;">Guardado</span>
+            <span id="obs-saved-indicator" style="font-size:11px; color:var(--primary-text); font-weight:700; opacity:0; transition:opacity 0.2s;">Guardado</span>
           </div>
           <textarea
             id="month-observations"
@@ -1978,7 +1879,7 @@
         </div>
 
         <button class="btn-primary" onclick="openReportModal()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           Compartir Informe
         </button>
       </div>
@@ -1987,7 +1888,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title" id="cal-month-short">Diciembre</span>
-          <button class="btn-secondary" style="min-height:36px; padding:6px 14px; font-size:12.5px;" onclick="goToToday()">Hoy</button>
+          <button class="btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="goToToday()">Hoy</button>
         </div>
 
         <div class="cal-weekdays">
@@ -1999,10 +1900,10 @@
         <div class="day-detail-box">
           <div class="day-detail-header">
             <div>
-              <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px;" id="selected-day-title">Hoy</div>
-              <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);" id="selected-day-summary">Sin actividad</div>
+              <div style="font-weight:700; font-size:15px;" id="selected-day-title">Hoy</div>
+              <div style="font-size:12px; color:var(--text-muted);" id="selected-day-summary">Sin actividad</div>
             </div>
-            <button class="btn-secondary" style="min-height:38px; padding:7px 14px; font-size:13px;" onclick="openActivityModal()">
+            <button class="btn-secondary" style="padding:7px 12px; font-size:13px;" onclick="openActivityModal()">
               + Registrar
             </button>
           </div>
@@ -2021,11 +1922,11 @@
             <span class="dot" style="background:var(--study-dot)"></span>
             Mis Cursos Bíblicos
           </h2>
-          <button class="btn-primary" style="width:auto; min-height:40px; padding:8px 16px; font-size:13px;" onclick="openStudentModal()">
+          <button class="btn-primary" style="width:auto; padding:8px 14px; font-size:13px;" onclick="openStudentModal()">
             + Nuevo Estudiante
           </button>
         </div>
-        <p style="font-size:13px; color:var(--md-sys-color-on-surface-variant); margin-top:0;">
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
           Registra a tus estudiantes bíblicos para seleccionarlos rápidamente cuando dirijas su curso.
         </p>
         <div id="students-list-container"></div>
@@ -2038,14 +1939,14 @@
     <section id="view-annual" class="tab-view">
       <div class="month-nav">
         <button class="nav-arrow" aria-label="Año anterior" onclick="changeServiceYear(-1)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <div class="month-nav-center">
-          <div style="font-size:11px; color:var(--md-sys-color-on-surface-variant); font-weight:600;">Año de Servicio</div>
+          <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Año de Servicio</div>
           <span id="service-year-label">2026-2027</span>
         </div>
         <button class="nav-arrow" aria-label="Año siguiente" onclick="changeServiceYear(1)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
 
@@ -2059,13 +1960,13 @@
           <div class="chart-wrap">
             <svg id="annual-chart-svg" viewBox="0 0 340 175" preserveAspectRatio="none"></svg>
           </div>
-          <div style="display:flex; gap:14px; justify-content:center; font-size:11.5px; color:var(--md-sys-color-on-surface-variant); margin:4px 0 12px;">
-            <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:3px;background:var(--md-sys-color-primary);border-radius:99px;display:inline-block;"></span> Actual acumulado</span>
-            <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:2px;border-top:2px dashed var(--md-sys-color-outline);display:inline-block;"></span> Ideal anual</span>
+          <div style="display:flex; gap:14px; justify-content:center; font-size:11.5px; color:var(--text-muted); margin:4px 0 12px;">
+            <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:3px;background:var(--primary);display:inline-block;"></span> Actual acumulado</span>
+            <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:2px;border-top:2px dashed var(--text-muted);display:inline-block;"></span> Ideal anual</span>
           </div>
         </div>
 
-        <div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); font-weight:600;">Completado en el Año de Servicio</div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Completado en el Año de Servicio</div>
         <div class="big-hours">
           <div>
             <span class="big-hours-val" id="annual-total-hours">0h</span>
@@ -2079,8 +1980,8 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:12px;">
-          <span style="background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); padding:5px 12px; border-radius:var(--shape-full); font-weight:700;" id="annual-service-pill">Predicación: 0h</span>
-          <span style="background:var(--amber-container); color:var(--amber-text); padding:5px 12px; border-radius:var(--shape-full); font-weight:700;" id="annual-credit-pill">Créditos sumados: 0h</span>
+          <span style="background:var(--primary-soft); color:var(--primary-text); padding:4px 10px; border-radius:999px; font-weight:700;" id="annual-service-pill">Predicación: 0h</span>
+          <span style="background:var(--amber-soft); color:var(--amber-text); padding:4px 10px; border-radius:999px; font-weight:700;" id="annual-credit-pill">Créditos sumados: 0h</span>
         </div>
 
         <div class="stat-grid-2" id="annual-stats-boxes">
@@ -2100,29 +2001,23 @@
 
   </main>
 
-  <!-- Botón Flotante "+" (Material 3 Expressive FAB) -->
+  <!-- Botón Flotante "+" -->
   <button class="fab" title="Registrar actividad" aria-label="Registrar actividad" onclick="openActivityModal()">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
 
-  <!-- Navegación Inferior Floating Pill (Material 3 Expressive) -->
+  <!-- Navegación Inferior -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <span class="nav-icon-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      </span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Informe</span>
     </button>
     <button class="nav-item" id="nav-courses" onclick="switchTab('courses')">
-      <span class="nav-icon-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Cursos</span>
     </button>
     <button class="nav-item" id="nav-annual" onclick="switchTab('annual')">
-      <span class="nav-icon-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
       <span>Plan Anual</span>
     </button>
   </nav>
@@ -2132,11 +2027,10 @@
   ====================================================================== -->
   <div class="modal-backdrop" id="modal-activity">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title" id="activity-modal-title">Registrar Actividad</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-activity')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2155,22 +2049,22 @@
             <div>
               <button type="button" class="digital-time-trigger" id="btn-trigger-start" onclick="toggleDigitalPicker('start')">
                 <span class="digital-time-val placeholder" id="display-start-time">--:--</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--md-sys-color-on-surface-variant);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);">
                   <circle cx="12" cy="12" r="9"></circle>
                   <polyline points="12 7 12 12 15 15"></polyline>
                 </svg>
               </button>
-              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Hora de inicio</span>
+              <span style="font-size:11px; color:var(--text-muted);">Hora de inicio</span>
             </div>
             <div>
               <button type="button" class="digital-time-trigger" id="btn-trigger-end" onclick="toggleDigitalPicker('end')">
                 <span class="digital-time-val placeholder" id="display-end-time">--:--</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--md-sys-color-on-surface-variant);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);">
                   <circle cx="12" cy="12" r="9"></circle>
                   <polyline points="12 7 12 12 15 15"></polyline>
                 </svg>
               </button>
-              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Hora de fin</span>
+              <span style="font-size:11px; color:var(--text-muted);">Hora de fin</span>
             </div>
           </div>
 
@@ -2191,13 +2085,13 @@
               </div>
             </div>
             <div class="digital-exact-row">
-              <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--md-sys-color-on-surface-variant);">
+              <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
                 <span>Minuto exacto:</span>
                 <input type="number" min="0" max="59" class="digital-exact-input" id="digital-exact-min" placeholder="00" oninput="onExactMinuteInput()" />
               </div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="q-chip" onclick="clearDigitalTime()">Limpiar</button>
-                <button type="button" class="q-chip" style="background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary);" onclick="closeDigitalPicker()">Listo</button>
+                <button type="button" class="q-chip" style="background:var(--primary); color:var(--primary-contrast); border-color:var(--primary);" onclick="closeDigitalPicker()">Listo</button>
               </div>
             </div>
           </div>
@@ -2208,11 +2102,11 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
               <input type="number" min="0" max="24" class="form-control" id="act-hours" value="1" />
-              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Horas</span>
+              <span style="font-size:11px; color:var(--text-muted);">Horas</span>
             </div>
             <div>
               <input type="number" min="0" max="59" step="5" class="form-control" id="act-minutes" value="0" />
-              <span style="font-size:11px; color:var(--md-sys-color-on-surface-variant);">Minutos</span>
+              <span style="font-size:11px; color:var(--text-muted);">Minutos</span>
             </div>
           </div>
           <div class="quick-chips">
@@ -2282,11 +2176,10 @@
   ====================================================================== -->
   <div class="modal-backdrop" id="modal-student">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title" id="student-modal-title">Nuevo Estudiante</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-student')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2327,11 +2220,10 @@
   ====================================================================== -->
   <div class="modal-backdrop" id="modal-report">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title">Compartir Informe</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-report')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2359,11 +2251,10 @@
   ====================================================================== -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title">Perfil y Configuración</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-settings')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2411,7 +2302,7 @@
       <!-- SECCIÓN DESTACADA: RESPALDO Y RECUPERACIÓN DE DATOS -->
       <div class="backup-hub-card">
         <div class="backup-hub-header">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <polyline points="9 12 11 14 15 10"></polyline>
           </svg>
@@ -2423,7 +2314,7 @@
 
         <div class="backup-actions-col">
           <button type="button" class="btn-primary" onclick="openBackupExportModal()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2432,7 +2323,7 @@
           </button>
 
           <button type="button" class="btn-secondary" style="width:100%;" onclick="openRestoreModal()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
               <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -2442,7 +2333,7 @@
         </div>
 
         <button type="button" class="guide-link-btn" onclick="openTutorialModal('both')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
             <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -2452,7 +2343,7 @@
       </div>
 
       <div style="margin-top:12px;">
-        <button type="button" class="btn-secondary" style="width:100%; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container);" onclick="resetAppConfiguration()">
+        <button type="button" class="btn-secondary" style="width:100%; color:var(--danger-text); border-color:var(--danger-soft);" onclick="resetAppConfiguration()">
           Reiniciar configuración inicial
         </button>
       </div>
@@ -2464,18 +2355,17 @@
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-backup-export">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title">Guardar Copia de Seguridad</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-backup-export')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <!-- Aviso honesto cuando se prueba dentro de una vista previa embebida (iframe) -->
       <div class="tutorial-banner amber" id="preview-download-warning" style="display:none;">
         <div class="tutorial-icon-circle amber">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -2505,7 +2395,7 @@
 
       <div class="modal-stack-footer" style="margin-top:0; margin-bottom:16px;">
         <button type="button" class="btn-primary" onclick="executeBackupDownload()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2514,7 +2404,7 @@
         </button>
 
         <button type="button" class="btn-secondary" style="width:100%;" onclick="executeBackupNativeShare()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
@@ -2522,7 +2412,7 @@
         </button>
 
         <button type="button" class="btn-secondary" style="width:100%;" onclick="copyBackupCode()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -2530,7 +2420,7 @@
         </button>
       </div>
 
-      <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-on-surface-variant); margin-bottom:8px;">
+      <div style="font-size:13px; font-weight:800; color:var(--text-muted); margin-bottom:8px;">
         ¿Cómo recuperar tus datos más adelante?
       </div>
       <div class="tutorial-steps" style="margin-bottom:0;">
@@ -2551,17 +2441,16 @@
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-restore-hub">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title">Recuperar Copia de Seguridad</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-restore-hub')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div class="tutorial-banner">
         <div class="tutorial-icon-circle">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -2573,7 +2462,7 @@
       </div>
 
       <button type="button" class="btn-primary" onclick="triggerRestoreFilePicker()">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
         </svg>
         Seleccionar archivo de respaldo
@@ -2605,11 +2494,10 @@
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-tutorial">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title" id="tutorial-modal-title">Protege tu información</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-tutorial')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2622,17 +2510,16 @@
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-restore-confirm">
     <div class="modal-sheet">
-      <div class="sheet-drag-handle"></div>
       <div class="modal-header">
         <h3 class="modal-title">Confirmar Recuperación</h3>
         <button class="icon-btn" aria-label="Cerrar" onclick="cancelRestoreBackup()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div class="tutorial-banner amber">
         <div class="tutorial-icon-circle amber">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -2659,13 +2546,13 @@
        1. ICONOS SVG MINIMALISTAS UNIFICADOS (CERO EMOJIS EN ACCIONES)
     ===================================================================== */
     const ACTION_SVGS = {
-      plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
-      edit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
-      trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`,
-      book: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
-      clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>`,
-      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`,
-      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`
+      plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+      edit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
+      trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`,
+      book: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>`,
+      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`,
+      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`
     };
 
     /* =====================================================================
@@ -2678,10 +2565,10 @@
       const ctx = canvas.getContext('2d');
       const s = size / 100;
 
-      const r = 24 * s;
+      const r = 22 * s;
       const grad = ctx.createLinearGradient(0, 0, size, size);
       grad.addColorStop(0, '#10B981');
-      grad.addColorStop(1, '#006C4C');
+      grad.addColorStop(1, '#059669');
 
       ctx.beginPath();
       ctx.moveTo(r, 0);
@@ -2776,8 +2663,8 @@
           description: 'Registro mensual y anual del ministerio',
           start_url: './',
           display: 'standalone',
-          background_color: '#F4FBF7',
-          theme_color: '#006C4C',
+          background_color: '#f5f8f7',
+          theme_color: '#10B981',
           icons: [
             { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
             { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -2800,7 +2687,7 @@
       const isDark = e ? e.matches : darkMediaQuery.matches;
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) {
-        metaTheme.setAttribute('content', isDark ? '#0C1511' : '#F4FBF7');
+        metaTheme.setAttribute('content', isDark ? '#0e1613' : '#f5f8f7');
       }
       if (document.getElementById('view-annual')?.classList.contains('active')) {
         renderAnnualView();
@@ -2837,7 +2724,8 @@
       activities: [],
       students: [],
       manualParticipated: {}, // { 'YYYY-MM': boolean }
-      observations: {}        // { 'YYYY-MM': string }
+      observations: {},       // { 'YYYY-MM': string }
+      monthlyPA: {}           // { 'YYYY-MM': { active: boolean, goal: 15 | 30 } }
     };
 
     let currentYear = todayObj.getFullYear();
@@ -2869,7 +2757,8 @@
             activities: Array.isArray(parsed.activities) ? parsed.activities : [],
             students: Array.isArray(parsed.students) ? parsed.students : [],
             manualParticipated: parsed.manualParticipated || {},
-            observations: parsed.observations || {}
+            observations: parsed.observations || {},
+            monthlyPA: parsed.monthlyPA || {}
           };
         }
       } catch (e) {
@@ -2953,7 +2842,7 @@
             </div>
           </div>
 
-          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-on-surface-variant); margin-bottom:8px;">
+          <div style="font-size:13px; font-weight:800; color:var(--text-muted); margin-bottom:8px;">
             Cómo guardar un respaldo en 3 pasos:
           </div>
 
@@ -2997,7 +2886,7 @@
             </div>
           </div>
 
-          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-primary); margin-bottom:6px;">
+          <div style="font-size:13px; font-weight:800; color:var(--primary-text); margin-bottom:6px;">
             A. Cómo crear una copia de seguridad
           </div>
           <div class="tutorial-steps">
@@ -3011,7 +2900,7 @@
             </div>
           </div>
 
-          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:800; color:var(--md-sys-color-primary); margin-bottom:6px;">
+          <div style="font-size:13px; font-weight:800; color:var(--primary-text); margin-bottom:6px;">
             B. Cómo recuperar tus datos
           </div>
           <div class="tutorial-steps">
@@ -3119,11 +3008,13 @@
         ? 'application/json;charset=utf-8'
         : 'text/plain;charset=utf-8';
 
+      // Si está dentro de la vista previa embebida, no mostrar un aviso engañoso de descarga
       if (isEmbeddedPreview()) {
         showToast('La vista previa bloquea descargas. Usa "Copiar código de respaldo" o ábrelo desde GitHub en Edge/Chrome.');
         return;
       }
 
+      // Descarga nativa robusta en Edge / Chrome Android usando Blob y revocación diferida (10s)
       try {
         const blob = new Blob([jsonStr], { type: mimeType });
         const blobUrl = URL.createObjectURL(blob);
@@ -3135,6 +3026,7 @@
         a.click();
         document.body.removeChild(a);
 
+        // Esperar 10 segundos antes de revocar el URL para que el gestor de descargas de Android complete la escritura
         setTimeout(() => {
           try {
             URL.revokeObjectURL(blobUrl);
@@ -3263,7 +3155,8 @@
           activities: Array.isArray(candidate.activities) ? candidate.activities : [],
           students: Array.isArray(candidate.students) ? candidate.students : [],
           manualParticipated: candidate.manualParticipated || {},
-          observations: candidate.observations || {}
+          observations: candidate.observations || {},
+          monthlyPA: candidate.monthlyPA || {}
         };
 
         const roleName = pendingRestorePayload.profile.role === 'regular'
@@ -3287,7 +3180,7 @@
           </div>
           <div class="summary-row">
             <span class="summary-label">Registros diarios:</span>
-            <span class="summary-value" style="color:var(--md-sys-color-primary);">${pendingRestorePayload.activities.length}</span>
+            <span class="summary-value" style="color:var(--primary-text);">${pendingRestorePayload.activities.length}</span>
           </div>
           <div class="summary-row">
             <span class="summary-label">Estudiantes bíblicos:</span>
@@ -3327,16 +3220,50 @@
     }
 
     /* =====================================================================
-       7. HELPERS DE FACETA, FECHAS Y FORMATO
+       7. HELPERS DE FACETA, PA MENSUAL, FECHAS Y FORMATO
     ===================================================================== */
-    function tracksHours() {
-      return state.profile.role !== 'publisher';
+    function getMonthlyPA(year = currentYear, month = currentMonth) {
+      const key = getMonthKey(year, month);
+      const entry = state.monthlyPA && state.monthlyPA[key];
+      if (!entry) return { active: false, goal: 15 };
+      return {
+        active: Boolean(entry.active),
+        goal: Number(entry.goal) === 30 ? 30 : 15
+      };
     }
 
-    function getMonthlyGoalHours() {
+    function toggleMonthlyPA() {
+      const key = getMonthKey(currentYear, currentMonth);
+      const cur = getMonthlyPA(currentYear, currentMonth);
+      state.monthlyPA[key] = {
+        active: !cur.active,
+        goal: cur.goal || 15
+      };
+      saveState();
+      renderHomeView();
+      showToast(state.monthlyPA[key].active ? `PA activado (${state.monthlyPA[key].goal}h) para ${MONTH_NAMES[currentMonth]}` : `PA desactivado para ${MONTH_NAMES[currentMonth]}`);
+    }
+
+    function setMonthlyPAGoal(goal) {
+      const key = getMonthKey(currentYear, currentMonth);
+      state.monthlyPA[key] = {
+        active: true,
+        goal: goal === 30 ? 30 : 15
+      };
+      saveState();
+      renderHomeView();
+    }
+
+    function tracksHours(year = currentYear, month = currentMonth) {
+      if (state.profile.role !== 'publisher') return true;
+      return getMonthlyPA(year, month).active;
+    }
+
+    function getMonthlyGoalHours(year = currentYear, month = currentMonth) {
       if (state.profile.role === 'regular') return 50;
       if (state.profile.role === 'auxiliary') return state.profile.auxGoal || 15;
-      return 0;
+      const pa = getMonthlyPA(year, month);
+      return pa.active ? pa.goal : 0;
     }
 
     function getRoleDisplayLabel() {
@@ -3494,9 +3421,11 @@
     }
 
     function renderHomeView() {
-      const isCountingHours = tracksHours();
+      const isPublisher = state.profile.role === 'publisher';
+      const paInfo = getMonthlyPA(currentYear, currentMonth);
+      const isCountingHours = tracksHours(currentYear, currentMonth);
       const isRegular = state.profile.role === 'regular';
-      const goalH = getMonthlyGoalHours();
+      const goalH = getMonthlyGoalHours(currentYear, currentMonth);
       const goalMins = goalH * 60;
       const prefix = getMonthKey(currentYear, currentMonth);
       const m = getMonthMetrics(currentYear, currentMonth);
@@ -3506,15 +3435,35 @@
 
       document.getElementById('current-month-label').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
       document.getElementById('current-goal-subtitle').textContent = isCountingHours
-        ? `Meta mensual: ${goalH}h`
+        ? (isPublisher && paInfo.active ? `Precursor Auxiliar (PA): ${goalH}h` : `Meta mensual: ${goalH}h`)
         : 'Participación mensual';
       document.getElementById('cal-month-short').textContent = MONTH_NAMES[currentMonth];
+
+      // Mostrar/ocultar control PA mensual para Publicadores
+      const paBox = document.getElementById('publisher-pa-box');
+      paBox.style.display = isPublisher ? 'block' : 'none';
+      if (isPublisher) {
+        const paBtn = document.getElementById('pa-toggle-btn');
+        const paIcon = document.getElementById('pa-check-icon');
+        paBtn.classList.toggle('checked', paInfo.active);
+        paIcon.innerHTML = paInfo.active
+          ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+          : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect></svg>`;
+
+        const paGoalSel = document.getElementById('pa-goal-selector');
+        paGoalSel.style.display = paInfo.active ? 'grid' : 'none';
+        document.getElementById('pa-month-15').classList.toggle('active', paInfo.goal === 15);
+        document.getElementById('pa-month-30').classList.toggle('active', paInfo.goal === 30);
+      }
 
       document.getElementById('hours-progress-block').style.display = isCountingHours ? 'block' : 'none';
       document.getElementById('row-service-hours').style.display = isCountingHours ? 'flex' : 'none';
       document.getElementById('row-credit-hours').style.display = (isCountingHours && (isRegular || m.creditMins > 0)) ? 'flex' : 'none';
       document.getElementById('row-remaining-hours').style.display = isCountingHours ? 'flex' : 'none';
       document.getElementById('row-active-days').style.display = isCountingHours ? 'none' : 'flex';
+
+      const paEvalEl = document.getElementById('pa-eval-status');
+      paEvalEl.style.display = 'none';
 
       if (isCountingHours) {
         document.getElementById('home-total-hours').textContent = formatDuration(m.totalMins);
@@ -3532,7 +3481,26 @@
 
         document.getElementById('home-service-hours').textContent = formatDuration(m.serviceMins);
         document.getElementById('home-credit-hours').textContent = formatDuration(m.creditMins);
-        document.getElementById('home-remaining-hours').textContent = formatDuration(Math.max(0, goalMins - m.totalMins));
+        const remMins = Math.max(0, goalMins - m.totalMins);
+        document.getElementById('home-remaining-hours').textContent = formatDuration(remMins);
+
+        // Evaluación mensual para Publicador con PA activo
+        if (isPublisher && paInfo.active) {
+          paEvalEl.style.display = 'flex';
+          if (remMins === 0) {
+            paEvalEl.classList.add('completed');
+            paEvalEl.innerHTML = `<span>Evaluación PA: ¡Meta de ${goalH}h completada!</span><span>✓</span>`;
+          } else {
+            paEvalEl.classList.remove('completed');
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            let remainingDays = daysInMonth;
+            if (currentYear === todayObj.getFullYear() && currentMonth === todayObj.getMonth()) {
+              remainingDays = Math.max(1, daysInMonth - todayObj.getDate() + 1);
+            }
+            const dailyAvgMins = Math.ceil(remMins / remainingDays);
+            paEvalEl.innerHTML = `<span>Faltan ${formatDuration(remMins)} para tu meta PA</span><span>~${formatDuration(dailyAvgMins)}/día</span>`;
+          }
+        }
       } else {
         document.getElementById('home-active-days').textContent =
           `${m.activeDaysCount} ${m.activeDaysCount === 1 ? 'día' : 'días'}`;
@@ -3650,7 +3618,7 @@
       listEl.innerHTML = '';
 
       if (dayActs.length === 0) {
-        listEl.innerHTML = `<div style="font-size:13px; color:var(--md-sys-color-on-surface-variant); padding:6px 0;">Toca "+ Registrar" o el botón "+" para anotar tu predicación de este día.</div>`;
+        listEl.innerHTML = `<div style="font-size:13px; color:var(--text-muted); padding:6px 0;">Toca "+ Registrar" o el botón "+" para anotar tu predicación de este día.</div>`;
         return;
       }
 
@@ -3848,7 +3816,9 @@
     }
 
     function openActivityModal(existingAct = null) {
-      const isCountingHours = tracksHours();
+      const targetDateStr = existingAct ? existingAct.date : selectedDateStr;
+      const targetDateObj = parseISODate(targetDateStr);
+      const isCountingHours = tracksHours(targetDateObj.getFullYear(), targetDateObj.getMonth());
       document.getElementById('activity-time-section').style.display = isCountingHours ? 'block' : 'none';
 
       document.getElementById('activity-modal-title').textContent = existingAct ? 'Editar Actividad' : 'Registrar Actividad';
@@ -3919,7 +3889,7 @@
       const container = document.getElementById('act-students-checkboxes');
       container.innerHTML = '';
       if (state.students.length === 0) {
-        container.innerHTML = `<div style="font-size:12px; color:var(--md-sys-color-on-surface-variant); margin-top:6px;">Puedes agregar los nombres de tus estudiantes en la pestaña "Cursos".</div>`;
+        container.innerHTML = `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Puedes agregar los nombres de tus estudiantes en la pestaña "Cursos".</div>`;
         return;
       }
       state.students.forEach(stu => {
@@ -3946,14 +3916,15 @@
     function saveActivity() {
       const id = document.getElementById('act-id').value;
       const date = document.getElementById('act-date').value;
-      const isCountingHours = tracksHours();
-      const hours = isCountingHours ? (parseInt(document.getElementById('act-hours').value, 10) || 0) : 0;
-      const minutes = isCountingHours ? (parseInt(document.getElementById('act-minutes').value, 10) || 0) : 0;
-
       if (!date) {
         showToast('Selecciona una fecha');
         return;
       }
+      const dObj = parseISODate(date);
+      const isCountingHours = tracksHours(dObj.getFullYear(), dObj.getMonth());
+      const hours = isCountingHours ? (parseInt(document.getElementById('act-hours').value, 10) || 0) : 0;
+      const minutes = isCountingHours ? (parseInt(document.getElementById('act-minutes').value, 10) || 0) : 0;
+
       if (isCountingHours && hours === 0 && minutes === 0) {
         showToast('Ingresa al menos algunos minutos');
         return;
@@ -3985,7 +3956,6 @@
         state.activities.push(record);
       }
 
-      const dObj = parseISODate(date);
       currentYear = dObj.getFullYear();
       currentMonth = dObj.getMonth();
       selectedDateStr = date;
@@ -4175,10 +4145,10 @@
 
           row.innerHTML = `
             <div class="month-list-top">
-              <span>${MONTH_NAMES[item.month]} <span style="font-weight:500; color:var(--md-sys-color-on-surface-variant); font-size:12px;">${item.year}</span></span>
-              <span>${formatDuration(m.totalMins)} <span style="color:var(--md-sys-color-on-surface-variant); font-weight:500;">/ ${monthlyGoal}h</span></span>
+              <span>${MONTH_NAMES[item.month]} <span style="font-weight:400; color:var(--text-muted); font-size:12px;">${item.year}</span></span>
+              <span>${formatDuration(m.totalMins)} <span style="color:var(--text-muted); font-weight:500;">/ ${monthlyGoal}h</span></span>
             </div>
-            <div class="dual-progress" style="height:9px; margin-bottom:0;">
+            <div class="dual-progress" style="height:7px; margin-bottom:0;">
               <div class="bar-service" style="width:${sPct}%"></div>
               <div class="bar-credit" style="width:${cPct}%"></div>
             </div>
@@ -4187,10 +4157,15 @@
         } else {
           const activeStudents = state.students.filter(s => s.status === 'active');
           const monthStudies = m.studiesCount > 0 ? m.studiesCount : activeStudents.length;
+          const itemPA = getMonthlyPA(item.year, item.month);
+          const paBadge = itemPA.active
+            ? `<span class="badge-role-aux">PA ${formatDuration(m.totalMins)} / ${itemPA.goal}h</span>`
+            : '';
           row.innerHTML = `
             <div class="month-list-top" style="margin-bottom:0;">
-              <span>${MONTH_NAMES[item.month]} <span style="font-weight:500; color:var(--md-sys-color-on-surface-variant); font-size:12px;">${item.year}</span></span>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <span>${MONTH_NAMES[item.month]} <span style="font-weight:400; color:var(--text-muted); font-size:12px;">${item.year}</span></span>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                ${paBadge}
                 ${monthStudies > 0 ? `<span class="tag-type tag-study">${monthStudies} curso${monthStudies > 1 ? 's' : ''}</span>` : ''}
                 <span class="tag-type ${m.participated ? 'tag-service' : 'tag-credit'}">${m.participated ? 'Participó' : 'Sin registro'}</span>
               </div>
@@ -4266,8 +4241,8 @@
       [0, 0.25, 0.5, 0.75, 1].forEach(ratio => {
         const val = Math.round(maxVal * ratio);
         const y = getY(val).toFixed(1);
-        markup += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--md-sys-color-outline-variant)" stroke-opacity="0.55" stroke-width="1" />`;
-        markup += `<text x="${padL - 6}" y="${y}" fill="var(--md-sys-color-on-surface-variant)" font-size="10" font-weight="600" text-anchor="end" dominant-baseline="middle">${val}h</text>`;
+        markup += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+        markup += `<text x="${padL - 6}" y="${y}" fill="var(--text-muted)" font-size="10" font-weight="600" text-anchor="end" dominant-baseline="middle">${val}h</text>`;
       });
 
       // Etiquetas de meses en el eje X
@@ -4275,7 +4250,7 @@
       monthLabels.forEach((lbl, i) => {
         if (!lbl) return;
         const x = getX(i).toFixed(1);
-        markup += `<text x="${x}" y="${H - 6}" fill="var(--md-sys-color-on-surface-variant)" font-size="10" font-weight="600" text-anchor="middle">${lbl}</text>`;
+        markup += `<text x="${x}" y="${H - 6}" fill="var(--text-muted)" font-size="10" font-weight="600" text-anchor="middle">${lbl}</text>`;
       });
 
       // Línea ideal anual punteada
@@ -4284,9 +4259,9 @@
         const idealVal = (annualGoal / 12) * (i + 1);
         idealPoints.push(`${getX(i).toFixed(1)},${getY(idealVal).toFixed(1)}`);
       }
-      markup += `<polyline fill="none" stroke="var(--md-sys-color-outline)" stroke-width="1.8" stroke-dasharray="4 4" points="${idealPoints.join(' ')}" />`;
+      markup += `<polyline fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 4" points="${idealPoints.join(' ')}" />`;
 
-      // Línea real acumulada en verde esmeralda M3
+      // Línea real acumulada en verde esmeralda
       const limitIdx = elapsedMonthsCount > 0 ? Math.min(12, elapsedMonthsCount) : 12;
       let realPoints = [];
       let circles = '';
@@ -4294,10 +4269,10 @@
         const x = getX(i).toFixed(1);
         const y = getY(cumulativePoints[i]).toFixed(1);
         realPoints.push(`${x},${y}`);
-        circles += `<circle cx="${x}" cy="${y}" r="4" fill="var(--md-sys-color-primary)" />`;
+        circles += `<circle cx="${x}" cy="${y}" r="3.6" fill="var(--primary)" />`;
       }
       if (realPoints.length > 0) {
-        markup += `<polyline fill="none" stroke="var(--md-sys-color-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${realPoints.join(' ')}" />`;
+        markup += `<polyline fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${realPoints.join(' ')}" />`;
         markup += circles;
       }
 
@@ -4318,7 +4293,9 @@
     function buildReportString() {
       const prefix = getMonthKey(currentYear, currentMonth);
       const m = getMonthMetrics(currentYear, currentMonth);
-      const isCountingHours = tracksHours();
+      const isPublisher = state.profile.role === 'publisher';
+      const paInfo = getMonthlyPA(currentYear, currentMonth);
+      const isCountingHours = tracksHours(currentYear, currentMonth);
       const activeNames = state.students.filter(s => s.status === 'active').map(s => s.name);
       const studiesCount = m.studiesCount > 0 ? m.studiesCount : activeNames.length;
       const obsText = (state.observations[prefix] || '').trim();
@@ -4330,7 +4307,12 @@
         m.participated ? 'Sí prediqué' : 'No prediqué'
       ];
 
-      if (isCountingHours) {
+      if (isPublisher && paInfo.active) {
+        const hrsText = m.serviceMins % 60 === 0
+          ? `${Math.floor(m.serviceMins / 60)} horas`
+          : formatDuration(m.serviceMins);
+        lines.push(`Precursor Auxiliar: ${hrsText}`);
+      } else if (isCountingHours) {
         lines.push(`Horas: ${formatReportHours(m.serviceMins)}`);
         if (m.creditMins > 0) {
           lines.push(`Créditos de horas: ${formatReportHours(m.creditMins)}`);
