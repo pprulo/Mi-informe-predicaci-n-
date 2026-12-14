@@ -212,7 +212,6 @@
       color: var(--text-muted);
     }
 
-    /* Publicador: Verde claro fresco */
     .badge-role-pub {
       background: var(--pub-bg);
       color: var(--pub-text);
@@ -227,7 +226,6 @@
       background: var(--pub-tint);
     }
 
-    /* Precursor Auxiliar: Verde jade / turquesa luminoso */
     .badge-role-aux {
       background: var(--aux-bg);
       color: var(--aux-text);
@@ -242,7 +240,6 @@
       background: var(--aux-tint);
     }
 
-    /* Precursor Regular: Azul sereno amigable */
     .badge-role-reg {
       background: var(--reg-bg);
       color: var(--reg-text);
@@ -283,7 +280,7 @@
     }
 
     /* =====================================================================
-       3. CABECERA PRINCIPAL
+       3. CABECERA PRINCIPAL (SIN ICONO DE APP DENTRO)
     ===================================================================== */
     .app-header {
       position: sticky;
@@ -304,19 +301,6 @@
       align-items: center;
       gap: 11px;
       min-width: 0;
-    }
-
-    .app-logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10B981, #059669);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
     }
 
     .header-titles {
@@ -420,7 +404,6 @@
       gap: 8px;
     }
 
-    /* Selector de Mes */
     .month-nav {
       display: flex;
       align-items: center;
@@ -457,7 +440,6 @@
       color: var(--primary-text);
     }
 
-    /* Progreso y Métricas */
     .big-hours {
       display: flex;
       align-items: baseline;
@@ -626,7 +608,7 @@
       color: var(--primary-text);
     }
 
-    /* Botones Principales en Verde Esmeralda (#10B981) */
+    /* Botones Principales */
     .btn-primary {
       width: 100%;
       padding: 13px 16px;
@@ -675,7 +657,7 @@
     }
 
     /* =====================================================================
-       5. CALENDARIO Y BOTONES DE ACCIÓN UNIFICADOS (.action-icon-btn)
+       5. CALENDARIO Y BOTONES DE ACCIÓN UNIFICADOS
     ===================================================================== */
     .cal-weekdays {
       display: grid;
@@ -707,14 +689,8 @@
       transition: background-color 0.12s ease, border-color 0.12s ease;
     }
 
-    .cal-cell.empty {
-      cursor: default;
-    }
-
-    .cal-cell:not(.empty):hover {
-      background: var(--surface-2);
-    }
-
+    .cal-cell.empty { cursor: default; }
+    .cal-cell:not(.empty):hover { background: var(--surface-2); }
     .cal-cell.selected {
       background: var(--primary-soft);
       border-color: var(--primary);
@@ -758,7 +734,6 @@
       color: var(--amber-text);
     }
 
-    /* Indicador de Cursos Bíblicos en Calendario (Verde Hoja / Lima Fresca) */
     .cal-study-pill {
       font-size: 9px;
       font-weight: 700;
@@ -807,6 +782,7 @@
       flex-direction: column;
       gap: 4px;
       min-width: 0;
+      flex: 1;
     }
 
     .activity-main {
@@ -841,6 +817,12 @@
       color: var(--study-text);
     }
 
+    .tag-territory {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
     .activity-sub {
       font-size: 12.5px;
       color: var(--text-muted);
@@ -857,7 +839,6 @@
       flex-shrink: 0;
     }
 
-    /* Botón circular unificado para TODAS las acciones (+, editar, eliminar) */
     .action-icon-btn {
       width: 34px;
       height: 34px;
@@ -871,6 +852,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       padding: 0;
+      flex-shrink: 0;
     }
 
     .action-icon-btn:hover {
@@ -896,7 +878,190 @@
     }
 
     /* =====================================================================
-       6. SELECTOR DIGITAL MODERNO DE HORA INICIO Y FIN
+       5B. ESTILOS ESPECÍFICOS DE REVISITAS (MINIMALISTA Y COMPACTO)
+    ===================================================================== */
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input-wrap input {
+      padding-left: 36px;
+    }
+
+    .revisit-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .revisit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .revisit-next-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      margin-top: 4px;
+    }
+
+    .revisit-visit-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .revisit-visit-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .revisit-detail-line {
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .revisit-detail-line strong {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .revisit-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .revisit-chips-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mini-pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+
+    .mini-pill-btn.cal-btn {
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+
+    .mini-pill-btn.cal-btn:hover {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--primary);
+    }
+
+    .mini-pill-btn.course-btn {
+      border-color: var(--study-border);
+      color: var(--study-text);
+      background: var(--study-soft);
+    }
+
+    .mini-pill-btn.course-btn:hover {
+      background: var(--study-dot);
+      color: #ffffff;
+      border-color: var(--study-dot);
+    }
+
+    .mini-pill-badge-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--study-soft);
+      color: var(--study-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .history-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .history-list-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+
+    .history-list-wrap.open {
+      display: flex;
+    }
+
+    /* =====================================================================
+       6. SELECTOR DIGITAL MODERNO DE HORA (REUTILIZABLE)
     ===================================================================== */
     .digital-time-row {
       display: grid;
@@ -925,7 +1090,7 @@
     }
 
     .digital-time-val {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.03em;
@@ -1000,10 +1165,7 @@
       text-align: center;
     }
 
-    .digital-chip:hover {
-      background: var(--surface-2);
-    }
-
+    .digital-chip:hover { background: var(--surface-2); }
     .digital-chip.selected {
       background: var(--primary);
       color: var(--primary-contrast);
@@ -1033,7 +1195,7 @@
     }
 
     /* =====================================================================
-       7. FAB Y NAVEGACIÓN INFERIOR
+       7. FAB Y NAVEGACIÓN INFERIOR (4 PESTAÑAS)
     ===================================================================== */
     .fab {
       position: fixed;
@@ -1054,27 +1216,22 @@
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .fab:hover {
-      background: var(--primary-hover);
-    }
-
-    .fab:active {
-      transform: scale(0.93);
-    }
+    .fab:hover { background: var(--primary-hover); }
+    .fab:active { transform: scale(0.93); }
 
     .bottom-nav {
       position: fixed;
       bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 536px;
+      width: calc(100% - 20px);
+      max-width: 540px;
       background: var(--nav-bg);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       z-index: 30;
       backdrop-filter: blur(12px);
@@ -1086,13 +1243,13 @@
       background: transparent;
       color: var(--text-muted);
       border-radius: 16px;
-      padding: 8px 4px;
+      padding: 8px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -1160,9 +1317,7 @@
       transition: border-color 0.15s ease;
     }
 
-    .month-list-item:hover {
-      border-color: var(--primary);
-    }
+    .month-list-item:hover { border-color: var(--primary); }
 
     .month-list-top {
       display: flex;
@@ -1184,9 +1339,7 @@
     /* =====================================================================
        9. FORMULARIOS, MODALES, RESPALDO Y RECUPERACIÓN
     ===================================================================== */
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
 
     .form-label {
       display: block;
@@ -1230,19 +1383,11 @@
       backdrop-filter: blur(4px);
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-backdrop.priority-modal {
-      z-index: 110;
-    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.priority-modal { z-index: 110; }
 
     @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
+      .modal-backdrop { align-items: center; padding: 16px; }
     }
 
     .modal-sheet {
@@ -1259,9 +1404,7 @@
     }
 
     @media (min-width: 600px) {
-      .modal-sheet {
-        border-radius: 22px;
-      }
+      .modal-sheet { border-radius: 22px; }
     }
 
     @keyframes slideUp {
@@ -1286,7 +1429,6 @@
       gap: 8px;
     }
 
-    /* Tarjeta de Respaldo y Recuperación en Ajustes */
     .backup-hub-card {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
@@ -1333,11 +1475,8 @@
       width: 100%;
     }
 
-    .guide-link-btn:hover {
-      text-decoration: underline;
-    }
+    .guide-link-btn:hover { text-decoration: underline; }
 
-    /* Elementos visuales de Tutoriales y Modales de Respaldo/Recuperación */
     .tutorial-banner {
       background: var(--primary-soft);
       border: 1px solid rgba(16, 185, 129, 0.28);
@@ -1369,9 +1508,7 @@
       margin-top: 1px;
     }
 
-    .tutorial-icon-circle.amber {
-      background: var(--amber);
-    }
+    .tutorial-icon-circle.amber { background: var(--amber); }
 
     .filename-pill-box {
       background: var(--surface-2);
@@ -1430,15 +1567,8 @@
       margin-bottom: 2px;
     }
 
-    .format-option-btn.selected .format-option-title {
-      color: var(--primary-text);
-    }
-
-    .format-option-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: block;
-    }
+    .format-option-btn.selected .format-option-title { color: var(--primary-text); }
+    .format-option-sub { font-size: 11px; color: var(--text-muted); display: block; }
 
     .tutorial-steps {
       display: flex;
@@ -1472,15 +1602,8 @@
       margin-top: 1px;
     }
 
-    .step-text {
-      font-size: 13.5px;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .step-text strong {
-      color: var(--primary-text);
-    }
+    .step-text { font-size: 13.5px; color: var(--text); line-height: 1.4; }
+    .step-text strong { color: var(--primary-text); }
 
     .restore-summary-box {
       background: var(--surface-2);
@@ -1517,10 +1640,7 @@
       cursor: pointer;
     }
 
-    .q-chip:hover {
-      border-color: var(--primary);
-      color: var(--primary-text);
-    }
+    .q-chip:hover { border-color: var(--primary); color: var(--primary-text); }
 
     .stepper.study-stepper {
       display: inline-flex;
@@ -1706,7 +1826,6 @@
 
         <label class="form-label">Elige tu tipo de servicio</label>
 
-        <!-- Opción 1: Publicador -->
         <div class="role-card role-pub" id="ob-role-publisher" onclick="selectSetupRole('publisher', 'ob')">
           <div class="role-card-header">
             <span>Publicador</span>
@@ -1717,7 +1836,6 @@
           </div>
         </div>
 
-        <!-- Opción 2: Precursor Auxiliar -->
         <div class="role-card role-aux" id="ob-role-auxiliary" onclick="selectSetupRole('auxiliary', 'ob')">
           <div class="role-card-header">
             <span>Precursor Auxiliar</span>
@@ -1732,7 +1850,6 @@
           </div>
         </div>
 
-        <!-- Opción 3: Precursor Regular -->
         <div class="role-card role-reg selected" id="ob-role-regular" onclick="selectSetupRole('regular', 'ob')">
           <div class="role-card-header">
             <span>Precursor Regular</span>
@@ -1751,7 +1868,7 @@
   </div>
 
   <!-- =====================================================================
-       CABECERA PRINCIPAL
+       CABECERA PRINCIPAL (SIN ICONO DE APP DENTRO)
   ====================================================================== -->
   <header class="app-header">
     <div class="header-left">
@@ -1775,7 +1892,6 @@
     ====================================================================== -->
     <section id="view-home" class="tab-view active">
       <div class="card">
-        <!-- Selector de Mes -->
         <div class="month-nav">
           <button class="nav-arrow" aria-label="Mes anterior" onclick="changeMonth(-1)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -1823,7 +1939,6 @@
             <div class="bar-credit" id="home-bar-credit" style="width:0%"></div>
           </div>
 
-          <!-- Evaluación mensual para PA -->
           <div id="pa-eval-status" class="pa-eval-badge" style="display:none;"></div>
         </div>
 
@@ -1863,7 +1978,7 @@
           </div>
         </div>
 
-        <!-- Campo de Observaciones del Mes -->
+        <!-- Observaciones del Mes -->
         <div class="form-group" style="margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <label class="form-label" for="month-observations" style="margin:0;">Observaciones</label>
@@ -1913,7 +2028,37 @@
     </section>
 
     <!-- =====================================================================
-         PESTAÑA 2: CURSOS BÍBLICOS
+         PESTAÑA 2: REVISITAS (SEGUIMIENTO, GOOGLE CALENDAR Y CONVERSIÓN A CURSO)
+    ====================================================================== -->
+    <section id="view-revisits" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="dot" style="background:var(--primary)"></span>
+            Mis Revisitas
+          </h2>
+          <button class="btn-primary" style="width:auto; padding:8px 14px; font-size:13px;" onclick="openRevisitPersonModal()">
+            + Nueva Revisita
+          </button>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0; margin-bottom:12px;">
+          Lleva el historial de cada persona con interés, agenda recordatorios en Google Calendar y pásalas a Curso Bíblico con un toque.
+        </p>
+
+        <div class="search-input-wrap" id="revisit-search-wrap" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="form-control" id="revisit-search-input" placeholder="Buscar por nombre, territorio o tema..." oninput="renderRevisitsView()" />
+        </div>
+
+        <div id="revisits-list-container"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 3: CURSOS BÍBLICOS
     ====================================================================== -->
     <section id="view-courses" class="tab-view">
       <div class="card">
@@ -1934,7 +2079,7 @@
     </section>
 
     <!-- =====================================================================
-         PESTAÑA 3: PLAN ANUAL (SEPTIEMBRE - AGOSTO)
+         PESTAÑA 4: PLAN ANUAL (SEPTIEMBRE - AGOSTO)
     ====================================================================== -->
     <section id="view-annual" class="tab-view">
       <div class="month-nav">
@@ -2006,18 +2151,49 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
 
-  <!-- Navegación Inferior -->
+  <!-- Navegación Inferior (4 Pestañas con Iconos Rediseñados) -->
   <nav class="bottom-nav">
+    <!-- 1. Informe: Hoja con líneas de texto escritas y lápiz -->
     <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="12" y2="13"/>
+        <line x1="8" y1="17" x2="10" y2="17"/>
+        <path d="M18.5 11.5a1.7 1.7 0 0 1 2.4 2.4L15 19.8 12.5 20.5l.7-2.5 5.3-6.5z"/>
+      </svg>
       <span>Informe</span>
     </button>
+
+    <!-- 2. Revisitas: Dos personas -->
+    <button class="nav-item" id="nav-revisits" onclick="switchTab('revisits')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span>Revisitas</span>
+    </button>
+
+    <!-- 3. Cursos: Libro cerrado -->
     <button class="nav-item" id="nav-courses" onclick="switchTab('courses')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <line x1="9" y1="7" x2="16" y2="7"/>
+      </svg>
       <span>Cursos</span>
     </button>
+
+    <!-- 4. Plan Anual: Hoja de calendario -->
     <button class="nav-item" id="nav-annual" onclick="switchTab('annual')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
       <span>Plan Anual</span>
     </button>
   </nav>
@@ -2041,7 +2217,6 @@
         <input type="date" class="form-control" id="act-date" />
       </div>
 
-      <!-- Sección de Tiempo -->
       <div id="activity-time-section">
         <div class="form-group">
           <label class="form-label">Horario digital (calcula duración automática)</label>
@@ -2068,7 +2243,6 @@
             </div>
           </div>
 
-          <!-- Panel Selector Digital Desplegable -->
           <div class="digital-picker-drawer" id="digital-picker-drawer" style="display:none;">
             <div class="digital-picker-head">
               <span id="digital-picker-target-label">Seleccionar Hora de inicio</span>
@@ -2110,9 +2284,7 @@
             </div>
           </div>
           <div class="quick-chips">
-            <button type="button" class="q-chip" onclick="setQuickTime(0,15)">+15'</button>
             <button type="button" class="q-chip" onclick="setQuickTime(0,30)">+30'</button>
-            <button type="button" class="q-chip" onclick="setQuickTime(0,45)">+45'</button>
             <button type="button" class="q-chip" onclick="setQuickTime(1,0)">+1h</button>
             <button type="button" class="q-chip" onclick="setQuickTime(1,30)">+1h 30'</button>
             <button type="button" class="q-chip" onclick="setQuickTime(2,0)">+2h</button>
@@ -2130,20 +2302,16 @@
         <div class="form-group" id="credit-sub-group" style="display:none;">
           <label class="form-label">Categoría del Crédito de Horas</label>
           <select class="form-control" id="act-credit-cat">
-            <option value="LDC Construcción">LDC Construcción</option>
-            <option value="Capacitación / Cursos">Capacitación / Cursos</option>
+            <option value="LDC">LDC</option>
+            <option value="Escuelas">Escuelas</option>
             <option value="Asambleas">Asambleas</option>
             <option value="CEH">CEH</option>
             <option value="GVP">GVP</option>
-            <option value="Servicio Betel">Servicio Betel</option>
-            <option value="Ministerio en prisiones">Ministerio en prisiones</option>
-            <option value="Vacaciones">Vacaciones</option>
-            <option value="Otras horas">Otras horas</option>
+            <option value="Otros">Otros</option>
           </select>
         </div>
       </div>
 
-      <!-- Cursos bíblicos dirigidos -->
       <div class="form-group">
         <div style="display:flex; align-items:center; justify-content:space-between;">
           <label class="form-label" style="margin:0; display:flex; align-items:center; gap:6px;">
@@ -2167,6 +2335,164 @@
       <div class="modal-footer">
         <button type="button" class="btn-secondary" onclick="closeModal('modal-activity')">Cancelar</button>
         <button type="button" class="btn-primary" onclick="saveActivity()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1B: NUEVA / EDITAR REVISITA (PERSONA + PRIMERA VISITA)
+  ====================================================================== -->
+  <div class="modal-backdrop" id="modal-revisit-person">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rev-person-modal-title">Nueva Revisita</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-revisit-person')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="rev-person-id" />
+
+      <div class="form-group">
+        <label class="form-label">Nombre de la persona *</label>
+        <input type="text" class="form-control" id="rev-name" placeholder="Ej. María López" />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Territorio</label>
+          <input type="text" class="form-control" id="rev-territory" placeholder="Ej. 14" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Domicilio / Referencia</label>
+          <input type="text" class="form-control" id="rev-address" placeholder="Calle, número o referencia" />
+        </div>
+      </div>
+
+      <!-- Campos de la visita inicial (se muestran al crear nueva revisita) -->
+      <div id="rev-initial-visit-fields">
+        <div style="border-top:1px solid var(--border); margin:4px 0 12px; padding-top:12px; font-size:12.5px; font-weight:800; color:var(--primary-text);">
+          Datos de esta visita
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fecha de la visita</label>
+          <input type="date" class="form-control" id="rev-v-date" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tema conversado</label>
+          <input type="text" class="form-control" id="rev-v-topic" placeholder="Ej. ¿Por qué permite Dios el sufrimiento?" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Publicación dejada</label>
+            <input type="text" class="form-control" id="rev-v-pub" placeholder="Ej. Folleto Disfrute" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Texto bíblico leído</label>
+            <input type="text" class="form-control" id="rev-v-scripture" placeholder="Ej. Salmo 37:10, 11" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pregunta pendiente para la siguiente visita</label>
+          <input type="text" class="form-control" id="rev-v-question" placeholder="Ej. ¿Cómo sabemos que la Biblia es confiable?" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Fecha siguiente revisita</label>
+            <input type="date" class="form-control" id="rev-v-next-date" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora siguiente (opcional)</label>
+            <button type="button" class="digital-time-trigger" id="btn-trigger-rev-init-time" onclick="toggleRevisitDigitalPicker('init')">
+              <span class="digital-time-val placeholder" id="display-rev-init-time">--:--</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 15"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="digital-picker-drawer" id="rev-init-picker-drawer" style="display:none; margin-bottom:12px;"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-revisit-person')">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="saveRevisitPerson()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1C: AGREGAR / EDITAR VISITA DE SEGUIMIENTO A UNA PERSONA
+  ====================================================================== -->
+  <div class="modal-backdrop" id="modal-revisit-visit">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rev-visit-modal-title">Nueva Visita</h3>
+        <button class="icon-btn" aria-label="Cerrar" onclick="closeModal('modal-revisit-visit')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="rv-person-id" />
+      <input type="hidden" id="rv-visit-id" />
+
+      <div style="font-size:13px; color:var(--primary-text); font-weight:700; margin-bottom:12px;" id="rv-person-subtitle"></div>
+
+      <div class="form-group">
+        <label class="form-label">Fecha de la visita</label>
+        <input type="date" class="form-control" id="rv-date" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tema conversado</label>
+        <input type="text" class="form-control" id="rv-topic" placeholder="Ej. La esperanza para el futuro" />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Publicación dejada</label>
+          <input type="text" class="form-control" id="rv-pub" placeholder="Ej. Disfrute lección 01" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Texto bíblico leído</label>
+          <input type="text" class="form-control" id="rv-scripture" placeholder="Ej. Apocalipsis 21:4" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pregunta pendiente para la siguiente visita</label>
+        <input type="text" class="form-control" id="rv-question" placeholder="Pregunta dejada para volver" />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Fecha siguiente revisita</label>
+          <input type="date" class="form-control" id="rv-next-date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora siguiente (opcional)</label>
+          <button type="button" class="digital-time-trigger" id="btn-trigger-rev-follow-time" onclick="toggleRevisitDigitalPicker('follow')">
+            <span class="digital-time-val placeholder" id="display-rev-follow-time">--:--</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="digital-picker-drawer" id="rev-follow-picker-drawer" style="display:none; margin-bottom:12px;"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-revisit-visit')">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="saveRevisitFollowUp()">Guardar visita</button>
       </div>
     </div>
   </div>
@@ -2230,18 +2556,10 @@
       <div class="report-preview-box" id="report-preview-text"></div>
 
       <div class="share-grid">
-        <button type="button" class="share-btn wa" onclick="shareWhatsApp()">
-          WhatsApp
-        </button>
-        <button type="button" class="share-btn sms" onclick="shareSMS()">
-          Mensaje SMS
-        </button>
-        <button type="button" class="share-btn mail" onclick="shareEmail()">
-          Correo Electrónico
-        </button>
-        <button type="button" class="share-btn" onclick="copyReportText()">
-          Copiar Texto
-        </button>
+        <button type="button" class="share-btn wa" onclick="shareWhatsApp()">WhatsApp</button>
+        <button type="button" class="share-btn sms" onclick="shareSMS()">Mensaje SMS</button>
+        <button type="button" class="share-btn mail" onclick="shareEmail()">Correo Electrónico</button>
+        <button type="button" class="share-btn" onclick="copyReportText()">Copiar Texto</button>
       </div>
     </div>
   </div>
@@ -2265,7 +2583,6 @@
 
       <label class="form-label">Tipo de servicio</label>
 
-      <!-- Publicador -->
       <div class="role-card role-pub" id="set-role-publisher" onclick="selectSetupRole('publisher', 'set')">
         <div class="role-card-header">
           <span>Publicador</span>
@@ -2274,7 +2591,6 @@
         <div class="role-card-desc">Solo registra participación (Sí/No), cursos bíblicos y observaciones.</div>
       </div>
 
-      <!-- Precursor Auxiliar -->
       <div class="role-card role-aux" id="set-role-auxiliary" onclick="selectSetupRole('auxiliary', 'set')">
         <div class="role-card-header">
           <span>Precursor Auxiliar</span>
@@ -2286,7 +2602,6 @@
         </div>
       </div>
 
-      <!-- Precursor Regular -->
       <div class="role-card role-reg" id="set-role-regular" onclick="selectSetupRole('regular', 'set')">
         <div class="role-card-header">
           <span>Precursor Regular</span>
@@ -2299,7 +2614,6 @@
         <button type="button" class="btn-primary" onclick="saveSettings()">Guardar Cambios</button>
       </div>
 
-      <!-- SECCIÓN DESTACADA: RESPALDO Y RECUPERACIÓN DE DATOS -->
       <div class="backup-hub-card">
         <div class="backup-hub-header">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2309,7 +2623,7 @@
           <span>Respaldo y Recuperación de Datos</span>
         </div>
         <p class="backup-hub-desc">
-          Tus registros se guardan únicamente en este navegador. Crea una copia periódica para protegerlos si borras el caché o cambias de teléfono.
+          Tus registros, revisitas y cursos se guardan únicamente en este navegador. Crea una copia periódica para protegerlos.
         </p>
 
         <div class="backup-actions-col">
@@ -2351,7 +2665,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 5: EXPORTAR COPIA DE SEGURIDAD (ELECCIÓN DE FORMATO Y GUARDADO)
+       MODAL 5: EXPORTAR COPIA DE SEGURIDAD
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-backup-export">
     <div class="modal-sheet">
@@ -2362,7 +2676,6 @@
         </button>
       </div>
 
-      <!-- Aviso honesto cuando se prueba dentro de una vista previa embebida (iframe) -->
       <div class="tutorial-banner amber" id="preview-download-warning" style="display:none;">
         <div class="tutorial-icon-circle amber">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2372,7 +2685,7 @@
           </svg>
         </div>
         <div>
-          <strong>Nota:</strong> Estás en la vista previa de Gemini, donde el visor bloquea las descargas a tu carpeta Descargas. Cuando subas este archivo a GitHub y lo abras en Edge o Chrome, el botón <strong>«Descargar archivo»</strong> guardará tu <code>.json</code> normalmente. Mientras tanto, usa <strong>«Copiar código de respaldo»</strong>.
+          <strong>Nota:</strong> Estás en la vista previa, donde el visor bloquea las descargas a tu carpeta Descargas. Cuando subas este archivo a GitHub y lo abras en Edge o Chrome, el botón <strong>«Descargar archivo»</strong> guardará tu <code>.json</code> normalmente. Mientras tanto, usa <strong>«Copiar código de respaldo»</strong>.
         </div>
       </div>
 
@@ -2432,12 +2745,16 @@
           <div class="step-badge">2</div>
           <div class="step-text">Busca en tu carpeta Descargas o en la nube el archivo llamado <strong id="tutorial-exact-filename">Respaldo_Mi_Informe_2026-12-13.json</strong> y selecciónalo.</div>
         </div>
+        <div class="tutorial-step-item">
+          <div class="step-badge">3</div>
+          <div class="step-text">Revisa el resumen de tus datos y pulsa <strong>Restaurar ahora</strong>.</div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL 6: RECUPERAR COPIA DE SEGURIDAD (ARCHIVO O TEXTO PEGADO)
+       MODAL 6: RECUPERAR COPIA DE SEGURIDAD
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-restore-hub">
     <div class="modal-sheet">
@@ -2467,7 +2784,7 @@
         </svg>
         Seleccionar archivo de respaldo
       </button>
-      <input type="file" id="restore-file-input" accept=".json,.txt,application/json,text/plain,*/*" style="display:none;" onchange="handleRestoreFileSelect(event)" />
+      <input type="file" id="restore-file-input" style="display:none;" onchange="handleRestoreFileSelect(event)" />
 
       <div class="paste-drawer">
         <button type="button" class="guide-link-btn" style="padding:4px 0;" onclick="togglePasteRestoreBox()">
@@ -2490,7 +2807,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 7: AVISO Y TUTORIALES EDUCATIVOS DE RESPALDO / RECUPERACIÓN
+       MODAL 7: TUTORIALES DE RESPALDO / RECUPERACIÓN
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-tutorial">
     <div class="modal-sheet">
@@ -2500,13 +2817,12 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-
       <div id="tutorial-modal-body"></div>
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL 8: CONFIRMACIÓN DE RECUPERACIÓN DE COPIA DE SEGURIDAD
+       MODAL 8: CONFIRMACIÓN DE RECUPERACIÓN
   ====================================================================== -->
   <div class="modal-backdrop priority-modal" id="modal-restore-confirm">
     <div class="modal-sheet">
@@ -2546,13 +2862,15 @@
        1. ICONOS SVG MINIMALISTAS UNIFICADOS (CERO EMOJIS EN ACCIONES)
     ===================================================================== */
     const ACTION_SVGS = {
-      plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
-      edit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
-      trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`,
+      plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+      edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
+      trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`,
       book: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
       clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>`,
-      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`,
-      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`
+      calendar: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      mapPin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+      check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`
     };
 
     /* =====================================================================
@@ -2589,7 +2907,6 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // Marco de la puerta
       ctx.beginPath();
       ctx.moveTo(55 * s, 41 * s);
       ctx.lineTo(55 * s, 24 * s);
@@ -2597,12 +2914,10 @@
       ctx.lineTo(76 * s, 76 * s);
       ctx.stroke();
 
-      // Cabeza predicador
       ctx.beginPath();
       ctx.arc(37 * s, 34 * s, 5.6 * s, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Cuerpo predicador
       ctx.beginPath();
       ctx.moveTo(32 * s, 76 * s);
       ctx.lineTo(31 * s, 61 * s);
@@ -2625,12 +2940,10 @@
       ctx.lineTo(52 * s, 45 * s);
       ctx.stroke();
 
-      // Cabeza amo de casa
       ctx.beginPath();
       ctx.arc(67 * s, 34 * s, 5.6 * s, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Cuerpo amo de casa
       ctx.beginPath();
       ctx.moveTo(62 * s, 76 * s);
       ctx.lineTo(60 * s, 61 * s);
@@ -2660,7 +2973,7 @@
         const manifestObj = {
           name: 'Mi informe de predicación',
           short_name: 'Mi Informe',
-          description: 'Registro mensual y anual del ministerio',
+          description: 'Registro mensual y anual del ministerio, revisitas y cursos bíblicos',
           start_url: './',
           display: 'standalone',
           background_color: '#f5f8f7',
@@ -2703,7 +3016,7 @@
     /* =====================================================================
        4. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
     ===================================================================== */
-    const STORAGE_KEY = 'mi_informe_predicacion_v3';
+    const STORAGE_KEY = 'mi_informe_predicacion_v4';
 
     const MONTH_NAMES = [
       'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -2722,6 +3035,7 @@
         auxGoal: 15      // 15 | 30
       },
       activities: [],
+      revisits: [],           // [{ id, name, territory, address, convertedStudentId, visits: [{ id, date, topic, publication, scripture, question, nextDate, nextTime }] }]
       students: [],
       manualParticipated: {}, // { 'YYYY-MM': boolean }
       observations: {},       // { 'YYYY-MM': string }
@@ -2743,6 +3057,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('mi_informe_predicacion_v3')
           || localStorage.getItem('mi_informe_predicacion_v2')
           || localStorage.getItem('mi_informe_predicacion_v1');
         if (raw) {
@@ -2755,6 +3070,7 @@
               auxGoal: Number(parsed.profile?.auxGoal) === 30 ? 30 : 15
             },
             activities: Array.isArray(parsed.activities) ? parsed.activities : [],
+            revisits: Array.isArray(parsed.revisits) ? parsed.revisits : [],
             students: Array.isArray(parsed.students) ? parsed.students : [],
             manualParticipated: parsed.manualParticipated || {},
             observations: parsed.observations || {},
@@ -2787,9 +3103,7 @@
       });
 
       const auxBox = document.getElementById(`${prefix}-aux-options`);
-      if (auxBox) {
-        auxBox.style.display = role === 'auxiliary' ? 'grid' : 'none';
-      }
+      if (auxBox) auxBox.style.display = role === 'auxiliary' ? 'grid' : 'none';
     }
 
     function selectAuxGoal(goal, prefix) {
@@ -2818,13 +3132,11 @@
 
       document.getElementById('onboarding-screen').classList.remove('active');
       renderHomeView();
-
       openTutorialModal('onboarding');
     }
 
     function getExactBackupFilename(ext = selectedBackupFormat) {
-      const dateStamp = toISODate(new Date());
-      return `Respaldo_Mi_Informe_${dateStamp}.${ext}`;
+      return `Respaldo_Mi_Informe_${toISODate(new Date())}.${ext}`;
     }
 
     function openTutorialModal(mode) {
@@ -2838,7 +3150,7 @@
           <div class="tutorial-banner">
             <div class="tutorial-icon-circle">${ACTION_SVGS.shield}</div>
             <div>
-              <strong>Importante sobre tus registros:</strong> Toda tu información se guarda localmente en este teléfono y navegador. Si limpias el caché o los datos del navegador, o si cambias de dispositivo, los registros se pueden perder.
+              <strong>Importante sobre tus registros:</strong> Toda tu información (informes, revisitas y cursos) se guarda localmente en este teléfono y navegador. Si limpias el caché o cambias de dispositivo, los registros se pueden perder.
             </div>
           </div>
 
@@ -2849,21 +3161,15 @@
           <div class="tutorial-steps">
             <div class="tutorial-step-item">
               <div class="step-badge">1</div>
-              <div class="step-text">
-                Toca el icono de <strong>Ajustes (engrane)</strong> ubicado en la esquina superior derecha.
-              </div>
+              <div class="step-text">Toca el icono de <strong>Ajustes (engrane)</strong> ubicado en la esquina superior derecha.</div>
             </div>
             <div class="tutorial-step-item">
               <div class="step-badge">2</div>
-              <div class="step-text">
-                Ve a la sección <strong>Respaldo y Recuperación de Datos</strong> y pulsa <strong>Guardar copia de seguridad (Backup)</strong>.
-              </div>
+              <div class="step-text">Ve a <strong>Respaldo y Recuperación de Datos</strong> y pulsa <strong>Guardar copia de seguridad (Backup)</strong>.</div>
             </div>
             <div class="tutorial-step-item">
               <div class="step-badge">3</div>
-              <div class="step-text">
-                Descarga o envía a tu nube/WhatsApp el archivo llamado <strong>${exactJsonName}</strong>.
-              </div>
+              <div class="step-text">Descarga o envía a tu nube/WhatsApp el archivo llamado <strong>${exactJsonName}</strong>.</div>
             </div>
           </div>
 
@@ -2896,7 +3202,7 @@
             </div>
             <div class="tutorial-step-item">
               <div class="step-badge">2</div>
-              <div class="step-text">Pulsa <strong>Descargar archivo</strong> o <strong>Guardar / Enviar con Android</strong> para guardar el archivo <strong>${exactJsonName}</strong> en Descargas, Drive o WhatsApp.</div>
+              <div class="step-text">Pulsa <strong>Descargar archivo</strong> o <strong>Guardar / Enviar con Android</strong> para guardar <strong>${exactJsonName}</strong> en Descargas, Drive o WhatsApp.</div>
             </div>
           </div>
 
@@ -2910,13 +3216,11 @@
             </div>
             <div class="tutorial-step-item">
               <div class="step-badge">2</div>
-              <div class="step-text">Selecciona el archivo llamado <strong>${exactJsonName}</strong> (o pega el código copiado) y confirma para restaurar toda tu información.</div>
+              <div class="step-text">Selecciona el archivo <strong>${exactJsonName}</strong> (o pega el código copiado) y confirma para restaurar toda tu información.</div>
             </div>
           </div>
 
-          <button type="button" class="btn-primary" onclick="closeModal('modal-tutorial')">
-            Cerrar guía
-          </button>
+          <button type="button" class="btn-primary" onclick="closeModal('modal-tutorial')">Cerrar guía</button>
         `;
       }
 
@@ -2961,24 +3265,19 @@
     }
 
     /* =====================================================================
-       6. SISTEMA DE RESPALDO (BACKUP) Y RECUPERACIÓN (COMPATIBLE CON ANDROID)
+       6. SISTEMA DE RESPALDO (BACKUP) Y RECUPERACIÓN
     ===================================================================== */
     function isEmbeddedPreview() {
-      try {
-        return window.self !== window.top;
-      } catch (e) {
-        return true;
-      }
+      try { return window.self !== window.top; } catch (e) { return true; }
     }
 
     function buildBackupJSONString() {
-      const backupPayload = {
+      return JSON.stringify({
         app: 'Mi informe de predicación',
-        version: 3,
+        version: 4,
         exportedAt: new Date().toISOString(),
         data: state
-      };
-      return JSON.stringify(backupPayload, null, 2);
+      }, null, 2);
     }
 
     function selectBackupFormat(fmt) {
@@ -2994,9 +3293,7 @@
     function openBackupExportModal() {
       selectBackupFormat('json');
       const warnBanner = document.getElementById('preview-download-warning');
-      if (warnBanner) {
-        warnBanner.style.display = isEmbeddedPreview() ? 'flex' : 'none';
-      }
+      if (warnBanner) warnBanner.style.display = isEmbeddedPreview() ? 'flex' : 'none';
       closeModal('modal-settings');
       document.getElementById('modal-backup-export').classList.add('open');
     }
@@ -3008,13 +3305,11 @@
         ? 'application/json;charset=utf-8'
         : 'text/plain;charset=utf-8';
 
-      // Si está dentro de la vista previa embebida, no mostrar un aviso engañoso de descarga
       if (isEmbeddedPreview()) {
         showToast('La vista previa bloquea descargas. Usa "Copiar código de respaldo" o ábrelo desde GitHub en Edge/Chrome.');
         return;
       }
 
-      // Descarga nativa robusta en Edge / Chrome Android usando Blob y revocación diferida (10s)
       try {
         const blob = new Blob([jsonStr], { type: mimeType });
         const blobUrl = URL.createObjectURL(blob);
@@ -3026,11 +3321,8 @@
         a.click();
         document.body.removeChild(a);
 
-        // Esperar 10 segundos antes de revocar el URL para que el gestor de descargas de Android complete la escritura
         setTimeout(() => {
-          try {
-            URL.revokeObjectURL(blobUrl);
-          } catch (e) {}
+          try { URL.revokeObjectURL(blobUrl); } catch (e) {}
         }, 10000);
 
         showToast(`Descarga iniciada: ${fileName} — revisa tu carpeta Descargas`);
@@ -3041,7 +3333,7 @@
 
     async function executeBackupNativeShare() {
       if (isEmbeddedPreview()) {
-        showToast('Esta función se activa al abrir la app desde Edge/Chrome (GitHub). En la vista previa usa "Copiar código de respaldo".');
+        showToast('Esta función se activa al abrir la app desde Edge/Chrome (GitHub).');
         return;
       }
 
@@ -3102,12 +3394,8 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = function (e) {
-        validateAndPreviewBackupRaw(e.target.result);
-      };
-      reader.onerror = function () {
-        showToast('No se pudo leer el archivo seleccionado');
-      };
+      reader.onload = (e) => validateAndPreviewBackupRaw(e.target.result);
+      reader.onerror = () => showToast('No se pudo leer el archivo seleccionado');
       reader.readAsText(file);
     }
 
@@ -3153,6 +3441,7 @@
             auxGoal: Number(candidate.profile.auxGoal) === 30 ? 30 : 15
           },
           activities: Array.isArray(candidate.activities) ? candidate.activities : [],
+          revisits: Array.isArray(candidate.revisits) ? candidate.revisits : [],
           students: Array.isArray(candidate.students) ? candidate.students : [],
           manualParticipated: candidate.manualParticipated || {},
           observations: candidate.observations || {},
@@ -3172,7 +3461,7 @@
         document.getElementById('restore-summary-content').innerHTML = `
           <div class="summary-row">
             <span class="summary-label">Usuario:</span>
-            <span class="summary-value">${pendingRestorePayload.profile.userName}</span>
+            <span class="summary-value">${escapeHtml(pendingRestorePayload.profile.userName)}</span>
           </div>
           <div class="summary-row">
             <span class="summary-label">Tipo de servicio:</span>
@@ -3181,6 +3470,10 @@
           <div class="summary-row">
             <span class="summary-label">Registros diarios:</span>
             <span class="summary-value" style="color:var(--primary-text);">${pendingRestorePayload.activities.length}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Revisitas guardadas:</span>
+            <span class="summary-value" style="color:var(--primary-text);">${pendingRestorePayload.revisits.length}</span>
           </div>
           <div class="summary-row">
             <span class="summary-label">Estudiantes bíblicos:</span>
@@ -3214,6 +3507,7 @@
       document.getElementById('onboarding-screen').classList.remove('active');
       closeModal('modal-restore-confirm');
       renderHomeView();
+      renderRevisitsView();
       renderCoursesView();
       renderAnnualView();
       showToast('Copia de seguridad restaurada correctamente');
@@ -3222,6 +3516,14 @@
     /* =====================================================================
        7. HELPERS DE FACETA, PA MENSUAL, FECHAS Y FORMATO
     ===================================================================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function getMonthlyPA(year = currentYear, month = currentMonth) {
       const key = getMonthKey(year, month);
       const entry = state.monthlyPA && state.monthlyPA[key];
@@ -3241,15 +3543,14 @@
       };
       saveState();
       renderHomeView();
-      showToast(state.monthlyPA[key].active ? `PA activado (${state.monthlyPA[key].goal}h) para ${MONTH_NAMES[currentMonth]}` : `PA desactivado para ${MONTH_NAMES[currentMonth]}`);
+      showToast(state.monthlyPA[key].active
+        ? `PA activado (${state.monthlyPA[key].goal}h) para ${MONTH_NAMES[currentMonth]}`
+        : `PA desactivado para ${MONTH_NAMES[currentMonth]}`);
     }
 
     function setMonthlyPAGoal(goal) {
       const key = getMonthKey(currentYear, currentMonth);
-      state.monthlyPA[key] = {
-        active: true,
-        goal: goal === 30 ? 30 : 15
-      };
+      state.monthlyPA[key] = { active: true, goal: goal === 30 ? 30 : 15 };
       saveState();
       renderHomeView();
     }
@@ -3290,6 +3591,12 @@
       return new Date(y, m - 1, d);
     }
 
+    function formatShortDate(isoStr) {
+      if (!isoStr) return '';
+      const d = parseISODate(isoStr);
+      return `${d.getDate()} ${MONTH_NAMES[d.getMonth()].slice(0, 3).toLowerCase()} ${d.getFullYear()}`;
+    }
+
     function formatDuration(totalMinutes) {
       const mins = Math.max(0, Math.round(totalMinutes));
       const h = Math.floor(mins / 60);
@@ -3320,6 +3627,7 @@
       document.getElementById(`nav-${tabName}`).classList.add('active');
 
       if (tabName === 'home') renderHomeView();
+      if (tabName === 'revisits') renderRevisitsView();
       if (tabName === 'courses') renderCoursesView();
       if (tabName === 'annual') renderAnnualView();
     }
@@ -3361,11 +3669,9 @@
       acts.forEach(a => {
         activeDaysSet.add(a.date);
         const mins = (Number(a.hours) || 0) * 60 + (Number(a.minutes) || 0);
-        if (a.type === 'credit') {
-          creditMins += mins;
-        } else {
-          serviceMins += mins;
-        }
+        if (a.type === 'credit') creditMins += mins;
+        else serviceMins += mins;
+
         studiesCount += Number(a.studiesCount) || 0;
         if (Array.isArray(a.studentIds)) {
           a.studentIds.forEach(id => studentIdsSet.add(id));
@@ -3408,16 +3714,13 @@
     let obsTimeout = null;
     function saveMonthlyObservations() {
       const prefix = getMonthKey(currentYear, currentMonth);
-      const val = document.getElementById('month-observations').value;
-      state.observations[prefix] = val;
+      state.observations[prefix] = document.getElementById('month-observations').value;
       saveState();
 
       const indicator = document.getElementById('obs-saved-indicator');
       indicator.style.opacity = '1';
       clearTimeout(obsTimeout);
-      obsTimeout = setTimeout(() => {
-        indicator.style.opacity = '0';
-      }, 1500);
+      obsTimeout = setTimeout(() => { indicator.style.opacity = '0'; }, 1500);
     }
 
     function renderHomeView() {
@@ -3431,7 +3734,7 @@
       const m = getMonthMetrics(currentYear, currentMonth);
 
       const subtitleEl = document.getElementById('header-user-subtitle');
-      subtitleEl.innerHTML = `${state.profile.userName} · <span class="${getRoleTextClass()}">${getRoleDisplayLabel()}</span>`;
+      subtitleEl.innerHTML = `${escapeHtml(state.profile.userName)} · <span class="${getRoleTextClass()}">${getRoleDisplayLabel()}</span>`;
 
       document.getElementById('current-month-label').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
       document.getElementById('current-goal-subtitle').textContent = isCountingHours
@@ -3439,7 +3742,6 @@
         : 'Participación mensual';
       document.getElementById('cal-month-short').textContent = MONTH_NAMES[currentMonth];
 
-      // Mostrar/ocultar control PA mensual para Publicadores
       const paBox = document.getElementById('publisher-pa-box');
       paBox.style.display = isPublisher ? 'block' : 'none';
       if (isPublisher) {
@@ -3484,12 +3786,11 @@
         const remMins = Math.max(0, goalMins - m.totalMins);
         document.getElementById('home-remaining-hours').textContent = formatDuration(remMins);
 
-        // Evaluación mensual para Publicador con PA activo
         if (isPublisher && paInfo.active) {
           paEvalEl.style.display = 'flex';
           if (remMins === 0) {
             paEvalEl.classList.add('completed');
-            paEvalEl.innerHTML = `<span>Evaluación PA: ¡Meta de ${goalH}h completada!</span><span>✓</span>`;
+            paEvalEl.innerHTML = `<span>Evaluación PA: ¡Meta de ${goalH}h completada!</span><span>${ACTION_SVGS.check}</span>`;
           } else {
             paEvalEl.classList.remove('completed');
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -3532,7 +3833,6 @@
       const firstDay = new Date(currentYear, currentMonth, 1);
       let startOffset = firstDay.getDay() - 1;
       if (startOffset < 0) startOffset = 6;
-
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
 
       for (let i = 0; i < startOffset; i++) {
@@ -3634,11 +3934,11 @@
           : '';
 
         let subParts = [];
-        if (stuNames.length > 0) subParts.push(`Estudiantes: ${stuNames.join(', ')}`);
-        if (act.notes) subParts.push(act.notes);
+        if (stuNames.length > 0) subParts.push(`Estudiantes: ${escapeHtml(stuNames.join(', '))}`);
+        if (act.notes) subParts.push(escapeHtml(act.notes));
 
         const mainTitle = isCountingHours
-          ? `<span>${formatDuration(mins)}</span><span class="tag-type ${isCredit ? 'tag-credit' : 'tag-service'}">${isCredit ? (act.creditCategory || 'Crédito') : 'Predicación'}</span>${studyTag}`
+          ? `<span>${formatDuration(mins)}</span><span class="tag-type ${isCredit ? 'tag-credit' : 'tag-service'}">${isCredit ? escapeHtml(act.creditCategory || 'Crédito') : 'Predicación'}</span>${studyTag}`
           : `<span class="tag-type tag-service">Participación en el ministerio</span>${studyTag}`;
 
         const item = document.createElement('div');
@@ -3662,7 +3962,7 @@
     }
 
     /* =====================================================================
-       10. MODAL REGISTRAR / EDITAR ACTIVIDAD Y SELECTOR DIGITAL MODERNO
+       10. MODAL ACTIVIDAD Y SELECTOR DIGITAL MODERNO
     ===================================================================== */
     let digitalStartStr = '';
     let digitalEndStr = '';
@@ -3707,8 +4007,7 @@
       } else if (target === 'end' && !digitalEndStr) {
         if (digitalStartStr) {
           const [sh, sm] = digitalStartStr.split(':').map(Number);
-          const nextH = (sh + 1) % 24;
-          digitalEndStr = `${String(nextH).padStart(2, '0')}:${String(sm).padStart(2, '0')}`;
+          digitalEndStr = `${String((sh + 1) % 24).padStart(2, '0')}:${String(sm).padStart(2, '0')}`;
         } else {
           digitalEndStr = '10:30';
         }
@@ -3747,11 +4046,10 @@
       const hoursGrid = document.getElementById('digital-hours-grid');
       hoursGrid.innerHTML = '';
       for (let h = 0; h < 24; h++) {
-        const hStr = String(h).padStart(2, '0');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'digital-chip' + (h === selH ? ' selected' : '');
-        btn.textContent = hStr;
+        btn.textContent = String(h).padStart(2, '0');
         btn.onclick = () => selectDigitalHour(h);
         hoursGrid.appendChild(btn);
       }
@@ -3759,11 +4057,10 @@
       const minsGrid = document.getElementById('digital-mins-grid');
       minsGrid.innerHTML = '';
       for (let m = 0; m < 60; m += 5) {
-        const mStr = String(m).padStart(2, '0');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'digital-chip' + (m === selM ? ' selected' : '');
-        btn.textContent = mStr;
+        btn.textContent = String(m).padStart(2, '0');
         btn.onclick = () => selectDigitalMinute(m);
         minsGrid.appendChild(btn);
       }
@@ -3774,10 +4071,8 @@
       const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
       const [, curM] = (currentVal || '09:00').split(':').map(Number);
       const updated = `${String(h).padStart(2, '0')}:${String(curM).padStart(2, '0')}`;
-
       if (activeDigitalTarget === 'start') digitalStartStr = updated;
       else digitalEndStr = updated;
-
       renderDigitalPickerGrids();
       updateDigitalDisplayButtons();
       calculateDurationFromClock();
@@ -3788,10 +4083,8 @@
       const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
       const [curH] = (currentVal || '09:00').split(':').map(Number);
       const updated = `${String(curH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-
       if (activeDigitalTarget === 'start') digitalStartStr = updated;
       else digitalEndStr = updated;
-
       renderDigitalPickerGrids();
       updateDigitalDisplayButtons();
       calculateDurationFromClock();
@@ -3802,14 +4095,11 @@
       let val = parseInt(document.getElementById('digital-exact-min').value, 10);
       if (isNaN(val)) return;
       val = Math.max(0, Math.min(59, val));
-
       const currentVal = activeDigitalTarget === 'start' ? digitalStartStr : digitalEndStr;
       const [curH] = (currentVal || '09:00').split(':').map(Number);
       const updated = `${String(curH).padStart(2, '0')}:${String(val).padStart(2, '0')}`;
-
       if (activeDigitalTarget === 'start') digitalStartStr = updated;
       else digitalEndStr = updated;
-
       document.getElementById('digital-picker-preview').textContent = updated;
       updateDigitalDisplayButtons();
       calculateDurationFromClock();
@@ -3832,26 +4122,21 @@
       document.getElementById('act-hours').value = existingAct ? existingAct.hours : (isCountingHours ? 1 : 0);
       document.getElementById('act-minutes').value = existingAct ? existingAct.minutes : 0;
       document.getElementById('act-type').value = existingAct ? existingAct.type : 'service';
-      document.getElementById('act-credit-cat').value = existingAct ? (existingAct.creditCategory || 'LDC Construcción') : 'LDC Construcción';
+      document.getElementById('act-credit-cat').value = existingAct ? (existingAct.creditCategory || 'LDC') : 'LDC';
       document.getElementById('act-notes').value = existingAct ? (existingAct.notes || '') : '';
-
-      const studiesVal = existingAct ? (existingAct.studiesCount || 0) : 0;
-      document.getElementById('act-studies-val').textContent = studiesVal;
+      document.getElementById('act-studies-val').textContent = existingAct ? (existingAct.studiesCount || 0) : 0;
 
       toggleCreditSubcategory();
       renderStudentCheckboxes(existingAct ? (existingAct.studentIds || []) : []);
-
       document.getElementById('modal-activity').classList.add('open');
     }
 
     function calculateDurationFromClock() {
       if (!digitalStartStr || !digitalEndStr) return;
-
       const [sh, sm] = digitalStartStr.split(':').map(Number);
       const [eh, em] = digitalEndStr.split(':').map(Number);
       let diffMins = (eh * 60 + em) - (sh * 60 + sm);
       if (diffMins < 0) diffMins += 24 * 60;
-
       document.getElementById('act-hours').value = Math.floor(diffMins / 60);
       document.getElementById('act-minutes').value = diffMins % 60;
     }
@@ -3881,8 +4166,7 @@
     function adjustSessionStudies(delta) {
       const el = document.getElementById('act-studies-val');
       let val = parseInt(el.textContent, 10) || 0;
-      val = Math.max(0, val + delta);
-      el.textContent = val;
+      el.textContent = Math.max(0, val + delta);
     }
 
     function renderStudentCheckboxes(selectedIds) {
@@ -3898,7 +4182,7 @@
         const checked = selectedIds.includes(stu.id) ? 'checked' : '';
         label.innerHTML = `
           <input type="checkbox" value="${stu.id}" ${checked} onchange="syncStudiesCountFromChecks()" />
-          <span>${stu.name}</span>
+          <span>${escapeHtml(stu.name)}</span>
         `;
         container.appendChild(label);
       });
@@ -3908,9 +4192,7 @@
       const checkedCount = document.querySelectorAll('#act-students-checkboxes input:checked').length;
       const countEl = document.getElementById('act-studies-val');
       const currentVal = parseInt(countEl.textContent, 10) || 0;
-      if (checkedCount > currentVal) {
-        countEl.textContent = checkedCount;
-      }
+      if (checkedCount > currentVal) countEl.textContent = checkedCount;
     }
 
     function saveActivity() {
@@ -3967,7 +4249,488 @@
     }
 
     /* =====================================================================
-       11. VISTA 2: CURSOS BÍBLICOS
+       11. VISTA 2: REVISITAS (HISTORIAL, GOOGLE CALENDAR Y CONVERSIÓN A CURSO)
+    ===================================================================== */
+    let revInitTimeStr = '';
+    let revFollowTimeStr = '';
+    let activeRevPickerMode = null; // 'init' | 'follow' | null
+
+    function updateRevTimeDisplay(mode) {
+      const val = mode === 'init' ? revInitTimeStr : revFollowTimeStr;
+      const span = document.getElementById(mode === 'init' ? 'display-rev-init-time' : 'display-rev-follow-time');
+      const btn = document.getElementById(mode === 'init' ? 'btn-trigger-rev-init-time' : 'btn-trigger-rev-follow-time');
+      if (!span || !btn) return;
+
+      if (val) {
+        span.textContent = val;
+        span.classList.remove('placeholder');
+      } else {
+        span.textContent = '--:--';
+        span.classList.add('placeholder');
+      }
+      btn.classList.toggle('active', activeRevPickerMode === mode);
+    }
+
+    function toggleRevisitDigitalPicker(mode) {
+      const drawerId = mode === 'init' ? 'rev-init-picker-drawer' : 'rev-follow-picker-drawer';
+      const drawer = document.getElementById(drawerId);
+
+      if (activeRevPickerMode === mode && drawer.style.display === 'block') {
+        closeRevisitDigitalPicker(mode);
+        return;
+      }
+
+      activeRevPickerMode = mode;
+      if (mode === 'init' && !revInitTimeStr) revInitTimeStr = '10:00';
+      if (mode === 'follow' && !revFollowTimeStr) revFollowTimeStr = '10:00';
+
+      drawer.style.display = 'block';
+      renderRevisitDigitalPicker(mode);
+      updateRevTimeDisplay(mode);
+    }
+
+    function closeRevisitDigitalPicker(mode) {
+      const drawerId = mode === 'init' ? 'rev-init-picker-drawer' : 'rev-follow-picker-drawer';
+      const drawer = document.getElementById(drawerId);
+      if (drawer) drawer.style.display = 'none';
+      activeRevPickerMode = null;
+      updateRevTimeDisplay(mode);
+    }
+
+    function clearRevisitDigitalTime(mode) {
+      if (mode === 'init') revInitTimeStr = '';
+      else revFollowTimeStr = '';
+      closeRevisitDigitalPicker(mode);
+    }
+
+    function renderRevisitDigitalPicker(mode) {
+      const drawerId = mode === 'init' ? 'rev-init-picker-drawer' : 'rev-follow-picker-drawer';
+      const drawer = document.getElementById(drawerId);
+      const currentVal = mode === 'init' ? revInitTimeStr : revFollowTimeStr;
+      const [selH, selM] = (currentVal || '10:00').split(':').map(Number);
+
+      let hoursHtml = '';
+      for (let h = 0; h < 24; h++) {
+        hoursHtml += `<button type="button" class="digital-chip ${h === selH ? 'selected' : ''}" onclick="setRevisitDigitalPart('${mode}', 'h', ${h})">${String(h).padStart(2, '0')}</button>`;
+      }
+
+      let minsHtml = '';
+      for (let m = 0; m < 60; m += 5) {
+        minsHtml += `<button type="button" class="digital-chip ${m === selM ? 'selected' : ''}" onclick="setRevisitDigitalPart('${mode}', 'm', ${m})">${String(m).padStart(2, '0')}</button>`;
+      }
+
+      drawer.innerHTML = `
+        <div class="digital-picker-head">
+          <span>Hora de próxima revisita</span>
+          <span style="font-variant-numeric:tabular-nums; font-size:14px;">${String(selH).padStart(2, '0')}:${String(selM).padStart(2, '0')}</span>
+        </div>
+        <div class="digital-cols">
+          <div class="digital-col-box">
+            <div class="digital-col-title">Hora (00-23)</div>
+            <div class="digital-scroll-list">${hoursHtml}</div>
+          </div>
+          <div class="digital-col-box">
+            <div class="digital-col-title">Minutos</div>
+            <div class="digital-scroll-list">${minsHtml}</div>
+          </div>
+        </div>
+        <div class="digital-exact-row">
+          <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
+            <span>Minuto exacto:</span>
+            <input type="number" min="0" max="59" class="digital-exact-input" value="${String(selM).padStart(2, '0')}" oninput="setRevisitExactMin('${mode}', this.value)" />
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="q-chip" onclick="clearRevisitDigitalTime('${mode}')">Limpiar</button>
+            <button type="button" class="q-chip" style="background:var(--primary); color:var(--primary-contrast); border-color:var(--primary);" onclick="closeRevisitDigitalPicker('${mode}')">Listo</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setRevisitDigitalPart(mode, part, val) {
+      const currentVal = mode === 'init' ? revInitTimeStr : revFollowTimeStr;
+      let [curH, curM] = (currentVal || '10:00').split(':').map(Number);
+      if (part === 'h') curH = val;
+      else curM = val;
+      const updated = `${String(curH).padStart(2, '0')}:${String(curM).padStart(2, '0')}`;
+      if (mode === 'init') revInitTimeStr = updated;
+      else revFollowTimeStr = updated;
+      renderRevisitDigitalPicker(mode);
+      updateRevTimeDisplay(mode);
+    }
+
+    function setRevisitExactMin(mode, raw) {
+      let val = parseInt(raw, 10);
+      if (isNaN(val)) return;
+      val = Math.max(0, Math.min(59, val));
+      const currentVal = mode === 'init' ? revInitTimeStr : revFollowTimeStr;
+      const [curH] = (currentVal || '10:00').split(':').map(Number);
+      const updated = `${String(curH).padStart(2, '0')}:${String(val).padStart(2, '0')}`;
+      if (mode === 'init') revInitTimeStr = updated;
+      else revFollowTimeStr = updated;
+      updateRevTimeDisplay(mode);
+    }
+
+    function openRevisitPersonModal(personId = null) {
+      const existing = personId ? state.revisits.find(r => r.id === personId) : null;
+      document.getElementById('rev-person-modal-title').textContent = existing ? 'Editar Datos de Persona' : 'Nueva Revisita';
+      document.getElementById('rev-person-id').value = existing ? existing.id : '';
+      document.getElementById('rev-name').value = existing ? existing.name : '';
+      document.getElementById('rev-territory').value = existing ? (existing.territory || '') : '';
+      document.getElementById('rev-address').value = existing ? (existing.address || '') : '';
+
+      const initFields = document.getElementById('rev-initial-visit-fields');
+      initFields.style.display = existing ? 'none' : 'block';
+
+      if (!existing) {
+        document.getElementById('rev-v-date').value = todayStr;
+        document.getElementById('rev-v-topic').value = '';
+        document.getElementById('rev-v-pub').value = '';
+        document.getElementById('rev-v-scripture').value = '';
+        document.getElementById('rev-v-question').value = '';
+        document.getElementById('rev-v-next-date').value = '';
+        revInitTimeStr = '';
+        closeRevisitDigitalPicker('init');
+      }
+
+      document.getElementById('modal-revisit-person').classList.add('open');
+    }
+
+    function saveRevisitPerson() {
+      const id = document.getElementById('rev-person-id').value;
+      const name = document.getElementById('rev-name').value.trim();
+      if (!name) {
+        showToast('Escribe el nombre de la persona');
+        return;
+      }
+
+      const territory = document.getElementById('rev-territory').value.trim();
+      const address = document.getElementById('rev-address').value.trim();
+
+      if (id) {
+        const idx = state.revisits.findIndex(r => r.id === id);
+        if (idx !== -1) {
+          state.revisits[idx].name = name;
+          state.revisits[idx].territory = territory;
+          state.revisits[idx].address = address;
+        }
+      } else {
+        const firstVisit = {
+          id: 'vis_' + Date.now(),
+          date: document.getElementById('rev-v-date').value || todayStr,
+          topic: document.getElementById('rev-v-topic').value.trim(),
+          publication: document.getElementById('rev-v-pub').value.trim(),
+          scripture: document.getElementById('rev-v-scripture').value.trim(),
+          question: document.getElementById('rev-v-question').value.trim(),
+          nextDate: document.getElementById('rev-v-next-date').value || '',
+          nextTime: revInitTimeStr || ''
+        };
+
+        state.revisits.unshift({
+          id: 'rev_' + Date.now(),
+          name,
+          territory,
+          address,
+          convertedStudentId: null,
+          visits: [firstVisit]
+        });
+      }
+
+      saveState();
+      closeModal('modal-revisit-person');
+      renderRevisitsView();
+      showToast(id ? 'Datos actualizados' : 'Revisita guardada');
+    }
+
+    function openRevisitFollowUpModal(personId, visitId = null) {
+      const person = state.revisits.find(r => r.id === personId);
+      if (!person) return;
+
+      const existingVisit = visitId ? (person.visits || []).find(v => v.id === visitId) : null;
+      document.getElementById('rev-visit-modal-title').textContent = existingVisit ? 'Editar Visita' : 'Nueva Visita de Seguimiento';
+      document.getElementById('rv-person-id').value = personId;
+      document.getElementById('rv-visit-id').value = existingVisit ? existingVisit.id : '';
+      document.getElementById('rv-person-subtitle').textContent =
+        `${person.name}${person.territory ? ' · Territorio ' + person.territory : ''}`;
+
+      document.getElementById('rv-date').value = existingVisit ? existingVisit.date : todayStr;
+      document.getElementById('rv-topic').value = existingVisit ? (existingVisit.topic || '') : '';
+      document.getElementById('rv-pub').value = existingVisit ? (existingVisit.publication || '') : '';
+      document.getElementById('rv-scripture').value = existingVisit ? (existingVisit.scripture || '') : '';
+      document.getElementById('rv-question').value = existingVisit ? (existingVisit.question || '') : '';
+      document.getElementById('rv-next-date').value = existingVisit ? (existingVisit.nextDate || '') : '';
+
+      revFollowTimeStr = existingVisit ? (existingVisit.nextTime || '') : '';
+      closeRevisitDigitalPicker('follow');
+
+      document.getElementById('modal-revisit-visit').classList.add('open');
+    }
+
+    function saveRevisitFollowUp() {
+      const personId = document.getElementById('rv-person-id').value;
+      const visitId = document.getElementById('rv-visit-id').value;
+      const person = state.revisits.find(r => r.id === personId);
+      if (!person) return;
+
+      const visitObj = {
+        id: visitId || 'vis_' + Date.now(),
+        date: document.getElementById('rv-date').value || todayStr,
+        topic: document.getElementById('rv-topic').value.trim(),
+        publication: document.getElementById('rv-pub').value.trim(),
+        scripture: document.getElementById('rv-scripture').value.trim(),
+        question: document.getElementById('rv-question').value.trim(),
+        nextDate: document.getElementById('rv-next-date').value || '',
+        nextTime: revFollowTimeStr || ''
+      };
+
+      if (!Array.isArray(person.visits)) person.visits = [];
+      if (visitId) {
+        const vIdx = person.visits.findIndex(v => v.id === visitId);
+        if (vIdx !== -1) person.visits[vIdx] = visitObj;
+      } else {
+        person.visits.unshift(visitObj);
+      }
+
+      person.visits.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      saveState();
+      closeModal('modal-revisit-visit');
+      renderRevisitsView();
+      showToast(visitId ? 'Visita actualizada' : 'Visita agregada');
+    }
+
+    function deleteRevisitPerson(personId) {
+      state.revisits = state.revisits.filter(r => r.id !== personId);
+      saveState();
+      renderRevisitsView();
+      showToast('Revisita eliminada');
+    }
+
+    function deleteRevisitVisit(personId, visitId) {
+      const person = state.revisits.find(r => r.id === personId);
+      if (!person) return;
+      person.visits = (person.visits || []).filter(v => v.id !== visitId);
+      saveState();
+      renderRevisitsView();
+      showToast('Visita eliminada');
+    }
+
+    function toggleRevisitHistory(personId) {
+      const el = document.getElementById(`rev-hist-${personId}`);
+      if (el) el.classList.toggle('open');
+    }
+
+    function scheduleRevisitInGoogleCalendar(personId) {
+      const person = state.revisits.find(r => r.id === personId);
+      if (!person) return;
+
+      const latest = (person.visits && person.visits.length > 0) ? person.visits[0] : null;
+      if (!latest || !latest.nextDate) {
+        openRevisitFollowUpModal(personId, latest ? latest.id : null);
+        showToast('Asigna una fecha de siguiente revisita para agendar');
+        return;
+      }
+
+      const [y, m, d] = latest.nextDate.split('-').map(Number);
+      let datesParam = '';
+
+      if (latest.nextTime && /^\d{2}:\d{2}$/.test(latest.nextTime)) {
+        const [hh, mm] = latest.nextTime.split(':').map(Number);
+        const startDt = new Date(y, m - 1, d, hh, mm, 0);
+        const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+        const fmtGCal = (dt) =>
+          `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}T${String(dt.getHours()).padStart(2, '0')}${String(dt.getMinutes()).padStart(2, '0')}00`;
+        datesParam = `${fmtGCal(startDt)}/${fmtGCal(endDt)}`;
+      } else {
+        const startDt = new Date(y, m - 1, d);
+        const nextDay = new Date(y, m - 1, d + 1);
+        const fmtDay = (dt) =>
+          `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`;
+        datesParam = `${fmtDay(startDt)}/${fmtDay(nextDay)}`;
+      }
+
+      const title = `Revisita: ${person.name}`;
+      const locationParts = [];
+      if (person.address) locationParts.push(person.address);
+      if (person.territory) locationParts.push(`(Territorio ${person.territory})`);
+      const location = locationParts.join(' ');
+
+      const detailsLines = [];
+      if (latest.topic) detailsLines.push(`Tema: ${latest.topic}`);
+      if (latest.publication) detailsLines.push(`Publicación: ${latest.publication}`);
+      if (latest.scripture) detailsLines.push(`Texto leído: ${latest.scripture}`);
+      if (latest.question) detailsLines.push(`Pregunta pendiente: ${latest.question}`);
+      const details = detailsLines.join('\n');
+
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE`
+        + `&text=${encodeURIComponent(title)}`
+        + `&dates=${encodeURIComponent(datesParam)}`
+        + `&location=${encodeURIComponent(location)}`
+        + `&details=${encodeURIComponent(details)}`;
+
+      window.open(url, '_blank');
+    }
+
+    function convertRevisitToCourse(personId) {
+      const person = state.revisits.find(r => r.id === personId);
+      if (!person) return;
+
+      const alreadyExists = person.convertedStudentId && state.students.some(s => s.id === person.convertedStudentId);
+      if (alreadyExists) {
+        showToast('Esta persona ya está en tus Cursos Bíblicos');
+        return;
+      }
+
+      const latest = (person.visits && person.visits.length > 0) ? person.visits[0] : null;
+      const notesParts = [];
+      if (person.address) notesParts.push(person.address);
+      if (person.territory) notesParts.push(`Territorio ${person.territory}`);
+
+      const newStudentId = 'stu_' + Date.now();
+      state.students.push({
+        id: newStudentId,
+        name: person.name,
+        publication: latest?.publication || '',
+        notes: notesParts.join(' · '),
+        status: 'active'
+      });
+
+      person.convertedStudentId = newStudentId;
+      saveState();
+      renderRevisitsView();
+      renderCoursesView();
+      renderHomeView();
+      showToast(`${person.name} agregado a Cursos Bíblicos`);
+    }
+
+    function renderRevisitsView() {
+      const container = document.getElementById('revisits-list-container');
+      const searchWrap = document.getElementById('revisit-search-wrap');
+      const query = (document.getElementById('revisit-search-input')?.value || '').trim().toLowerCase();
+
+      searchWrap.style.display = state.revisits.length >= 2 ? 'block' : 'none';
+      container.innerHTML = '';
+
+      if (state.revisits.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aún no tienes revisitas registradas.<br>Toca <strong>"+ Nueva Revisita"</strong> para anotar a personas con interés.</div>`;
+        return;
+      }
+
+      const filtered = state.revisits.filter(r => {
+        if (!query) return true;
+        const latest = (r.visits && r.visits[0]) || {};
+        const haystack = `${r.name} ${r.territory || ''} ${r.address || ''} ${latest.topic || ''} ${latest.publication || ''}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No se encontraron revisitas con "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      filtered.forEach(person => {
+        const visits = Array.isArray(person.visits) ? person.visits : [];
+        const latest = visits[0] || null;
+        const olderVisits = visits.slice(1);
+        const isConverted = Boolean(person.convertedStudentId && state.students.some(s => s.id === person.convertedStudentId));
+
+        let nextPillHtml = '';
+        if (latest && latest.nextDate) {
+          const timePart = latest.nextTime ? ` · ${latest.nextTime}` : '';
+          nextPillHtml = `<div class="revisit-next-pill">${ACTION_SVGS.calendar}<span>Próxima: ${formatShortDate(latest.nextDate)}${timePart}</span></div>`;
+        }
+
+        let latestVisitHtml = '';
+        if (latest) {
+          latestVisitHtml = `
+            <div class="revisit-visit-box">
+              <div class="revisit-visit-meta">
+                <span>Última visita · ${formatShortDate(latest.date)}</span>
+                <button type="button" class="action-icon-btn" style="width:26px; height:26px;" title="Editar última visita" aria-label="Editar última visita" onclick="openRevisitFollowUpModal('${person.id}', '${latest.id}')">
+                  ${ACTION_SVGS.edit}
+                </button>
+              </div>
+              ${latest.topic ? `<div class="revisit-detail-line"><strong>Tema:</strong> ${escapeHtml(latest.topic)}</div>` : ''}
+              ${latest.publication ? `<div class="revisit-detail-line"><strong>Publicación:</strong> ${escapeHtml(latest.publication)}</div>` : ''}
+              ${latest.scripture ? `<div class="revisit-detail-line"><strong>Texto:</strong> ${escapeHtml(latest.scripture)}</div>` : ''}
+              ${latest.question ? `<div class="revisit-detail-line"><strong>Pregunta pendiente:</strong> ${escapeHtml(latest.question)}</div>` : ''}
+            </div>
+          `;
+        }
+
+        let historyHtml = '';
+        if (olderVisits.length > 0) {
+          const itemsMarkup = olderVisits.map(v => `
+            <div class="revisit-visit-box" style="margin-bottom:0;">
+              <div class="revisit-visit-meta">
+                <span>${formatShortDate(v.date)}</span>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="action-icon-btn" style="width:24px; height:24px;" title="Editar visita" onclick="openRevisitFollowUpModal('${person.id}', '${v.id}')">${ACTION_SVGS.edit}</button>
+                  <button type="button" class="action-icon-btn delete" style="width:24px; height:24px;" title="Eliminar visita" onclick="deleteRevisitVisit('${person.id}', '${v.id}')">${ACTION_SVGS.trash}</button>
+                </div>
+              </div>
+              ${v.topic ? `<div class="revisit-detail-line"><strong>Tema:</strong> ${escapeHtml(v.topic)}</div>` : ''}
+              ${v.publication ? `<div class="revisit-detail-line"><strong>Publicación:</strong> ${escapeHtml(v.publication)}</div>` : ''}
+              ${v.scripture ? `<div class="revisit-detail-line"><strong>Texto:</strong> ${escapeHtml(v.scripture)}</div>` : ''}
+              ${v.question ? `<div class="revisit-detail-line"><strong>Pregunta:</strong> ${escapeHtml(v.question)}</div>` : ''}
+            </div>
+          `).join('');
+
+          historyHtml = `
+            <button type="button" class="history-toggle-btn" onclick="toggleRevisitHistory('${person.id}')">
+              Ver historial (${olderVisits.length} visita${olderVisits.length > 1 ? 's' : ''} anterior${olderVisits.length > 1 ? 'es' : ''})
+            </button>
+            <div class="history-list-wrap" id="rev-hist-${person.id}">${itemsMarkup}</div>
+          `;
+        }
+
+        const courseActionHtml = isConverted
+          ? `<span class="mini-pill-badge-done">${ACTION_SVGS.check}<span>En Cursos</span></span>`
+          : `<button type="button" class="mini-pill-btn course-btn" onclick="convertRevisitToCourse('${person.id}')">${ACTION_SVGS.book}<span>A curso</span></button>`;
+
+        const card = document.createElement('div');
+        card.className = 'revisit-card';
+        card.innerHTML = `
+          <div class="revisit-top">
+            <div style="min-width:0; flex:1;">
+              <div class="activity-main">
+                <span>${escapeHtml(person.name)}</span>
+                ${person.territory ? `<span class="tag-type tag-territory">Terr. ${escapeHtml(person.territory)}</span>` : ''}
+              </div>
+              ${person.address ? `<div class="activity-sub" style="margin-top:3px;">${ACTION_SVGS.mapPin}<span>${escapeHtml(person.address)}</span></div>` : ''}
+              ${nextPillHtml}
+            </div>
+            <div class="activity-actions">
+              <button type="button" class="action-icon-btn" title="Editar persona" aria-label="Editar persona" onclick="openRevisitPersonModal('${person.id}')">
+                ${ACTION_SVGS.edit}
+              </button>
+              <button type="button" class="action-icon-btn delete" title="Eliminar revisita" aria-label="Eliminar revisita" onclick="deleteRevisitPerson('${person.id}')">
+                ${ACTION_SVGS.trash}
+              </button>
+            </div>
+          </div>
+
+          ${latestVisitHtml}
+          ${historyHtml}
+
+          <div class="revisit-actions-bar">
+            <div class="revisit-chips-group">
+              <button type="button" class="mini-pill-btn" onclick="openRevisitFollowUpModal('${person.id}')">
+                ${ACTION_SVGS.plus}<span>Visita</span>
+              </button>
+              <button type="button" class="mini-pill-btn cal-btn" onclick="scheduleRevisitInGoogleCalendar('${person.id}')">
+                ${ACTION_SVGS.calendar}<span>Agendar</span>
+              </button>
+              ${courseActionHtml}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       12. VISTA 3: CURSOS BÍBLICOS
     ===================================================================== */
     function renderCoursesView() {
       const container = document.getElementById('students-list-container');
@@ -3990,13 +4753,13 @@
         item.innerHTML = `
           <div class="activity-info">
             <div class="activity-main">
-              <span>${stu.name}</span>
+              <span>${escapeHtml(stu.name)}</span>
               <span class="tag-type ${stu.status === 'active' ? 'tag-study' : 'tag-credit'}">
                 ${stu.status === 'active' ? 'Activo' : 'En pausa'}
               </span>
             </div>
-            ${stu.publication ? `<div class="activity-sub">${ACTION_SVGS.book}<span>${stu.publication}</span></div>` : ''}
-            ${stu.notes ? `<div class="activity-sub">${ACTION_SVGS.clock}<span>${stu.notes}</span></div>` : ''}
+            ${stu.publication ? `<div class="activity-sub">${ACTION_SVGS.book}<span>${escapeHtml(stu.publication)}</span></div>` : ''}
+            ${stu.notes ? `<div class="activity-sub">${ACTION_SVGS.clock}<span>${escapeHtml(stu.notes)}</span></div>` : ''}
             <div class="activity-sub" style="margin-top:4px; color:var(--study-text); font-weight:700;">
               Sesiones este mes: ${monthSessions} · Total: ${totalSessions}
             </div>
@@ -4045,6 +4808,7 @@
       state.students = state.students.filter(s => s.id !== id);
       saveState();
       renderCoursesView();
+      renderRevisitsView();
       renderHomeView();
       showToast('Estudiante eliminado');
     }
@@ -4080,7 +4844,7 @@
     }
 
     /* =====================================================================
-       12. VISTA 3: PLAN ANUAL (SEPTIEMBRE - AGOSTO CON GRÁFICA SVG RESPONSIVA)
+       13. VISTA 4: PLAN ANUAL (SEPTIEMBRE - AGOSTO CON GRÁFICA SVG RESPONSIVA)
     ===================================================================== */
     function changeServiceYear(delta) {
       serviceYearStart += delta;
@@ -4222,22 +4986,14 @@
       const svg = document.getElementById('annual-chart-svg');
       if (!svg) return;
 
-      const W = 340;
-      const H = 175;
-      const padL = 40;
-      const padR = 14;
-      const padT = 14;
-      const padB = 24;
+      const W = 340, H = 175, padL = 40, padR = 14, padT = 14, padB = 24;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
-
       const maxVal = Math.max(annualGoal, ...cumulativePoints, 60);
       const getX = (idx) => padL + (idx / 11) * plotW;
       const getY = (val) => padT + plotH - (val / maxVal) * plotH;
 
       let markup = '';
-
-      // Líneas guía horizontales y etiquetas del eje Y
       [0, 0.25, 0.5, 0.75, 1].forEach(ratio => {
         const val = Math.round(maxVal * ratio);
         const y = getY(val).toFixed(1);
@@ -4245,23 +5001,18 @@
         markup += `<text x="${padL - 6}" y="${y}" fill="var(--text-muted)" font-size="10" font-weight="600" text-anchor="end" dominant-baseline="middle">${val}h</text>`;
       });
 
-      // Etiquetas de meses en el eje X
       const monthLabels = ['sep', '', 'nov', '', 'ene', '', 'mar', '', 'may', '', 'jul', 'ago'];
       monthLabels.forEach((lbl, i) => {
         if (!lbl) return;
-        const x = getX(i).toFixed(1);
-        markup += `<text x="${x}" y="${H - 6}" fill="var(--text-muted)" font-size="10" font-weight="600" text-anchor="middle">${lbl}</text>`;
+        markup += `<text x="${getX(i).toFixed(1)}" y="${H - 6}" fill="var(--text-muted)" font-size="10" font-weight="600" text-anchor="middle">${lbl}</text>`;
       });
 
-      // Línea ideal anual punteada
       let idealPoints = [];
       for (let i = 0; i < 12; i++) {
-        const idealVal = (annualGoal / 12) * (i + 1);
-        idealPoints.push(`${getX(i).toFixed(1)},${getY(idealVal).toFixed(1)}`);
+        idealPoints.push(`${getX(i).toFixed(1)},${getY((annualGoal / 12) * (i + 1)).toFixed(1)}`);
       }
       markup += `<polyline fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 4" points="${idealPoints.join(' ')}" />`;
 
-      // Línea real acumulada en verde esmeralda
       const limitIdx = elapsedMonthsCount > 0 ? Math.min(12, elapsedMonthsCount) : 12;
       let realPoints = [];
       let circles = '';
@@ -4280,7 +5031,7 @@
     }
 
     /* =====================================================================
-       13. COMPARTIR INFORME
+       14. COMPARTIR INFORME
     ===================================================================== */
     function formatReportHours(totalMinutes) {
       const mins = Math.max(0, Math.round(totalMinutes));
@@ -4334,19 +5085,16 @@
     }
 
     function shareWhatsApp() {
-      const text = encodeURIComponent(buildReportString());
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildReportString())}`, '_blank');
     }
 
     function shareSMS() {
-      const text = encodeURIComponent(buildReportString());
-      window.location.href = `sms:?body=${text}`;
+      window.location.href = `sms:?body=${encodeURIComponent(buildReportString())}`;
     }
 
     function shareEmail() {
       const subject = encodeURIComponent(`Informe de predicación - ${state.profile.userName} (${MONTH_NAMES[currentMonth]} ${currentYear})`);
-      const body = encodeURIComponent(buildReportString());
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(buildReportString())}`;
     }
 
     function copyReportText() {
@@ -4371,7 +5119,7 @@
     }
 
     /* =====================================================================
-       14. CIERRE DE MODALES E INICIALIZACIÓN
+       15. CIERRE DE MODALES E INICIALIZACIÓN
     ===================================================================== */
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
@@ -4380,11 +5128,8 @@
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
-          if (backdrop.id === 'modal-restore-confirm') {
-            cancelRestoreBackup();
-          } else {
-            backdrop.classList.remove('open');
-          }
+          if (backdrop.id === 'modal-restore-confirm') cancelRestoreBackup();
+          else backdrop.classList.remove('open');
         }
       });
     });
