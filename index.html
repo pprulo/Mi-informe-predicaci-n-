@@ -2097,7 +2097,7 @@
     <div class="onboarding-box">
       <div class="onboarding-hero">
         <div class="onboarding-logo">
-          <svg width="56" height="56" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="55,41 55,24 76,24 76,76"/>
             <circle cx="37" cy="34" r="5.6"/>
             <path d="M32,76 L31,61 L27,57 L27,46 L34,42 L34,39"/>
@@ -2258,6 +2258,11 @@
           <div class="summary-row" id="row-remaining-hours">
             <span class="summary-label"><span class="dot" style="background:var(--danger)"></span> Horas restantes</span>
             <span class="summary-value" style="color:var(--danger-text)" id="home-remaining-hours">50h</span>
+          </div>
+
+          <div class="summary-row" id="row-carryover-mins" style="display:none;">
+            <span class="summary-label"><span class="dot" style="background:var(--primary)"></span> Minutos del mes anterior</span>
+            <span class="summary-value" style="color:var(--primary-text)" id="home-carryover-mins">+0' al informe</span>
           </div>
 
           <div class="summary-row" id="row-active-days" style="display:none;">
@@ -3306,7 +3311,7 @@
       ctx.fill();
 
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2.8 * s;
+      ctx.lineWidth = 1.5 * s;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
@@ -4246,8 +4251,7 @@
 
       let serviceMins = 0;
       let creditMins = 0;
-      let studiesCount = 0;
-      const studentIdsSet = new Set();
+      const studentSessionCounts = new Map();
       const activeDaysSet = new Set();
 
       acts.forEach(a => {
@@ -4256,17 +4260,30 @@
         if (a.type === 'credit') creditMins += mins;
         else serviceMins += mins;
 
-        studiesCount += Number(a.studiesCount) || 0;
-        if (Array.isArray(a.studentIds)) {
-          a.studentIds.forEach(id => studentIdsSet.add(id));
+        const linkedIds = Array.isArray(a.studentIds) ? a.studentIds.filter(Boolean) : [];
+        if (linkedIds.length > 0) {
+          linkedIds.forEach(id => {
+            studentSessionCounts.set(id, (studentSessionCounts.get(id) || 0) + 1);
+          });
+        } else {
+          const extra = Number(a.studiesCount) || 0;
+          if (extra > 0) {
+            studentSessionCounts.set('__manual_' + a.id, (studentSessionCounts.get('__manual_' + a.id) || 0) + extra);
+          }
         }
       });
 
+      const qualifiedIds = Array.from(studentSessionCounts.entries())
+        .filter(([, count]) => count > 1)
+        .map(([id]) => id);
+
+      const studiesCount = qualifiedIds.length;
       const totalMins = serviceMins + creditMins;
       const hasActivity = acts.length > 0;
       const participated = hasActivity ? true : Boolean(state.manualParticipated[prefix]);
 
-      const studiedNames = Array.from(studentIdsSet)
+      const studiedNames = qualifiedIds
+        .filter(id => !id.startsWith('__manual_'))
         .map(id => state.students.find(s => s.id === id)?.name)
         .filter(Boolean);
 
@@ -4352,6 +4369,7 @@
       paEvalEl.style.display = 'none';
 
       if (isCountingHours) {
+        const carryoverMins = getCarryoverMinutesIntoMonth(currentYear, currentMonth);
         document.getElementById('home-total-hours').textContent = formatDuration(m.totalMins);
         document.getElementById('home-goal-hours').textContent = `/ ${goalH}h`;
 
@@ -4369,6 +4387,13 @@
         document.getElementById('home-credit-hours').textContent = formatDuration(m.creditMins);
         const remMins = Math.max(0, goalMins - m.totalMins);
         document.getElementById('home-remaining-hours').textContent = formatDuration(remMins);
+
+        const carryRow = document.getElementById('row-carryover-mins');
+        if (carryRow) {
+          carryRow.style.display = carryoverMins > 0 ? 'flex' : 'none';
+          const carryValEl = document.getElementById('home-carryover-mins');
+          if (carryValEl) carryValEl.textContent = `+${carryoverMins}' al informe`;
+        }
 
         if (isPublisher && paInfo.active) {
           paEvalEl.style.display = 'flex';
@@ -4395,13 +4420,10 @@
       partBtn.textContent = m.participated ? 'Sí' : 'No';
       partBtn.classList.toggle('active', m.participated);
 
-      const activeStudents = state.students.filter(s => s.status === 'active');
-      const displayStudiesCount = m.studiesCount > 0 ? m.studiesCount : activeStudents.length;
-      document.getElementById('home-studies-count').textContent = displayStudiesCount;
-
+      document.getElementById('home-studies-count').textContent = m.studiesCount;
       const namesToShow = m.studiedNames.length > 0
         ? m.studiedNames.join(', ')
-        : (activeStudents.length > 0 ? activeStudents.map(s => s.name).join(', ') : 'Sin cursos registrados');
+        : 'Sin cursos registrados';
       document.getElementById('home-studies-names').textContent = namesToShow;
 
       document.getElementById('month-observations').value = state.observations[prefix] || '';
@@ -5677,8 +5699,7 @@
             ${m.creditMins > 0 ? `<div class="month-list-sub"><span>Predicación: ${formatDuration(m.serviceMins)}</span><span style="color:var(--amber-text)">Créditos: +${formatDuration(m.creditMins)}</span></div>` : ''}
           `;
         } else {
-          const activeStudents = state.students.filter(s => s.status === 'active');
-          const monthStudies = m.studiesCount > 0 ? m.studiesCount : activeStudents.length;
+          const monthStudies = m.studiesCount;
           const itemPA = getMonthlyPA(item.year, item.month);
           const paBadge = itemPA.active
             ? `<span class="badge-role-aux">PA ${formatDuration(m.totalMins)} / ${itemPA.goal}h</span>`
@@ -5794,9 +5815,24 @@
     function formatReportHours(totalMinutes) {
       const mins = Math.max(0, Math.round(totalMinutes));
       const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      if (m === 0) return `${h}`;
-      return `${h}h ${m}'`;
+      return `${h}`;
+    }
+
+    function getCarryoverMinutesIntoMonth(year, month) {
+      let prevYear = year;
+      let prevMonth = month - 1;
+      if (prevMonth < 0) {
+        prevMonth = 11;
+        prevYear--;
+      }
+      const prevPrefix = getMonthKey(prevYear, prevMonth);
+      const prevActs = state.activities.filter(a => a.date.startsWith(prevPrefix));
+      let prevServiceMins = 0;
+      prevActs.forEach(a => {
+        const mins = (Number(a.hours) || 0) * 60 + (Number(a.minutes) || 0);
+        if (a.type !== 'credit') prevServiceMins += mins;
+      });
+      return Math.max(0, Math.round(prevServiceMins)) % 60;
     }
 
     function buildReportString() {
@@ -5805,9 +5841,12 @@
       const isPublisher = state.profile.role === 'publisher';
       const paInfo = getMonthlyPA(currentYear, currentMonth);
       const isCountingHours = tracksHours(currentYear, currentMonth);
-      const activeNames = state.students.filter(s => s.status === 'active').map(s => s.name);
-      const studiesCount = m.studiesCount > 0 ? m.studiesCount : activeNames.length;
+      const studiesCount = m.studiesCount;
       const obsText = (state.observations[prefix] || '').trim();
+
+      const carryoverMins = getCarryoverMinutesIntoMonth(currentYear, currentMonth);
+      const effectiveServiceMins = Math.max(0, Math.round(m.serviceMins)) + carryoverMins;
+      const wholeServiceHours = Math.floor(effectiveServiceMins / 60);
 
       const lines = [
         'Informe de predicación',
@@ -5817,12 +5856,9 @@
       ];
 
       if (isPublisher && paInfo.active) {
-        const hrsText = m.serviceMins % 60 === 0
-          ? `${Math.floor(m.serviceMins / 60)} horas`
-          : formatDuration(m.serviceMins);
-        lines.push(`Precursor Auxiliar: ${hrsText}`);
+        lines.push(`Precursor Auxiliar: ${wholeServiceHours} horas`);
       } else if (isCountingHours) {
-        lines.push(`Horas: ${formatReportHours(m.serviceMins)}`);
+        lines.push(`Horas: ${wholeServiceHours}`);
         if (m.creditMins > 0) {
           lines.push(`Créditos de horas: ${formatReportHours(m.creditMins)}`);
         }
