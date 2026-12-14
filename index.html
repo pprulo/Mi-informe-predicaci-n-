@@ -5135,6 +5135,17 @@
       if (el) el.classList.toggle('open');
     }
 
+    function openGoogleCalendarSmart(webUrl) {
+      const isAndroid = /Android/i.test(navigator.userAgent || '');
+      if (isAndroid) {
+        const withoutScheme = webUrl.replace(/^https?:\/\//i, '');
+        const intentUrl = `intent://${withoutScheme}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+        window.location.href = intentUrl;
+        return;
+      }
+      window.open(webUrl, '_blank');
+    }
+
     function scheduleRevisitInGoogleCalendar(personId) {
       const person = state.revisits.find(r => r.id === personId);
       if (!person) return;
@@ -5184,7 +5195,7 @@
         + `&location=${encodeURIComponent(location)}`
         + `&details=${encodeURIComponent(details)}`;
 
-      window.open(url, '_blank');
+      openGoogleCalendarSmart(url);
     }
 
     function convertRevisitToCourse(personId) {
@@ -5446,7 +5457,7 @@
         + `&dates=${encodeURIComponent(datesParam)}`
         + `&details=${encodeURIComponent(details)}`;
 
-      window.open(url, '_blank');
+      openGoogleCalendarSmart(url);
     }
 
     function quickLogStudy(studentId) {
