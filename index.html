@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Mi informe de predicación</title>
   <meta name="theme-color" id="meta-theme-color" content="#f5f8f7" />
   <meta name="color-scheme" content="light dark" />
@@ -210,6 +210,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      background-color: var(--bg);
+    }
+
     body {
       margin: 0;
       padding: 0;
@@ -219,7 +223,7 @@
       font-size: 15px;
       line-height: 1.45;
       overflow-x: hidden;
-      padding-bottom: 98px;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -1496,7 +1500,7 @@
     .fab {
       position: fixed;
       right: 18px;
-      bottom: 88px;
+      bottom: calc(92px + env(safe-area-inset-bottom, 0px));
       width: 54px;
       height: 54px;
       border-radius: 18px;
@@ -1517,15 +1521,15 @@
 
     .bottom-nav {
       position: fixed;
-      bottom: 10px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 540px;
+      width: calc(100% - 24px);
+      max-width: 520px;
       background: var(--nav-bg);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 6px;
+      border-radius: 999px;
+      padding: 6px 8px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
@@ -1538,8 +1542,8 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      border-radius: 16px;
-      padding: 8px 2px;
+      border-radius: 999px;
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3370,30 +3374,52 @@
       return canvas.toDataURL('image/png');
     }
 
-    function setupDynamicPWAIcon() {
+    let cachedPng192 = null;
+    let cachedPng512 = null;
+    let lastManifestUrl = null;
+
+    function updateDynamicManifest(isDark) {
       try {
-        const png192 = renderIconToPNGDataURL(192);
-        const png512 = renderIconToPNGDataURL(512);
+        if (!cachedPng192) cachedPng192 = renderIconToPNGDataURL(192);
+        if (!cachedPng512) cachedPng512 = renderIconToPNGDataURL(512);
 
-        document.getElementById('favicon-link').href = png192;
-        document.getElementById('apple-icon-link').href = png512;
-
+        const bgHex = isDark ? '#0e1613' : '#f5f8f7';
         const manifestObj = {
           name: 'Mi informe de predicación',
           short_name: 'Mi Informe',
           description: 'Registro mensual y anual del ministerio, revisitas y cursos bíblicos',
           start_url: './',
           display: 'standalone',
-          background_color: '#f5f8f7',
-          theme_color: '#10B981',
+          background_color: bgHex,
+          theme_color: bgHex,
           icons: [
-            { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            { src: cachedPng192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: cachedPng512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
         };
 
+        if (lastManifestUrl) {
+          try { URL.revokeObjectURL(lastManifestUrl); } catch (e) {}
+        }
         const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-        document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+        lastManifestUrl = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-link').href = lastManifestUrl;
+      } catch (e) {
+        console.error('No se pudo actualizar el manifiesto:', e);
+      }
+    }
+
+    function setupDynamicPWAIcon() {
+      try {
+        cachedPng192 = renderIconToPNGDataURL(192);
+        cachedPng512 = renderIconToPNGDataURL(512);
+
+        document.getElementById('favicon-link').href = cachedPng192;
+        document.getElementById('apple-icon-link').href = cachedPng512;
+
+        const pref = (state && state.theme) ? state.theme : 'system';
+        const isDark = pref === 'dark' || (pref === 'system' && darkMediaQuery.matches);
+        updateDynamicManifest(isDark);
       } catch (e) {
         console.error('No se pudo generar el manifiesto:', e);
       }
@@ -3420,6 +3446,9 @@
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) {
         metaTheme.setAttribute('content', isDark ? '#0e1613' : '#f5f8f7');
+      }
+      if (typeof updateDynamicManifest === 'function') {
+        updateDynamicManifest(isDark);
       }
 
       ['system', 'light', 'dark'].forEach(mode => {
