@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Mi informe de predicación</title>
   <meta name="theme-color" id="meta-theme-color" content="#f5f8f7" />
-  <meta name="theme-color" id="meta-theme-color-light" media="(prefers-color-scheme: light)" content="#f5f8f7" />
-  <meta name="theme-color" id="meta-theme-color-dark" media="(prefers-color-scheme: dark)" content="#0e1613" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1212,7 +1210,8 @@
       border: 1.5px solid var(--primary);
       border-radius: 16px;
       padding: 12px;
-      animation: fadeIn 0.16s ease;
+      transform-origin: bottom center;
+      animation: drawerSpringBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .digital-picker-head {
@@ -1348,7 +1347,8 @@
       border: 1.5px solid var(--primary);
       border-radius: 16px;
       padding: 12px;
-      animation: fadeIn 0.16s ease;
+      transform-origin: bottom center;
+      animation: drawerSpringBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .dp-header {
@@ -1521,6 +1521,18 @@
     .fab:hover { background: var(--primary-hover); }
     .fab:active { transform: scale(0.93); }
 
+    .android-nav-backdrop {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(12px + env(safe-area-inset-bottom, 0px));
+      background-color: var(--bg);
+      z-index: 28;
+      pointer-events: none;
+      transition: background-color 0.2s ease;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: calc(12px + env(safe-area-inset-bottom, 0px));
@@ -1685,8 +1697,16 @@
       backdrop-filter: blur(4px);
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+      animation: backdropFadeIn 0.24s ease-out forwards;
+    }
     .modal-backdrop.priority-modal { z-index: 110; }
+
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
 
     @media (min-width: 600px) {
       .modal-backdrop { align-items: center; padding: 16px; }
@@ -1702,16 +1722,47 @@
       border-radius: 22px 22px 0 0;
       padding: 18px 16px 24px;
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
-      animation: slideUp 0.2s ease;
+      transform-origin: bottom center;
+      will-change: transform, opacity;
+      animation: sheetSpringBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @media (min-width: 600px) {
       .modal-sheet { border-radius: 22px; }
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    @keyframes sheetSpringBounce {
+      0% {
+        transform: translateY(64px) scale(0.97);
+        opacity: 0;
+      }
+      62% {
+        transform: translateY(-7px) scale(1.005);
+        opacity: 1;
+      }
+      84% {
+        transform: translateY(2.5px) scale(0.998);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes drawerSpringBounce {
+      0% {
+        transform: translateY(14px) scale(0.98);
+        opacity: 0;
+      }
+      65% {
+        transform: translateY(-3px) scale(1.003);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
     }
 
     .modal-header {
@@ -1922,6 +1973,10 @@
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
+    }
+    #paste-restore-box {
+      transform-origin: bottom center;
+      animation: drawerSpringBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .quick-chips {
@@ -2457,6 +2512,9 @@
   <button class="fab" title="Registrar actividad" aria-label="Registrar actividad" onclick="openActivityModal()">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
+
+  <!-- Franja inferior sincronizada con el fondo en modo claro y oscuro -->
+  <div class="android-nav-backdrop" id="android-nav-backdrop" aria-hidden="true"></div>
 
   <!-- Navegación Inferior (4 Pestañas con Iconos Rediseñados) -->
   <nav class="bottom-nav">
@@ -3437,11 +3495,16 @@
       const isDark = validPref === 'dark' || (validPref === 'system' && darkMediaQuery.matches);
       const activeBgHex = isDark ? '#0e1613' : '#f5f8f7';
       const metaTheme = document.getElementById('meta-theme-color');
-      const metaLight = document.getElementById('meta-theme-color-light');
-      const metaDark = document.getElementById('meta-theme-color-dark');
-      if (metaTheme) metaTheme.setAttribute('content', activeBgHex);
-      if (metaLight) metaLight.setAttribute('content', validPref === 'dark' ? '#0e1613' : '#f5f8f7');
-      if (metaDark) metaDark.setAttribute('content', validPref === 'light' ? '#f5f8f7' : '#0e1613');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', activeBgHex);
+      }
+      if (document.body) {
+        document.body.style.backgroundColor = activeBgHex;
+      }
+      const navBackdrop = document.getElementById('android-nav-backdrop');
+      if (navBackdrop) {
+        navBackdrop.style.backgroundColor = activeBgHex;
+      }
       if (typeof updateDynamicManifest === 'function') {
         updateDynamicManifest(isDark);
       }
