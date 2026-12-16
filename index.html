@@ -1545,6 +1545,10 @@
       color: var(--primary-text);
     }
 
+    .nav-item svg {
+      flex-shrink: 0;
+    }
+
     /* =====================================================================
        8. PLAN ANUAL (GRÁFICA SVG RESPONSIVA Y LISTA MENSUAL)
     ===================================================================== */
@@ -2129,7 +2133,7 @@
     <div class="onboarding-box">
       <div class="onboarding-hero">
         <div class="onboarding-logo">
-          <svg width="64" height="64" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 100 100" fill="none" stroke="#FFFFFF" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <!-- Persona izquierda (con brazo/mano extendida hacia la derecha) -->
             <circle cx="32" cy="33" r="10.5"/>
             <path d="M16,66 L16,55 Q16,49 22,47 L30,44.5 Q32,44 34,44.5 L42,47 Q46,48.5 47.5,52 L53.5,41.5"/>
@@ -2500,15 +2504,17 @@
       <span>Informe</span>
     </button>
 
-    <!-- 2. Revisitas: Dos personas escalonadas -->
+    <!-- 2. Revisitas: Dos personas del ícono principal sin alzar la mano -->
     <button class="nav-item" id="nav-revisits" onclick="switchTab('revisits')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="8.2" cy="9.6" r="3.35"/>
-        <path d="M3 20.8v-3c0-.65.38-1.24.97-1.5L7 14.9v-2"/>
-        <path d="M13.4 20.8v-3c0-.65-.38-1.24-.97-1.5L9.4 14.9v-2"/>
-        <circle cx="16.2" cy="6.8" r="3.35"/>
-        <path d="M11.6 14.4v-.3c0-.65.38-1.24.97-1.5l2.43-1.1v-1.7"/>
-        <path d="M21.2 17.8v-2.9c0-.65-.38-1.24-.97-1.5L17.4 12.1v-2.3"/>
+        <!-- Persona izquierda -->
+        <circle cx="7.6" cy="8.05" r="2.7"/>
+        <path d="M7.6 10.75v1.3"/>
+        <path d="M3.2 18.65v-2.8c0-1.6 1.2-2.9 2.8-3.3l1.6-.4 1.6.4c1.6.4 2.8 1.7 2.8 3.3v2.8"/>
+        <!-- Persona derecha -->
+        <circle cx="16.4" cy="8.05" r="2.7"/>
+        <path d="M16.4 10.75v1.3"/>
+        <path d="M12 18.65v-2.8c0-1.6 1.2-2.9 2.8-3.3l1.6-.4 1.6.4c1.6.4 2.8 1.7 2.8 3.3v2.8"/>
       </svg>
       <span>Revisitas</span>
     </button>
@@ -2590,32 +2596,7 @@
             </div>
           </div>
 
-          <div class="digital-picker-drawer" id="digital-picker-drawer" style="display:none;">
-            <div class="digital-picker-head">
-              <span id="digital-picker-target-label">Seleccionar Hora de inicio</span>
-              <span id="digital-picker-preview" style="font-variant-numeric:tabular-nums; font-size:14px;">09:00</span>
-            </div>
-            <div class="digital-cols">
-              <div class="digital-col-box">
-                <div class="digital-col-title">Hora (00-23)</div>
-                <div class="digital-scroll-list" id="digital-hours-grid"></div>
-              </div>
-              <div class="digital-col-box">
-                <div class="digital-col-title">Minutos</div>
-                <div class="digital-scroll-list" id="digital-mins-grid"></div>
-              </div>
-            </div>
-            <div class="digital-exact-row">
-              <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted);">
-                <span>Minuto exacto:</span>
-                <input type="number" min="0" max="59" class="digital-exact-input" id="digital-exact-min" placeholder="00" oninput="onExactMinuteInput()" />
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="q-chip" onclick="clearDigitalTime()">Limpiar</button>
-                <button type="button" class="q-chip" style="background:var(--primary); color:var(--primary-contrast); border-color:var(--primary);" onclick="closeDigitalPicker()">Listo</button>
-              </div>
-            </div>
-          </div>
+          <div class="digital-picker-drawer" id="digital-picker-drawer" style="display:none;"></div>
         </div>
 
         <div class="form-group">
@@ -4242,10 +4223,7 @@
       }
 
       closeAllDatePickers();
-      closeDigitalPicker();
-      closeRevisitDigitalPicker('init');
-      closeRevisitDigitalPicker('follow');
-      closeStudentDigitalPicker();
+      closeAllTimePickers();
 
       activeDatePickerId = id;
       datePickerAllowClear = Boolean(allowClear);
@@ -4727,7 +4705,7 @@
         let hasCredit = false;
         let dayStudies = 0;
         dayActs.forEach(a => {
-          dayMins += (Number(a.hours) || 0) * 60 + (Number(a.minutes) || 0);
+          dayMins += getActivityDurationMinutes(a);
           if (a.type === 'credit') hasCredit = true;
           dayStudies += Number(a.studiesCount) || 0;
         });
@@ -4802,7 +4780,7 @@
       }
 
       dayActs.forEach(act => {
-        const mins = (Number(act.hours) || 0) * 60 + (Number(act.minutes) || 0);
+        const mins = getActivityDurationMinutes(act);
         const isCredit = act.type === 'credit';
         const stuNames = (act.studentIds || [])
           .map(id => state.students.find(s => s.id === id)?.name)
@@ -5176,7 +5154,7 @@
     function closeRevisitDigitalPicker(mode) {
       const drawer = document.getElementById(mode === 'init' ? 'rev-init-picker-drawer' : 'rev-follow-picker-drawer');
       if (drawer) drawer.style.display = 'none';
-      activeRevPickerMode = null;
+      if (activeRevPickerMode === mode) activeRevPickerMode = null;
       updateRevTimeDisplay(mode);
     }
 
@@ -5227,6 +5205,9 @@
       const updated = `${String(curH).padStart(2, '0')}:${String(val).padStart(2, '0')}`;
       if (mode === 'init') revInitTimeStr = updated;
       else revFollowTimeStr = updated;
+      const drawerId = mode === 'init' ? 'rev-init-picker-drawer' : 'rev-follow-picker-drawer';
+      const headPreview = document.querySelector(`#${drawerId} .digital-picker-head span:last-child`);
+      if (headPreview) headPreview.textContent = updated;
       updateRevTimeDisplay(mode);
     }
 
@@ -5809,6 +5790,8 @@
       val = Math.max(0, Math.min(59, val));
       const [curH] = (stuNextTimeStr || '10:00').split(':').map(Number);
       stuNextTimeStr = `${String(curH).padStart(2, '0')}:${String(val).padStart(2, '0')}`;
+      const headPreview = document.querySelector('#stu-next-picker-drawer .digital-picker-head span:last-child');
+      if (headPreview) headPreview.textContent = stuNextTimeStr;
       updateStudentTimeDisplay();
     }
 
@@ -6170,7 +6153,7 @@
     }
 
     function shareWhatsApp() {
-      window.open(`https://wa.me/?text=${encodeURIComponent(buildReportString())}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildReportString())}`, '_blank', 'noopener,noreferrer');
     }
 
     function shareSMS() {
