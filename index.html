@@ -5,7 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Mi informe de predicación</title>
   <meta name="theme-color" id="meta-theme-color" content="#f5f8f7" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="msapplication-navbutton-color" id="meta-ms-nav-color" content="#f5f8f7" />
+  <meta name="color-scheme" id="meta-color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('mi_informe_predicacion_v4')
+          || localStorage.getItem('mi_informe_predicacion_v3')
+          || localStorage.getItem('mi_informe_predicacion_v2')
+          || localStorage.getItem('mi_informe_predicacion_v1');
+        var parsed = raw ? JSON.parse(raw) : null;
+        var dataObj = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+        var saved = (dataObj && (dataObj.theme === 'dark' || dataObj.theme === 'light' || dataObj.theme === 'system')) ? dataObj.theme : 'system';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved === 'dark' || (saved !== 'light' && sysDark);
+        var eff = isDark ? 'dark' : 'light';
+        var bg = isDark ? '#0e1613' : '#f5f8f7';
+        var root = document.documentElement;
+        if (saved === 'light') {
+          root.setAttribute('data-theme', 'light');
+        } else if (saved === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        root.classList.toggle('dark', isDark);
+        root.classList.toggle('light', !isDark);
+        root.style.colorScheme = eff;
+        root.style.backgroundColor = bg;
+        var mtBase = document.getElementById('meta-theme-color');
+        var mtMs = document.getElementById('meta-ms-nav-color');
+        var mc = document.getElementById('meta-color-scheme');
+        if (mtBase) mtBase.setAttribute('content', bg);
+        if (mtMs) mtMs.setAttribute('content', bg);
+        if (mc) mc.setAttribute('content', eff);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,6 +55,7 @@
        1. SISTEMA DE DISEÑO Y PALETA ARMÓNICA (CLARO / OSCURO AUTOMÁTICO)
     ===================================================================== */
     :root {
+      color-scheme: light;
       --bg: #f5f8f7;
       --surface: #ffffff;
       --surface-2: #eff4f2;
@@ -182,12 +219,42 @@
     }
 
     html {
-      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      color-scheme: light;
+      background-color: #f5f8f7;
+    }
+
+    html.light,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      background-color: #f5f8f7 !important;
+    }
+
+    html.dark,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      background-color: #0e1613 !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not(.light):not([data-theme="light"]) {
+        color-scheme: dark;
+        background-color: #0e1613;
+      }
+      html:not(.light):not([data-theme="light"]) body {
+        color-scheme: dark;
+        background-color: #0e1613;
+      }
     }
 
     body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -196,6 +263,58 @@
       overflow-x: hidden;
       padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html.light body,
+    :root[data-theme="light"] body {
+      color-scheme: light;
+      background-color: #f5f8f7 !important;
+    }
+
+    html.dark body,
+    :root[data-theme="dark"] body {
+      color-scheme: dark;
+      background-color: #0e1613 !important;
+    }
+
+    /* Capas fijas sincronizadas con las barras del sistema Android */
+    .top-safe-area-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background-color: #f5f8f7;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .bottom-safe-area-backdrop {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: env(safe-area-inset-bottom, 0px);
+      background-color: #f5f8f7;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    html.dark .top-safe-area-backdrop,
+    html.dark .bottom-safe-area-backdrop,
+    html.dark .android-nav-backdrop,
+    :root[data-theme="dark"] .top-safe-area-backdrop,
+    :root[data-theme="dark"] .bottom-safe-area-backdrop,
+    :root[data-theme="dark"] .android-nav-backdrop {
+      background-color: #0e1613 !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not(.light):not([data-theme="light"]) .top-safe-area-backdrop,
+      html:not(.light):not([data-theme="light"]) .bottom-safe-area-backdrop,
+      html:not(.light):not([data-theme="light"]) .android-nav-backdrop {
+        background-color: #0e1613;
+      }
     }
 
     /* =====================================================================
@@ -340,7 +459,7 @@
       z-index: 30;
       background: var(--header-bg);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2125,6 +2244,9 @@
   </style>
 </head>
 <body>
+  <!-- Capas fijas sincronizadas con las barras superior e inferior de Android -->
+  <div class="top-safe-area-backdrop" id="top-safe-area-backdrop" aria-hidden="true"></div>
+  <div class="bottom-safe-area-backdrop" id="bottom-safe-area-backdrop" aria-hidden="true"></div>
 
   <!-- =====================================================================
        PANTALLA DE CONFIGURACIÓN INICIAL (ONBOARDING)
@@ -3422,18 +3544,34 @@
       }
 
       const isDark = validPref === 'dark' || (validPref === 'system' && darkMediaQuery.matches);
+      const eff = isDark ? 'dark' : 'light';
       const activeBgHex = isDark ? '#0e1613' : '#f5f8f7';
+
+      root.classList.toggle('dark', isDark);
+      root.classList.toggle('light', !isDark);
+      root.style.colorScheme = eff;
+      root.style.backgroundColor = activeBgHex;
+
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) {
-        metaTheme.setAttribute('content', activeBgHex);
-      }
+      const metaMs = document.getElementById('meta-ms-nav-color');
+      const metaScheme = document.getElementById('meta-color-scheme');
+      const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaTheme) metaTheme.setAttribute('content', activeBgHex);
+      if (metaMs) metaMs.setAttribute('content', activeBgHex);
+      if (metaScheme) metaScheme.setAttribute('content', eff);
+      if (appleStatus) appleStatus.setAttribute('content', isDark ? 'black-translucent' : 'default');
+
       if (document.body) {
+        document.body.style.colorScheme = eff;
         document.body.style.backgroundColor = activeBgHex;
       }
+      const topSafe = document.getElementById('top-safe-area-backdrop');
+      if (topSafe) topSafe.style.setProperty('background-color', activeBgHex, 'important');
+      const bottomSafe = document.getElementById('bottom-safe-area-backdrop');
+      if (bottomSafe) bottomSafe.style.setProperty('background-color', activeBgHex, 'important');
       const navBackdrop = document.getElementById('android-nav-backdrop');
-      if (navBackdrop) {
-        navBackdrop.style.backgroundColor = activeBgHex;
-      }
+      if (navBackdrop) navBackdrop.style.setProperty('background-color', activeBgHex, 'important');
+
       if (typeof updateDynamicManifest === 'function') {
         updateDynamicManifest(isDark);
       }
@@ -3447,6 +3585,15 @@
         renderAnnualView();
       }
     }
+
+    window.addEventListener('pageshow', () => {
+      applyTheme(state?.theme || 'system');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        applyTheme(state?.theme || 'system');
+      }
+    });
 
     function setAppTheme(pref) {
       state.theme = ['system', 'light', 'dark'].includes(pref) ? pref : 'system';
